@@ -1,0 +1,161 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Certified Upper Bound for the Zhang-Zagier Height Essential Minimum (C_82a <= 157420511 / 625000000)"
+  description: >-
+    Self-contained Lean 4.36.0 + Mathlib v4.36.0 formalization proving an
+    unconditional upper bound for the essential minimum of the Zhang-Zagier
+    height h(alpha) + h(1 - alpha) (teorth/optimizationproblems constant 82a):
+    for every epsilon > 0, there exist infinitely many primitive irreducible
+    integer polynomials P with positive leading coefficient and positive degree
+    such that zhangZagierHeight P <= 157420511 / 625000000 + epsilon =
+    0.2518728176 + epsilon. Adapts Doche's (2001) Fermat-like symmetric
+    polynomial construction P_k = B_T^{2^k} + A_T^{2^k}, formalizing Jensen's
+    circle-average Mahler identity, 5 monic degree-112 denominators and 20
+    numerators (D_cert = 1000000176), 100 modular Bezout coprimality
+    certificates mod 10007 lifted via Gauss's Lemma, 320-bit fixed-point root
+    factorizations, and a 16-shard two-mode shifted pure-Nat adaptive dyadic
+    52-bit panel integrator verified inside Lean 4.36.0 using standard axioms
+    [propext, Classical.choice, Quot.sound] only.
+  authors:
+    - "G. Du"
+  license: "CC-BY-NC-SA-4.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11G50"
+    - "11R06"
+
+sources:
+  - title: "Zhang-Zagier heights of perturbed polynomials"
+    authors:
+      - "Christophe Doche"
+    id: "doi:10.5802/jtnb.307"
+    type: "paper"
+    location: "Journal de Theorie des Nombres de Bordeaux 13 (2001), no. 1, 103-110"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Substantive upstream source [Doc01b] introducing the symmetric Fermat-like
+      rational limit-point construction for upper bounds on C_82a (proving
+      C_82a <= 0.25444). This formalization proves Doche's limit-point theorem
+      in Mathlib (C82aUB.Doche) and instantiates it with
+      the 5 degree-112 denominator and 20 numerator architecture of [Son2026b]
+      and [LaV2026b] with re-optimized multiplicities (D_cert = 1000000176),
+      100 modular Bezout witnesses mod 10007, 320-bit root factorizations, and
+      a 16-shard dyadic panel integrator (which also certifies a per-denominator
+      >= exp(-60) semicircle modulus lower bound on each approximate quadratic-factor
+      product, extended by conjugation to control each denominator's exact Mahler
+      logarithmic error) tightening the bound to
+      C_82a <= 157420511 / 625000000 = 0.2518728176.
+  - title: "Degree-104 joint certificate for C82"
+    authors:
+      - "Ricardo Pinho"
+    id: "https://github.com/rpinho/math-certificates/tree/1941674cb81a0527f713d960982ec5ec4c2f3d0d/c82/degree104-joint"
+    type: "other"
+    location: "https://github.com/rpinho/math-certificates/tree/1941674cb81a0527f713d960982ec5ec4c2f3d0d/c82/degree104-joint"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Prior candidate upper bound C_82a <= 0.2519694759* ([Pin26c]) using six degree-104 denominators."
+  - title: "PR-#330-Free Certified Upper Bound Below 0.2518731 and Multi-Lattice Sixth-Polynomial Exclusion Evidence for the Zhang-Zagier Height Essential Minimum"
+    authors:
+      - "Sonny"
+    id: "doi:10.5281/zenodo.24651446"
+    type: "other"
+    location: "https://doi.org/10.5281/zenodo.24651446"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: "Introduces the 5 monic degree-112 denominator family for Doche upper bounds on C_82a (C_82a <= 0.2518731*, [Son2026b])."
+  - title: "Upper bound C_82 <= 0.2518728823720683 < 0.2518729 via Doche limit-point construction"
+    authors:
+      - "Alexander LaVerdi"
+    id: "https://github.com/alexanderlvdi/verified-results/tree/fbfaaf3b7cd3bfb419db6e7885b531a00d528b8b/26-zhang-zagier-c82"
+    type: "other"
+    location: "https://github.com/alexanderlvdi/verified-results/tree/fbfaaf3b7cd3bfb419db6e7885b531a00d528b8b/26-zhang-zagier-c82"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: "Prior candidate upper bound C_82a <= 0.2518729* ([LaV2026b]) combining the 5 degree-112 denominators with 20 numerators at total degree 1,000,000,064."
+  - title: "A tighter integral enclosure for LaVerdi's Zhang-Zagier upper certificate"
+    authors:
+      - "Kairui Feng"
+    id: "https://github.com/kelvinfkr/tao-82a-certificate-20261207/tree/557abb820a4b74ada2da94d85f8ad134ec40c928"
+    type: "other"
+    location: "https://github.com/kelvinfkr/tao-82a-certificate-20261207/tree/557abb820a4b74ada2da94d85f8ad134ec40c928"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Prior tabulated candidate upper bound C_82a < 0.2518728179* ([Feng2026a82]) via tighter Arb integral enclosure."
+  - title: "Optimization Problems: Constant 82a (Essential minimum of Zhang-Zagier height)"
+    contributors:
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/82a.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/82a.md"
+    relationship: "background"
+    note: >-
+      Canonical problem registry defining C_82a and tracking upper and lower
+      bounds including [Doc01b], [Pat26f], [Son2026b], [LaV2026b], and
+      [Feng2026a82].
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete Lean 4.36.0 + Mathlib formalization proving every algebraic,
+    complex-analytic, and numerical-certificate step in Lean 4.36.0:
+    Challenge.lean defines complexRoots, zhangZagierHeight, and c82aUbTarget =
+    157420511 / 625000000; C82aUB.Doche proves doche_upper_bound_infinite;
+    C82aUB.QuadCore and QuadAlgSound prove modular Bezout lifting and 320-bit
+    factorization Mahler bounds; C82aUB.Ord2Core, Ord2SoundA..C3, and
+    QuadPanelSound prove two-mode shifted pure-Nat adaptive dyadic panel
+    integration soundness; CertData, NatData, BezoutCert, Shard00..Shard15, and
+    Solution assemble the complete proof under standard axioms only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "ZhangZagierC82aUB.zhang_zagier_essential_minimum_upper_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Building on the 5 degree-112 denominator framework of [Son2026b] and
+        the 5-denominator, 20-numerator architecture of [LaV2026b], offline
+        optimization re-optimized the multiplicities (D_cert = 1000000176)
+        and generated the modular Bezout cofactors, 320-bit root enclosures,
+        and 16-shard dyadic panel partition (including the >= exp(-60)
+        semicircle denominator modulus bound) outside Lean;
+        separately, AI-assisted Lean 4.36.0 formalization and tactic
+        synthesis built Doche's limit-point reduction, shifted pure-Nat
+        adaptive dyadic integration soundness, and 16-shard kernel assembly
+        (using decide +kernel, decide, norm_num, ring, positivity, linarith,
+        nlinarith, omega, field_simp, and simp).
+
+fidelity:
+  divergences: >-
+    Formalizes complexRoots, zhangZagierHeight, and the infinitude upper-bound
+    statement directly in Challenge.lean using standard Mathlib definitions.
+    Limitation: proves the upper bound C_82a <= 157420511 / 625000000 =
+    0.2518728176 and does not determine the exact essential minimum.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    Machine-checked in Lean 4.36.0 under standard axioms only; no independent
+    human or third-party referee report accompanies this formalization.

@@ -1,0 +1,290 @@
+module
+
+public import ZhangZagierLB.FftNodeSound
+public import ZhangZagierLB.IbpSound
+
+@[expose] public section
+
+namespace ZhangZagierC82a
+
+open Real Complex
+
+
+theorem d1Node_sound (j : Nat) (hj : j ≤ 6144) :
+    |(d1Node j : ℝ) / S_REAL - (-∑ k ∈ Finset.Icc 1 2000, certA k * Real.sin ((k : ℝ) * ((j : ℝ) * π / 6144)))| ≤
+      130000 / S_REAL := by
+  have hS := S_REAL_pos
+  have hc_approx : ∀ k, 1 ≤ k → k ≤ 2000 →
+      |((DyadicVec.get 11 aDer52Vec (k - 1) : Int) : ℝ) / S_REAL - certA k| ≤ 1 / S_REAL := by
+    intro k hk1 hk2
+    unfold aDer52Vec
+    rw [DyadicVec.mapIdx_get _ 11 0 aShiftVec (k - 1) (by omega), certA_eq_shift hk1 hk2]
+    have h := intDivFloor_approx_real (DyadicVec.get 11 aShiftVec (k - 1) * SCALE_INT) (b := certDenom) (by unfold certDenom; positivity)
+    have hrew : ((DyadicVec.get 11 aShiftVec (k - 1) * SCALE_INT : Int) : ℝ) / (((certDenom : Nat) : ℝ) * S_REAL) =
+        ((DyadicVec.get 11 aShiftVec (k - 1) : Int) : ℝ) / (certDenom : ℝ) := by
+      push_cast; rw [SCALE_INT_cast]; field_simp [hS.ne', show (certDenom : ℝ) ≠ 0 by unfold certDenom; norm_num]
+    rwa [hrew] at h
+  have hc_zero : ∀ k, 2001 ≤ k → k < 2048 → DyadicVec.get 11 aDer52Vec (k - 1) = 0 := by
+    intro k hk1 hk2
+    unfold aDer52Vec
+    rw [DyadicVec.mapIdx_get _ 11 0 aShiftVec (k - 1) (by omega),
+        aShiftVec_tail_zero (k - 1) (by omega) (by omega)]
+    simp [intDivFloor]
+  by_cases hj6144 : j = 6144
+  · subst hj6144
+    have hb : ((6144 : Nat) == N_PANELS) = true := rfl
+    simp only [d1Node, hb, ↓reduceIte, Int.cast_zero, zero_div, zero_sub, abs_neg]
+    have hpi : ((6144 : Nat) : ℝ) * π / 6144 = π := by push_cast; ring
+    have hsum0 : ∑ k ∈ Finset.Icc 1 2000, certA k * Real.sin ((k : ℝ) * (((6144 : Nat) : ℝ) * π / 6144)) = 0 := by
+      rw [hpi]; exact Finset.sum_eq_zero fun k _ => by rw [Real.sin_nat_mul_pi, mul_zero]
+    rw [hsum0, abs_zero]; positivity
+  · have hb : (j == N_PANELS) = false := beq_false_of_ne hj6144
+    simp only [d1Node, hb, Bool.false_eq_true, ↓reduceIte]
+    set q := j / 3; set r := j % 3
+    have hq : q < 2048 := by omega
+    have hr : r < 3 := Nat.mod_lt j (by omega)
+    have hjeq : 3 * q + r = j := Nat.div_add_mod j 3
+    have hlookup : fftD1Lookup j = (DyadicVec.getRev 12 (radix2FftDIF 12 fftTws12 (buildCosetInput r aDer52Vec)) q).2 := by
+      unfold fftD1Lookup
+      have hr_cases : r = 0 ∨ r = 1 ∨ r = 2 := by omega
+      rcases hr_cases with hr0 | hr1 | hr2
+      · change (match r with | 0 => DyadicVec.getRev 11 fftD1_r0 q | 1 => DyadicVec.getRev 11 fftD1_r1 q | _ => DyadicVec.getRev 11 fftD1_r2 q) = _
+        rw [hr0]; exact quarter_match_im 0 aDer52Vec _ _ _ _ fftD1_r0_q0_ok fftD1_r0_q1_ok fftD1_r0_q2_ok fftD1_r0_q3_ok q hq
+      · change (match r with | 0 => DyadicVec.getRev 11 fftD1_r0 q | 1 => DyadicVec.getRev 11 fftD1_r1 q | _ => DyadicVec.getRev 11 fftD1_r2 q) = _
+        rw [hr1]; exact quarter_match_im 1 aDer52Vec _ _ _ _ fftD1_r1_q0_ok fftD1_r1_q1_ok fftD1_r1_q2_ok fftD1_r1_q3_ok q hq
+      · change (match r with | 0 => DyadicVec.getRev 11 fftD1_r0 q | 1 => DyadicVec.getRev 11 fftD1_r1 q | _ => DyadicVec.getRev 11 fftD1_r2 q) = _
+        rw [hr2]; exact quarter_match_im 2 aDer52Vec _ _ _ _ fftD1_r2_q0_ok fftD1_r2_q1_ok fftD1_r2_q2_ok fftD1_r2_q3_ok q hq
+    rw [Int.cast_neg, neg_div, hlookup]
+    have hgen := generic_coset_fft_sound aDer52Vec certA 1 l1_d1_bound hc_approx hc_zero r hr q hq
+    dsimp only at hgen
+    rw [hjeq] at hgen
+    have him_eq : (toC (DyadicVec.getRev 12 (radix2FftDIF 12 fftTws12 (buildCosetInput r aDer52Vec)) q) -
+        ∑ k ∈ Finset.Icc 1 2000, (certA k : ℂ) * Complex.exp (((k : ℝ) * ((j : ℝ) * π / 6144) : ℝ) * Complex.I)).im =
+        ((DyadicVec.getRev 12 (radix2FftDIF 12 fftTws12 (buildCosetInput r aDer52Vec)) q).2 : ℝ) / S_REAL -
+        ∑ k ∈ Finset.Icc 1 2000, certA k * Real.sin ((k : ℝ) * ((j : ℝ) * π / 6144)) := by
+      rw [Complex.sub_im, toC_im, Complex.im_sum]
+      congr 1
+      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [Complex.exp_mul_I, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero,
+          Complex.add_im, Complex.cos_ofReal_im, zero_add, Complex.mul_I_im, Complex.sin_ofReal_re]
+    have hneg_eq : -(((DyadicVec.getRev 12 (radix2FftDIF 12 fftTws12 (buildCosetInput r aDer52Vec)) q).2 : ℝ) / S_REAL) -
+        (-∑ k ∈ Finset.Icc 1 2000, certA k * Real.sin ((k : ℝ) * ((j : ℝ) * π / 6144))) =
+        -(((DyadicVec.getRev 12 (radix2FftDIF 12 fftTws12 (buildCosetInput r aDer52Vec)) q).2 : ℝ) / S_REAL -
+          ∑ k ∈ Finset.Icc 1 2000, certA k * Real.sin ((k : ℝ) * ((j : ℝ) * π / 6144))) := by ring
+    have hnum : (1 + 1441 / S_REAL) ^ 12 * 12 * (4096 * (2 / S_REAL) + (1441 / S_REAL) * (1 * (1 + 1441 / S_REAL) + 2000 * (4 / S_REAL))) +
+        1 * (1441 / S_REAL) + 2000 * (4 / S_REAL) ≤ 130000 / S_REAL := by
+      rw [S_REAL_eq]; norm_num
+    rw [hneg_eq, abs_neg, ← him_eq]
+    exact le_trans (Complex.abs_im_le_norm _) (le_trans hgen hnum)
+
+theorem f3Node_sound (j : Nat) (hj : j ≤ 6144) :
+    |(f3Node j : ℝ) / S_REAL - (F34_SCALE : ℝ) * f3Osc certA 2000 ((j : ℝ) * π / 6144)| ≤
+      (F3_ERR_SC : ℝ) / S_REAL := by
+  have hS := S_REAL_pos
+  have hc_approx : ∀ k, 1 ≤ k → k ≤ 2000 →
+      |((DyadicVec.get 11 aF3ScaledVec (k - 1) : Int) : ℝ) / S_REAL - certA k * (F34_SCALE : ℝ) / (k : ℝ) ^ 3| ≤ 1 / S_REAL := by
+    intro k hk1 hk2
+    unfold aF3ScaledVec
+    rw [DyadicVec.mapIdx_get _ 11 0 aShiftVec (k - 1) (by omega), zero_add,
+        show k - 1 + 1 = k by omega, certA_eq_shift hk1 hk2]
+    have h := intDivFloor_approx_real (DyadicVec.get 11 aShiftVec (k - 1) * (Int.ofNat F34_SCALE) * SCALE_INT)
+      (b := certDenom * k * k * k) (by unfold certDenom; positivity)
+    have hrew : ((DyadicVec.get 11 aShiftVec (k - 1) * (Int.ofNat F34_SCALE) * SCALE_INT : Int) : ℝ) /
+        (((certDenom * k * k * k : Nat) : ℝ) * S_REAL) =
+        ((DyadicVec.get 11 aShiftVec (k - 1) : Int) : ℝ) / (certDenom : ℝ) * (F34_SCALE : ℝ) / (k : ℝ) ^ 3 := by
+      simp only [Int.ofNat_eq_natCast]; push_cast; rw [SCALE_INT_cast]
+      field_simp [hS.ne', show (certDenom : ℝ) ≠ 0 by unfold certDenom; norm_num,
+        show (k : ℝ) ≠ 0 by positivity]
+    rwa [hrew] at h
+  have hc_zero : ∀ k, 2001 ≤ k → k < 2048 → DyadicVec.get 11 aF3ScaledVec (k - 1) = 0 := by
+    intro k hk1 hk2
+    unfold aF3ScaledVec
+    rw [DyadicVec.mapIdx_get _ 11 0 aShiftVec (k - 1) (by omega), zero_add,
+        aShiftVec_tail_zero (k - 1) (by omega) (by omega)]
+    simp [intDivFloor]
+  by_cases hj6144 : j = 6144
+  · subst hj6144
+    have hb : ((6144 : Nat) == N_PANELS) = true := rfl
+    simp only [f3Node, hb, ↓reduceIte, Int.cast_zero, zero_div, zero_sub, abs_neg]
+    have hpi : ((6144 : Nat) : ℝ) * π / 6144 = π := by push_cast; ring
+    have hsum0 : f3Osc certA 2000 (((6144 : Nat) : ℝ) * π / 6144) = 0 := by
+      unfold f3Osc; rw [hpi]
+      rw [Finset.sum_eq_zero fun k _ => by rw [Real.sin_nat_mul_pi, mul_zero], mul_zero]
+    rw [hsum0, mul_zero, abs_zero]
+    unfold F3_ERR_SC; positivity
+  · have hb : (j == N_PANELS) = false := beq_false_of_ne hj6144
+    simp only [f3Node, hb, Bool.false_eq_true, ↓reduceIte]
+    set q := j / 3; set r := j % 3
+    have hq : q < 2048 := by omega
+    have hr : r < 3 := Nat.mod_lt j (by omega)
+    have hjeq : 3 * q + r = j := Nat.div_add_mod j 3
+    have hlookup : fftF3Lookup j = (DyadicVec.getRev 12 (radix2FftDIF 12 fftTws12 (buildCosetInput r aF3ScaledVec)) q).2 := by
+      unfold fftF3Lookup
+      have hr_cases : r = 0 ∨ r = 1 ∨ r = 2 := by omega
+      rcases hr_cases with hr0 | hr1 | hr2
+      · change (match r with | 0 => DyadicVec.getRev 11 fftF3_r0 q | 1 => DyadicVec.getRev 11 fftF3_r1 q | _ => DyadicVec.getRev 11 fftF3_r2 q) = _
+        rw [hr0]; exact quarter_match_im 0 aF3ScaledVec _ _ _ _ fftF3_r0_q0_ok fftF3_r0_q1_ok fftF3_r0_q2_ok fftF3_r0_q3_ok q hq
+      · change (match r with | 0 => DyadicVec.getRev 11 fftF3_r0 q | 1 => DyadicVec.getRev 11 fftF3_r1 q | _ => DyadicVec.getRev 11 fftF3_r2 q) = _
+        rw [hr1]; exact quarter_match_im 1 aF3ScaledVec _ _ _ _ fftF3_r1_q0_ok fftF3_r1_q1_ok fftF3_r1_q2_ok fftF3_r1_q3_ok q hq
+      · change (match r with | 0 => DyadicVec.getRev 11 fftF3_r0 q | 1 => DyadicVec.getRev 11 fftF3_r1 q | _ => DyadicVec.getRev 11 fftF3_r2 q) = _
+        rw [hr2]; exact quarter_match_im 2 aF3ScaledVec _ _ _ _ fftF3_r2_q0_ok fftF3_r2_q1_ok fftF3_r2_q2_ok fftF3_r2_q3_ok q hq
+    rw [hlookup]
+    have hgen := generic_coset_fft_sound aF3ScaledVec (fun k => certA k * (F34_SCALE : ℝ) / (k : ℝ) ^ 3) 20000
+      l1_f3_bound hc_approx hc_zero r hr q hq
+    dsimp only at hgen
+    rw [hjeq] at hgen
+    have him_eq : (toC (DyadicVec.getRev 12 (radix2FftDIF 12 fftTws12 (buildCosetInput r aF3ScaledVec)) q) -
+        ∑ k ∈ Finset.Icc 1 2000, ((certA k * (F34_SCALE : ℝ) / (k : ℝ) ^ 3 : ℝ) : ℂ) *
+          Complex.exp (((k : ℝ) * ((j : ℝ) * π / 6144) : ℝ) * Complex.I)).im =
+        ((DyadicVec.getRev 12 (radix2FftDIF 12 fftTws12 (buildCosetInput r aF3ScaledVec)) q).2 : ℝ) / S_REAL -
+        ∑ k ∈ Finset.Icc 1 2000, (certA k * (F34_SCALE : ℝ) / (k : ℝ) ^ 3) * Real.sin ((k : ℝ) * ((j : ℝ) * π / 6144)) := by
+      rw [Complex.sub_im, toC_im, Complex.im_sum]
+      congr 1
+      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [Complex.exp_mul_I, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero,
+          Complex.add_im, Complex.cos_ofReal_im, zero_add, Complex.mul_I_im, Complex.sin_ofReal_re]
+    have hf3_eq : (F34_SCALE : ℝ) * f3Osc certA 2000 ((j : ℝ) * π / 6144) =
+        (-2 : ℝ) * ∑ k ∈ Finset.Icc 1 2000, (certA k * (F34_SCALE : ℝ) / (k : ℝ) ^ 3) * Real.sin ((k : ℝ) * ((j : ℝ) * π / 6144)) := by
+      unfold f3Osc
+      rw [mul_left_comm, Finset.mul_sum]
+      congr 1; refine Finset.sum_congr rfl fun k _ => by ring
+    have hdiff_eq : (((-2 : Int) * (DyadicVec.getRev 12 (radix2FftDIF 12 fftTws12 (buildCosetInput r aF3ScaledVec)) q).2 : Int) : ℝ) / S_REAL -
+        (F34_SCALE : ℝ) * f3Osc certA 2000 ((j : ℝ) * π / 6144) =
+        (-2 : ℝ) * (((DyadicVec.getRev 12 (radix2FftDIF 12 fftTws12 (buildCosetInput r aF3ScaledVec)) q).2 : ℝ) / S_REAL -
+          ∑ k ∈ Finset.Icc 1 2000, (certA k * (F34_SCALE : ℝ) / (k : ℝ) ^ 3) * Real.sin ((k : ℝ) * ((j : ℝ) * π / 6144))) := by
+      rw [hf3_eq]; push_cast; ring
+    have hnum : 2 * ((1 + 1441 / S_REAL) ^ 12 * 12 * (4096 * (2 / S_REAL) + (1441 / S_REAL) * (20000 * (1 + 1441 / S_REAL) + 2000 * (4 / S_REAL))) +
+        20000 * (1441 / S_REAL) + 2000 * (4 / S_REAL)) ≤ (F3_ERR_SC : ℝ) / S_REAL := by
+      rw [S_REAL_eq]; unfold F3_ERR_SC; norm_num
+    rw [hdiff_eq, abs_mul, show |(-2 : ℝ)| = 2 by norm_num, ← him_eq]
+    exact le_trans (mul_le_mul_of_nonneg_left (le_trans (Complex.abs_im_le_norm _) hgen) (by norm_num)) hnum
+
+theorem f4Node_sound (j : Nat) (hj : j ≤ 6144) :
+    |(f4Node j : ℝ) / S_REAL - (F34_SCALE : ℝ) * f4Osc certA 2000 ((j : ℝ) * π / 6144)| ≤
+      (F4_ERR_SC : ℝ) / S_REAL := by
+  have hS := S_REAL_pos
+  have hc_approx : ∀ k, 1 ≤ k → k ≤ 2000 →
+      |((DyadicVec.get 11 aF4ScaledVec (k - 1) : Int) : ℝ) / S_REAL - certA k * (F34_SCALE : ℝ) / (k : ℝ) ^ 4| ≤ 1 / S_REAL := by
+    intro k hk1 hk2
+    unfold aF4ScaledVec
+    rw [DyadicVec.mapIdx_get _ 11 0 aShiftVec (k - 1) (by omega), zero_add,
+        show k - 1 + 1 = k by omega, certA_eq_shift hk1 hk2]
+    have h := intDivFloor_approx_real (DyadicVec.get 11 aShiftVec (k - 1) * (Int.ofNat F34_SCALE) * SCALE_INT)
+      (b := certDenom * k * k * k * k) (by unfold certDenom; positivity)
+    have hrew : ((DyadicVec.get 11 aShiftVec (k - 1) * (Int.ofNat F34_SCALE) * SCALE_INT : Int) : ℝ) /
+        (((certDenom * k * k * k * k : Nat) : ℝ) * S_REAL) =
+        ((DyadicVec.get 11 aShiftVec (k - 1) : Int) : ℝ) / (certDenom : ℝ) * (F34_SCALE : ℝ) / (k : ℝ) ^ 4 := by
+      simp only [Int.ofNat_eq_natCast]; push_cast; rw [SCALE_INT_cast]
+      field_simp [hS.ne', show (certDenom : ℝ) ≠ 0 by unfold certDenom; norm_num,
+        show (k : ℝ) ≠ 0 by positivity]
+    rwa [hrew] at h
+  have hc_zero : ∀ k, 2001 ≤ k → k ≤ 2048 → DyadicVec.get 11 aF4ScaledVec (k - 1) = 0 := by
+    intro k hk1 hk2
+    unfold aF4ScaledVec
+    rw [DyadicVec.mapIdx_get _ 11 0 aShiftVec (k - 1) (by omega), zero_add,
+        aShiftVec_tail_zero (k - 1) (by omega) (by omega)]
+    simp [intDivFloor]
+  by_cases hj6144 : j = 6144
+  · subst hj6144
+    have hb : ((6144 : Nat) == N_PANELS) = true := rfl
+    simp only [f4Node, hb, ↓reduceIte, f4AtPiScaled_eq]
+    rw [DyadicVec.sumIdxInt_eq _ 11 0 aF4ScaledVec]
+    simp only [zero_add]
+    have hpi : ((6144 : Nat) : ℝ) * π / 6144 = π := by push_cast; ring
+    rw [hpi]
+    have hsum_eq : (((2 * ∑ m ∈ Finset.range (2 ^ 11), (if (m + 1) % 2 == 1 then -DyadicVec.get 11 aF4ScaledVec m else DyadicVec.get 11 aF4ScaledVec m) : Int) : ℝ) / S_REAL) =
+        2 * ∑ k ∈ Finset.Icc 1 2000, (-1 : ℝ) ^ k * (((DyadicVec.get 11 aF4ScaledVec (k - 1) : Int) : ℝ) / S_REAL) := by
+      rw [Int.cast_mul, Int.cast_ofNat, mul_div_assoc, Int.cast_sum, Finset.sum_div]
+      refine congrArg ((2 : ℝ) * ·) ?_
+      have hcut : ∑ m ∈ Finset.range (2 ^ 11), ((if (m + 1) % 2 == 1 then -DyadicVec.get 11 aF4ScaledVec m else DyadicVec.get 11 aF4ScaledVec m : Int) : ℝ) / S_REAL =
+          ∑ m ∈ Finset.range 2000, ((if (m + 1) % 2 == 1 then -DyadicVec.get 11 aF4ScaledVec m else DyadicVec.get 11 aF4ScaledVec m : Int) : ℝ) / S_REAL := by
+        symm
+        refine Finset.sum_subset (fun m hm => Finset.mem_range.mpr (by have := Finset.mem_range.mp hm; omega))
+          (fun m hm hnot => ?_)
+        have hlt2048 : m < 2048 := by have := Finset.mem_range.mp hm; norm_num at this; exact this
+        have hm1 : 2001 ≤ m + 1 := by by_contra h; exact hnot (Finset.mem_range.mpr (by omega))
+        have hz := hc_zero (m + 1) hm1 (by omega)
+        simp only [Nat.add_sub_cancel] at hz
+        rw [hz]; simp only [neg_zero, ite_self, Int.cast_zero, zero_div]
+      rw [hcut]
+      refine Finset.sum_bij (fun m _ => m + 1) (fun m hm => Finset.mem_Icc.mpr (by have := Finset.mem_range.mp hm; omega))
+        (fun _ _ _ _ h => by omega)
+        (fun k hk => ⟨k - 1, Finset.mem_range.mpr (by have := Finset.mem_Icc.mp hk; omega), by have := Finset.mem_Icc.mp hk; omega⟩)
+        (fun m _ => ?_)
+      simp only [Nat.add_sub_cancel]
+      rcases Nat.mod_two_eq_zero_or_one (m + 1) with hmod | hmod
+      · have hbf : ((m + 1) % 2 == 1) = false := by rw [hmod]; rfl
+        have hpow : (-1 : ℝ) ^ (m + 1) = 1 := by
+          obtain ⟨q, hq⟩ : ∃ q, m + 1 = 2 * q := ⟨(m + 1) / 2, by omega⟩
+          rw [hq, pow_mul]; norm_num
+        simp only [hbf, Bool.false_eq_true, ↓reduceIte, hpow, one_mul]
+      · have hbt : ((m + 1) % 2 == 1) = true := by rw [hmod]; rfl
+        have hpow : (-1 : ℝ) ^ (m + 1) = -1 := by
+          obtain ⟨q, hq⟩ : ∃ q, m + 1 = 2 * q + 1 := ⟨(m + 1) / 2, by omega⟩
+          rw [hq, pow_succ, pow_mul]; norm_num
+        simp only [hbt, ↓reduceIte, Int.cast_neg, neg_div, hpow, neg_one_mul]
+    have hf4_eq : (F34_SCALE : ℝ) * f4Osc certA 2000 π =
+        2 * ∑ k ∈ Finset.Icc 1 2000, (-1 : ℝ) ^ k * (certA k * (F34_SCALE : ℝ) / (k : ℝ) ^ 4) := by
+      unfold f4Osc; rw [mul_left_comm, Finset.mul_sum]
+      congr 1; refine Finset.sum_congr rfl fun k _ => by rw [Real.cos_nat_mul_pi]; ring
+    rw [hsum_eq, hf4_eq, ← mul_sub, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2), ← Finset.sum_sub_distrib]
+    calc
+      2 * |∑ k ∈ Finset.Icc 1 2000, ((-1 : ℝ) ^ k * (((DyadicVec.get 11 aF4ScaledVec (k - 1) : Int) : ℝ) / S_REAL) -
+          (-1 : ℝ) ^ k * (certA k * (F34_SCALE : ℝ) / (k : ℝ) ^ 4))|
+        ≤ 2 * ∑ k ∈ Finset.Icc 1 2000, |(-1 : ℝ) ^ k * (((DyadicVec.get 11 aF4ScaledVec (k - 1) : Int) : ℝ) / S_REAL) -
+            (-1 : ℝ) ^ k * (certA k * (F34_SCALE : ℝ) / (k : ℝ) ^ 4)| :=
+            mul_le_mul_of_nonneg_left (Finset.abs_sum_le_sum_abs _ _) (by norm_num)
+      _ ≤ 2 * ∑ _k ∈ Finset.Icc 1 2000, (1 / S_REAL) := by
+            refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun k hk => ?_) (by norm_num)
+            have hkm := Finset.mem_Icc.mp hk
+            rw [← mul_sub, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul]
+            exact hc_approx k hkm.1 hkm.2
+      _ ≤ (F4_ERR_SC : ℝ) / S_REAL := by
+            rw [Finset.sum_const, Nat.card_Icc, nsmul_eq_mul, S_REAL_eq]; unfold F4_ERR_SC; norm_num
+  · have hb : (j == N_PANELS) = false := beq_false_of_ne hj6144
+    simp only [f4Node, hb, Bool.false_eq_true, ↓reduceIte]
+    set q := j / 3; set r := j % 3
+    have hq : q < 2048 := by omega
+    have hr : r < 3 := Nat.mod_lt j (by omega)
+    have hjeq : 3 * q + r = j := Nat.div_add_mod j 3
+    have hlookup : fftF4Lookup j = (DyadicVec.getRev 12 (radix2FftDIF 12 fftTws12 (buildCosetInput r aF4ScaledVec)) q).1 := by
+      unfold fftF4Lookup
+      have hr_cases : r = 0 ∨ r = 1 ∨ r = 2 := by omega
+      rcases hr_cases with hr0 | hr1 | hr2
+      · change (match r with | 0 => DyadicVec.getRev 11 fftF4_r0 q | 1 => DyadicVec.getRev 11 fftF4_r1 q | _ => DyadicVec.getRev 11 fftF4_r2 q) = _
+        rw [hr0]; exact quarter_match_re 0 aF4ScaledVec _ _ _ _ fftF4_r0_q0_ok fftF4_r0_q1_ok fftF4_r0_q2_ok fftF4_r0_q3_ok q hq
+      · change (match r with | 0 => DyadicVec.getRev 11 fftF4_r0 q | 1 => DyadicVec.getRev 11 fftF4_r1 q | _ => DyadicVec.getRev 11 fftF4_r2 q) = _
+        rw [hr1]; exact quarter_match_re 1 aF4ScaledVec _ _ _ _ fftF4_r1_q0_ok fftF4_r1_q1_ok fftF4_r1_q2_ok fftF4_r1_q3_ok q hq
+      · change (match r with | 0 => DyadicVec.getRev 11 fftF4_r0 q | 1 => DyadicVec.getRev 11 fftF4_r1 q | _ => DyadicVec.getRev 11 fftF4_r2 q) = _
+        rw [hr2]; exact quarter_match_re 2 aF4ScaledVec _ _ _ _ fftF4_r2_q0_ok fftF4_r2_q1_ok fftF4_r2_q2_ok fftF4_r2_q3_ok q hq
+    rw [hlookup]
+    have hgen := generic_coset_fft_sound aF4ScaledVec (fun k => certA k * (F34_SCALE : ℝ) / (k : ℝ) ^ 4) 19000
+      l1_f4_bound hc_approx (fun k hk1 hk2 => hc_zero k hk1 (by omega)) r hr q hq
+    dsimp only at hgen
+    rw [hjeq] at hgen
+    have hre_eq : (toC (DyadicVec.getRev 12 (radix2FftDIF 12 fftTws12 (buildCosetInput r aF4ScaledVec)) q) -
+        ∑ k ∈ Finset.Icc 1 2000, ((certA k * (F34_SCALE : ℝ) / (k : ℝ) ^ 4 : ℝ) : ℂ) *
+          Complex.exp (((k : ℝ) * ((j : ℝ) * π / 6144) : ℝ) * Complex.I)).re =
+        ((DyadicVec.getRev 12 (radix2FftDIF 12 fftTws12 (buildCosetInput r aF4ScaledVec)) q).1 : ℝ) / S_REAL -
+        ∑ k ∈ Finset.Icc 1 2000, (certA k * (F34_SCALE : ℝ) / (k : ℝ) ^ 4) * Real.cos ((k : ℝ) * ((j : ℝ) * π / 6144)) := by
+      rw [Complex.sub_re, toC_re, Complex.re_sum]
+      congr 1
+      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [Complex.exp_mul_I, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero,
+          Complex.add_re, Complex.cos_ofReal_re, Complex.mul_I_re, Complex.sin_ofReal_im, neg_zero, add_zero]
+    have hf4_eq : (F34_SCALE : ℝ) * f4Osc certA 2000 ((j : ℝ) * π / 6144) =
+        2 * ∑ k ∈ Finset.Icc 1 2000, (certA k * (F34_SCALE : ℝ) / (k : ℝ) ^ 4) * Real.cos ((k : ℝ) * ((j : ℝ) * π / 6144)) := by
+      unfold f4Osc; rw [mul_left_comm, Finset.mul_sum]
+      congr 1; refine Finset.sum_congr rfl fun k _ => by ring
+    have hdiff_eq : (((2 : Int) * (DyadicVec.getRev 12 (radix2FftDIF 12 fftTws12 (buildCosetInput r aF4ScaledVec)) q).1 : Int) : ℝ) / S_REAL -
+        (F34_SCALE : ℝ) * f4Osc certA 2000 ((j : ℝ) * π / 6144) =
+        2 * (((DyadicVec.getRev 12 (radix2FftDIF 12 fftTws12 (buildCosetInput r aF4ScaledVec)) q).1 : ℝ) / S_REAL -
+          ∑ k ∈ Finset.Icc 1 2000, (certA k * (F34_SCALE : ℝ) / (k : ℝ) ^ 4) * Real.cos ((k : ℝ) * ((j : ℝ) * π / 6144))) := by
+      rw [hf4_eq]; push_cast; ring
+    have hnum : 2 * ((1 + 1441 / S_REAL) ^ 12 * 12 * (4096 * (2 / S_REAL) + (1441 / S_REAL) * (19000 * (1 + 1441 / S_REAL) + 2000 * (4 / S_REAL))) +
+        19000 * (1441 / S_REAL) + 2000 * (4 / S_REAL)) ≤ (F4_ERR_SC : ℝ) / S_REAL := by
+      rw [S_REAL_eq]; unfold F4_ERR_SC; norm_num
+    rw [hdiff_eq, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2), ← hre_eq]
+    exact le_trans (mul_le_mul_of_nonneg_left (le_trans (Complex.abs_re_le_norm _) hgen) (by norm_num)) hnum
+
+end ZhangZagierC82a
