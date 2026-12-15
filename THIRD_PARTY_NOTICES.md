@@ -11,11 +11,11 @@ The upper-bound package reuses 25 integer polynomial factors (5 monic degree-112
    - **Upstream license**: Creative Commons Attribution 4.0 International (**CC BY 4.0**, [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/)).
    - **Changes made**: Integer polynomial coefficients are unchanged; multiplicities were re-optimized, and all Lean 4 proofs and numerical certificates in this repository are new.
 
-2. **Vidit Patankar (2026)** — *Certificates for Zhang–Zagier height constant `C_82a`* (`v6`, [`vidigoat/optimization-records`](https://github.com/vidigoat/optimization-records/tree/e3bae2ea40c8b1f764a1ba08bcd21fe513b2c45d/tao/certificates/c82/v6), `[Pat26f]`, and `v4` `n11_10_6` for `numCoeffs_19`).
+2. **Vidit Patankar (2026)** — *Certificates for Zhang–Zagier height constant `C_82a`* (`v6`, [`vidigoat/optimization-records`](https://github.com/vidigoat/optimization-records/tree/e3bae2ea40c8b1f764a1ba08bcd21fe513b2c45d/tao/certificates/c82/v6), `[Pat26f]`; and `v4` `n11_10_6` for `numCoeffs_19`, [`vidigoat/optimization-records@79ce0df`](https://github.com/vidigoat/optimization-records/blob/79ce0dfb211a67ff7e387b58b0d19ff1d6accfba/tao/certificates/c82/v4/certificate.json)).
    - **Contribution**: numerator polynomial factors included among the 20 reused numerators.
    - **Upstream license**: MIT License (full notice reproduced below).
 
-3. **Ricardo Pinho (2026)** — *Degree-104 joint certificate for `C82`* ([`rpinho/math-certificates`](https://github.com/rpinho/math-certificates/tree/1941674cb81a0527f713d960982ec5ec4c2f3d0d/c82/degree104-joint), `[Pin26c]`, and round-10 numerator `N82r10_1bbacf8ab38a` for `numCoeffs_18`).
+3. **Ricardo Pinho (2026)** — *Degree-104 joint certificate for `C82`* ([`rpinho/math-certificates`](https://github.com/rpinho/math-certificates/tree/1941674cb81a0527f713d960982ec5ec4c2f3d0d/c82/degree104-joint), `[Pin26c]`; and round-10 numerator `N82r10_1bbacf8ab38a` for `numCoeffs_18`, [`rpinho/math-certificates@977121e`](https://github.com/rpinho/math-certificates/blob/977121e04d22dd9cde69e3765b3eed2a78376e3d/c82/degree104-joint/certificate.json)).
    - **Contribution**: numerator polynomial factor `numCoeffs_18` (`N82r10_1bbacf8ab38a`).
    - **Upstream license**: MIT License (full notice reproduced below).
 
@@ -24,7 +24,7 @@ The upper-bound package reuses 25 integer polynomial factors (5 monic degree-112
 
 ## Lower-Bound Package (`lower-bound-lean/`)
 
-The lower-bound package builds on the signed trigonometric measure framework used in Sonny (`[Son2026a]`) and Alexander LaVerdi (`[LaV2026a]`). Its four auxiliary polynomials ($X$, $X - 1$, degree 4, and degree 8) are classical / previously published polynomials tabulated in Tejasvi Singh Tomar, *A lower bound for the essential minimum of the Zhang–Zagier height* ([hexagonmath.org/pdf/2611.00478v2](https://hexagonmath.org/pdf/2611.00478v2), Section 5, pp. 8–9, Table 1, entries 1, 2, 4, and 5), used here with re-optimized weights and degree-2000 Fourier coefficients. No code from `[Son2026a]`, `[LaV2026a]`, or Tomar is imported.
+The lower-bound package builds on the signed trigonometric measure framework used in Sonny (`[Son2026a]`) and Alexander LaVerdi (`[LaV2026a]`). Its four auxiliary polynomials ($X$, $X - 1$, degree 4, and degree 8) are classical / previously published polynomials tabulated in Tejasvi Singh Tomar, *A lower bound for the essential minimum of the Zhang–Zagier height* ([hexagonmath.org/pdf/2611.00478v2](https://hexagonmath.org/pdf/2611.00478v2), Section 4, p. 5, Table 1, entries 1, 2, 4, and 5), used here with re-optimized weights and degree-2000 Fourier coefficients. No code from `[Son2026a]`, `[LaV2026a]`, or Tomar is imported.
 
 ## Reproduced Upstream MIT License Notices
 

@@ -30,7 +30,7 @@ Among tabulated Doche-family bounds on `constants/82a.md`, the proved bound $157
 ## Polynomial Provenance
 
 - **Reused factors**: 5 monic degree-112 denominators and 20 numerators, with unchanged integer coefficients.
-- **Upstream provenance**: Compiled in `[LaV2026b]` (`certificate.json`), originating from `[Son2026b]`, Vidit Patankar (`[Pat26f]` and v4 `n11_10_6` for `numCoeffs_19`), and Ricardo Pinho (round-10 `N82r10_1bbacf8ab38a` for `numCoeffs_18`). See [`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) for license notices.
+- **Upstream provenance**: Compiled in `[LaV2026b]` (`certificate.json`), originating from `[Son2026b]`, Vidit Patankar (`[Pat26f]` and v4 `n11_10_6` for `numCoeffs_19` at [`vidigoat/optimization-records@79ce0df`](https://github.com/vidigoat/optimization-records/blob/79ce0dfb211a67ff7e387b58b0d19ff1d6accfba/tao/certificates/c82/v4/certificate.json)), and Ricardo Pinho (round-10 `N82r10_1bbacf8ab38a` for `numCoeffs_18` at [`rpinho/math-certificates@977121e`](https://github.com/rpinho/math-certificates/blob/977121e04d22dd9cde69e3765b3eed2a78376e3d/c82/degree104-joint/certificate.json)). See [`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) for license notices.
 - **New in this repository**: Re-optimized multiplicities (`D_cert = 1000000176` vs LaVerdi's `1000000064`, `Q_cert = 2^20`) together with new Lean-checkable Bézout, factorization, and dyadic-integration proofs.
 
 ## Proof Architecture

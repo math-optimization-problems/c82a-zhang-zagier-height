@@ -17,7 +17,8 @@ project:
     numerators) have unchanged integer coefficients from [Son2026b], Patankar,
     and Pinho (compiled in [LaV2026b]), with re-optimized multiplicities
     (D_cert = 1000000176, Q_cert = 2^20), 100 modular Bezout identities mod 10007,
-    320-bit approximate factorizations with >= exp(-60) bounds along T(e^{i theta}),
+    320-bit approximate factorizations (with a uniform >= exp(-60) lower bound
+    for each approximate denominator product along T(e^{i theta})),
     and a 16-shard 52-bit adaptive dyadic integrator.
   authors:
     - "G. Du"
@@ -54,9 +55,10 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       Prior upper bound C_82a <= 0.2519694883 ([Pat26f]); Patankar [Pat26f] and
-      Patankar v4 (n11_10_6, numCoeffs_19) contribute numerator factors included
-      among the 20 numerators reused with unchanged integer coefficients via
-      [LaV2026b].
+      Patankar v4 (n11_10_6, numCoeffs_19, commit
+      79ce0dfb211a67ff7e387b58b0d19ff1d6accfba, tao/certificates/c82/v4/certificate.json)
+      contribute numerator factors included among the 20 numerators reused with
+      unchanged integer coefficients via [LaV2026b].
   - title: "Degree-104 joint certificate for C82"
     authors:
       - "Ricardo Pinho"
@@ -68,8 +70,9 @@ sources:
     note: >-
       Prior candidate upper bound C_82a <= 0.2519694759* ([Pin26c]) using six
       degree-104 denominators; Pinho's round-10 numerator N82r10_1bbacf8ab38a
-      (numCoeffs_18) is among the 20 numerators reused with unchanged integer
-      coefficients via [LaV2026b].
+      (numCoeffs_18, commit 977121e04d22dd9cde69e3765b3eed2a78376e3d,
+      c82/degree104-joint/certificate.json) is among the 20 numerators reused
+      with unchanged integer coefficients via [LaV2026b].
   - title: "PR-#330-Free Certified Upper Bound Below 0.2518731 and Multi-Lattice Sixth-Polynomial Exclusion Evidence for the Zhang-Zagier Height Essential Minimum"
     authors:
       - "Sonny"
@@ -122,7 +125,7 @@ sources:
     relationship: "background"
     note: >-
       Public problem table defining C_82a and tracking upper and lower bounds.
-  - title: "Preprint reporting a claimed upper bound of 0.2508209 for the Zhang-Zagier height essential minimum"
+  - title: "An Upper Bound for the Essential Minimum of the Zhang-Zagier Height"
     authors:
       - "Adam Shenxiong Li"
     id: "https://www.preprints.org/manuscript/202612.0859"

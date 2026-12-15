@@ -99,8 +99,8 @@ sources:
     relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
-      Hosted on HexagonMath (not arXiv). Proves C_82a >= 0.24982933; Section 5,
-      pp. 8-9 (Table 1) lists the four previously known auxiliary polynomials
+      Hosted on HexagonMath (not arXiv). Proves C_82a >= 0.24982933; Section 4,
+      p. 5 (Table 1) lists the four previously known auxiliary polynomials
       (entries 1, 2, 4, and 5: X, X - 1, and degrees 4 and 8) reused here with
       re-optimized weights and degree-2000 Fourier coefficients.
   - title: "Certified lower bound for the essential minimum of the Zhang-Zagier height (C_82 >= 19518/78125 = 0.2498304)"
