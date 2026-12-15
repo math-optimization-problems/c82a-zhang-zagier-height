@@ -1,6 +1,6 @@
 name = "C82aUB"
 version = "0.1.0"
-defaultTargets = ["C82aUB", "Challenge", "Solution"]
+defaultTargets = ["Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"

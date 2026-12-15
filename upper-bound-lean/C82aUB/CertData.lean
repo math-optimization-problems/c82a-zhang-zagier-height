@@ -10,7 +10,7 @@ def D_cert : Nat := 1000000176
 def Q_cert : Nat := 1048576
 def PRIME_P_cert : Nat := 10007
 def mahlerUb52_cert : Int := 1134306020428788
-def posIntUb52_cert : Int := 28306885115
+def posIntUb52_cert : Int := 28306658527
 
 def denMult_0 : Nat := 3281155
 def denDeg_0 : Nat := 112

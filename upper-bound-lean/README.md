@@ -1,58 +1,76 @@
-# Certified Upper Bound for the Zhang–Zagier Height Essential Minimum (`C_82a <= 157420511/625000000`)
+# Upper Bound for the Zhang–Zagier Height Essential Minimum (`C_82a <= 157420511/625000000`)
 
-This self-contained Lean 4.36.0 (`Mathlib v4.36.0`) formalization proves `ZhangZagierC82aUB.zhang_zagier_essential_minimum_upper_bound`: for every $\varepsilon > 0$, there exist infinitely many distinct primitive irreducible polynomials $P \in \mathbb{Z}[X]$ with positive leading coefficient and positive degree whose Zhang–Zagier logarithmic height $h_Z(P) = h(\alpha) + h(1 - \alpha)$ satisfies
+This directory contains a Lean 4.36.0 (`Mathlib v4.36.0`) formalization of `ZhangZagierC82aUB.zhang_zagier_essential_minimum_upper_bound`: for every $\varepsilon > 0$, there exist infinitely many distinct primitive irreducible polynomials $P \in \mathbb{Z}[X]$ with positive leading coefficient and positive degree whose Zhang–Zagier logarithmic height satisfies
 
-$$h_Z(P) \le \frac{157420511}{625000000} + \varepsilon = 0.2518728176 + \varepsilon,$$
+$$h_Z(P) \le \frac{157420511}{625000000} + \varepsilon = 0.2518728176 + \varepsilon.$$
 
-establishing the unconditional upper bound $C_{82a} \le 157420511 / 625000000 = 0.2518728176$ for constant `82a` in [`teorth/optimizationproblems`](https://teorth.github.io/optimizationproblems/constants/82a.html), using only standard axioms (`propext`, `Classical.choice`, `Quot.sound`) without `native_decide`.
+- **Implied bound**: $C_{82a} \le 157420511 / 625000000 = 0.2518728176$, narrowing the gap to this repository's lower bound (`../lower-bound-lean/`, $0.2498325$) to $0.0020403176$.
+- **Verification**: `Solution.lean` proves `ZhangZagierC82aUB.zhang_zagier_essential_minimum_upper_bound` without importing `Challenge.lean`, using only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) and no `native_decide`. `Challenge.lean` contains an intentional `sorry` placeholder for Comparator checking.
 
 ## Mathematical Background & Comparison with Prior Literature
 
-For a primitive irreducible polynomial $P \in \mathbb{Z}[X]$ with positive leading coefficient $a_d > 0$ and complex root multiset $Z(P)$, the Zhang–Zagier height is
+For a primitive irreducible polynomial $P \in \mathbb{Z}[X]$ with positive leading coefficient $a_d > 0$ and complex root multiset $Z(P)$,
 
-$$h_Z(P) = \frac{1}{\deg P}\left(2 \log a_d + \sum_{z \in Z(P)} \bigl(\log^+ |z| + \log^+ |1 - z|\bigr)\right),$$
+$$h_Z(P) = \frac{1}{\deg P}\left(2 \log a_d + \sum_{z \in Z(P)} \bigl(\log^+ |z| + \log^+ |1 - z|\bigr)\right).$$
 
-and the essential minimum tracked as constant `82a` in `teorth/optimizationproblems` is $C_{82a} := \sup \{ H \in \mathbb{R} : \{\alpha \in \overline{\mathbb{Q}} \setminus \{0, 1\} : h(\alpha) + h(1 - \alpha) \le H\} \text{ is finite} \}$ (equivalently $\liminf_{\alpha \in \overline{\mathbb{Q}} \setminus \{0, 1\}} (h(\alpha) + h(1 - \alpha))$). Choosing one root $\alpha$ from each distinct primitive irreducible polynomial $P \in \mathbb{Z}[X]$ with positive leading coefficient yields pairwise distinct algebraic numbers (by uniqueness of normalized minimal polynomials), and $P(1 - X)$ maps each root $z$ to $1 - z$ without changing $|a_d|$, so $h_Z(P) = h(\alpha) + h(1 - \alpha)$.
+Constant `82a` in [`teorth/optimizationproblems`](https://teorth.github.io/optimizationproblems/constants/82a.html) is $C_{82a} := \sup \{ H \in \mathbb{R} : \{\alpha \in \overline{\mathbb{Q}} : h(\alpha) + h(1 - \alpha) \le H\} \text{ is finite} \}$. Choosing one root $\alpha$ from each distinct primitive irreducible polynomial $P \in \mathbb{Z}[X]$ with positive leading coefficient yields pairwise distinct algebraic numbers (by uniqueness of normalized minimal polynomials), and $P(1 - X)$ maps each root $z$ to $1 - z$ without changing $|a_d|$, so $h_Z(P) = h(\alpha) + h(1 - \alpha)$.
 
-- **Classical bounds**: Zagier (1993, `[Zag93]`) proved $C_{82a} \ge \frac{1}{2}\log\frac{1+\sqrt{5}}{2} \approx 0.2406059$; Flammang (2018, `[F18]`) raised the lower bound to $0.24874$; recent signed-measure certificates reach $0.249832329^*$ (`[LaV2026a]`).
-- **Doche's upper-bound method (`[Doc01b]`)**: **Christophe Doche (2001)**, *Zhang–Zagier heights of perturbed polynomials*, J. Théor. Nombres Bordeaux 13(1) (2001), 103–110 ([doi:10.5802/jtnb.307](https://doi.org/10.5802/jtnb.307)), introduced the symmetric Fermat-like rational construction $P_k = B_T^{2^k} + A_T^{2^k}$ and proved $C_{82a} \le 0.25444$.
-- **Subsequent Doche-family upper bounds** on `constants/82a.md` (an asterisk `*` denotes an unrefereed candidate entry on `teorth/optimizationproblems`): `[Pat26f]` ($0.2519694883$), `[Pin26c]` ($0.2519694759^*$, six degree-104 denominators), `[Son2026b]` ($0.2518731^*$, 5 degree-112 denominators), `[LaV2026b]` ($0.2518729^*$, 5 degree-112 denominators and 20 numerators at total degree $1{,}000{,}000{,}064$), and `[Feng2026a82]` ($< 0.2518728179^*$).
+- **Lower bounds**: Zagier (1993) proved $C_{82a} \ge \frac{1}{2}\log\frac{1+\sqrt{5}}{2} \approx 0.2406059$, Doche (2001) proved $0.24824$, Flammang (2018) proved $0.24874$, LaVerdi (2026) gave $0.249832329^*$, and `../lower-bound-lean/` in this repository proves $0.2498325$.
+- **Doche's upper-bound method**: Christophe Doche (2001), *Zhang–Zagier heights of perturbed polynomials*, J. Théor. Nombres Bordeaux 13(1) (2001), 103–110 ([doi:10.5802/jtnb.307](https://doi.org/10.5802/jtnb.307)), introduced a rational perturbation limit-point construction (using power differences $B^n - A^n$) and proved $C_{82a} \le 0.25444$. Following Doche's limit-point method, `C82aUB.Doche` uses the dyadic sum family $P_k = B_T^{2^k} + A_T^{2^k}$ ($k \ge 1$) with $T(X) = X - X^2$ and proves an infinitude criterion sufficient for the upper bound.
+- **Subsequent Doche-family upper bounds** on `constants/82a.md` (an asterisk `*` denotes limited independent verification on `teorth/optimizationproblems`):
+  - [Patankar 2026](https://github.com/vidigoat/optimization-records/tree/e3bae2ea40c8b1f764a1ba08bcd21fe513b2c45d/tao/certificates/c82/v6) (`[Pat26f]`, $0.2519694883$),
+  - [Pinho 2026](https://github.com/rpinho/math-certificates/tree/1941674cb81a0527f713d960982ec5ec4c2f3d0d/c82/degree104-joint) (`[Pin26c]`, $0.2519694759^*$, six degree-104 denominators),
+  - [Sonny 2026](https://doi.org/10.5281/zenodo.24651446) (`[Son2026b]`, $0.2518731^*$, five degree-112 denominators),
+  - [LaVerdi 2026](https://github.com/alexanderlvdi/verified-results/tree/fbfaaf3b7cd3bfb419db6e7885b531a00d528b8b/26-zhang-zagier-c82) (`[LaV2026b]`, $0.2518729^*$, five degree-112 denominators and 20 numerators at total degree $1{,}000{,}000{,}064$),
+  - [Feng 2026](https://github.com/kelvinfkr/tao-82a-certificate-20261207/tree/557abb820a4b74ada2da94d85f8ad134ec40c928) (`[Feng2026a82]`, listed as $< 0.2518728179^*$, Arb endpoint $\approx 0.251872817850$).
+- **Non-Doche preprint**: Adam Shenxiong Li (2026-12-08), [preprints.org/manuscript/202612.0859](https://www.preprints.org/manuscript/202612.0859), reports a claimed upper bound of $0.2508209$ (not tabulated on `teorth/optimizationproblems` as of this writing and not verified here).
 
-Adapting Doche's (2001) limit-point theorem and formalizing the algebraic, complex-analytic, and numerical-integration steps in Lean 4.36.0, this repository proves $C_{82a} \le 157420511/625000000 = 0.2518728176$.
+Among tabulated Doche-family bounds on `constants/82a.md`, the proved bound $157420511/625000000 = 0.2518728176$ improves on `[Feng2026a82]`'s listed bound by $3.0 \times 10^{-10}$ (and by $\approx 2.50 \times 10^{-10}$ over Feng's Arb endpoint).
+
+## Polynomial Provenance
+
+- **Reused factors**: 5 monic degree-112 denominators and 20 numerators, with unchanged integer coefficients.
+- **Upstream provenance**: Compiled in `[LaV2026b]` (`certificate.json`), originating from `[Son2026b]`, Vidit Patankar (`[Pat26f]` and v4 `n11_10_6` for `numCoeffs_19`), and Ricardo Pinho (round-10 `N82r10_1bbacf8ab38a` for `numCoeffs_18`). See [`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) for license notices.
+- **New in this repository**: Re-optimized multiplicities (`D_cert = 1000000176` vs LaVerdi's `1000000064`, `Q_cert = 2^20`) together with new Lean-checkable Bézout, factorization, and dyadic-integration proofs.
 
 ## Proof Architecture
 
 The Lean project contains 37 `.lean` source files (`Solution.lean` does not import `Challenge.lean`):
 
 1. **Problem Statement (`Challenge.lean`)**:
-   Defines `complexRoots`, `zhangZagierHeight`, `c82aUbTarget := 157420511 / 625000000`, and `zhang_zagier_essential_minimum_upper_bound` purely in Mathlib vocabulary.
-2. **Doche Limit-Point Reduction (`C82aUB/Potential.lean`, `C82aUB/Doche.lean`)**:
-   Proves Jensen's circle-average Mahler identity and `doche_upper_bound_infinite` for any coprime monic denominator family and numerator family whose weighted numerator degree is strictly below the scaled denominator degree. For each $k$, factoring $P_k = B_T^{2^k} + A_T^{2^k}$ into monic irreducible polynomials expresses the height of $P_k$ as a degree-weighted average of the heights of its monic irreducible factors, so at least one monic irreducible factor $F_k \mid P_k$ has height no greater than that of $P_k$. Numerator–denominator coprimality rules out any common factor across distinct $P_j$ and $P_k$ ($j \ne k$), ensuring that the chosen factors $F_k$ are pairwise distinct, while the $O(2^{-k})$ error vanishes as $k \to \infty$ so that for every $\varepsilon > 0$ infinitely many distinct factors satisfy $h_Z(F_k) \le 157420511/625000000 + \varepsilon$.
+   Defines `complexRoots`, `zhangZagierHeight`, `c82aUbTarget := 157420511 / 625000000`, and `zhang_zagier_essential_minimum_upper_bound` over Mathlib.
+2. **Doche Infinitude Criterion (`C82aUB/Potential.lean`, `C82aUB/Doche.lean`)**:
+   - Let $T(X) = X - X^2$, $B_T(X) = \bigl(\prod_i R_i^{Q m_i}\bigr)(T(X))$ of degree $2 Q D$ (with $Q = 1048576 = 2^{20}$, $D = 1000000176$, $QD = 1048576184549376$), and $A_T(X) = \bigl(\prod_j S_j^{n_j}\bigr)(T(X))$ with $\deg A_T < 2 Q D$.
+   - For each $k \ge 1$, $P_k = B_T^{2^k} + A_T^{2^k}$ has degree $2^k \cdot 2 Q D$. Factoring $P_k$ into monic irreducible factors expresses $h_Z(P_k)$ as a degree-weighted average of its factors' heights, giving a monic irreducible factor $F_k \mid P_k$ with $h_Z(F_k) \le B + \log 2 / (2^k Q D)$.
+   - Pairwise coprimality of $P_j, P_k$ ($j \ne k$) guarantees that the factors $F_k$ are pairwise distinct, yielding infinitely many primitive irreducible polynomials with height $\le B + \varepsilon$ for every $\varepsilon > 0$.
 3. **Algebraic Factorization & Modular Bézout Coprimality (`C82aUB/CertData.lean`, `C82aUB/BezoutCert.lean`, `C82aUB/QuadCore.lean`, `C82aUB/QuadAlgSound.lean`)**:
-   - Encodes the `5` monic degree-112 integer denominator factors (`denDeg_0..4 = 112`) and `20` integer numerator factors (`numDeg_0..19`) with total degree scale `D_cert = 1000000176` and denominator-exponent multiplier `Q_cert = 1048576` ($2^{20}$).
-   - Certifies `100` pairwise modular Bézout coprimality identities modulo `PRIME_P_cert = 10007` (`BezoutCert.lean`), lifted to $\mathbb{Z}[X]$ via Gauss's Lemma (`QuadAlgSound.lean`).
-   - Certifies `320`-bit fixed-point root factorizations for each of the five denominator polynomials (`mahlerUb52_cert = 1134306020428788` at scale $2^{52}$ records the normalized exact weighted log-Mahler upper bound with approximation error already included). To bridge from each denominator's fixed-point approximate quadratic-factor product to the corresponding exact integer denominator polynomial, the 52-bit panel certificate establishes a per-denominator uniform modulus lower bound $\ge \exp(-60)$ on the upper semicircle (extended to the full unit circle by complex conjugation in `QuadAlgSound.lean` and `Solution.lean`), converting each denominator's fixed-point coefficient error into a certified logarithmic error bound before forming the weighted sum.
-4. **Two-Mode Shifted Pure-`Nat` Adaptive Dyadic Integration (`C82aUB/KernelCore.lean`, `C82aUB/KernelSound.lean`, `C82aUB/NatData.lean`, `C82aUB/Ord2Core.lean`, `C82aUB/Ord2SoundA.lean`–`C82aUB/Ord2SoundC3.lean`, `C82aUB/QuadPanelSound.lean`)**:
-   - Implements a Mathlib-free two-mode (`O1Nat` first-order and `SlimO2Nat` second-order) shifted pure-`Nat` adaptive dyadic 52-bit panel integrator whose integration grid is specified by dyadic panel indices and depths, bounding the circle average of the positive part $\log^+ |A_T(e^{i\theta}) / B_T(e^{i\theta})|$ after division by `Q_cert × D_cert` (where `Q_cert` is the denominator-exponent multiplier and `D_cert` is the total degree scale) by `posIntUb52_v2_cert = 28306658527` at scale $2^{52}$ (`28306658527 / 2^52`).
-   - Proves complete soundness of the integer interval arithmetic, trigonometric tables, derivative envelopes, adaptive panel tree summation, and the uniform $\ge \exp(-60)$ semicircle denominator-modulus lower bound.
+   - Certifies 100 pairwise modular Bézout identities modulo `PRIME_P_cert = 10007` (`BezoutCert.lean`), lifted to $U S + V R = c$ ($c \in \mathbb{Z}$, $c \ne 0$) via Gauss's Lemma (`QuadAlgSound.lean`), ruling out common complex roots.
+   - Certifies 320-bit fixed-point approximate factorizations for each of the five denominator polynomials with uniform evaluation-error bounds ($\le 10^{-38}$ on $|w| \le 2$) and a uniform $\ge \exp(-60)$ lower bound on each approximate denominator product along the curve $T(e^{i\theta}) = e^{i\theta} - e^{2i\theta}$ for $\theta \in [0, \pi]$ (extended to $[0, 2\pi]$ by conjugation), bounding each exact denominator's logarithmic Mahler error. The normalized weighted log-Mahler upper bound is `mahlerUb52_cert = 1134306020428788` at scale $2^{52}$.
+4. **Two-Mode Adaptive Dyadic Integration (`C82aUB/KernelCore.lean`, `C82aUB/KernelSound.lean`, `C82aUB/NatData.lean`, `C82aUB/Ord2Core.lean`, `C82aUB/Ord2SoundA.lean`–`C82aUB/Ord2SoundC3.lean`, `C82aUB/QuadPanelSound.lean`)**:
+   - Implements a two-mode (`O1Nat` first-order and `O2Nat` second-order) fixed-point dyadic integrator with 52 fractional bits using shifted `Nat` arithmetic, signed `Int` accumulators, and Horner trigonometric approximations across 1,730 panels (depths 4–20, 383 lists across 16 shards).
+   - Bounds the normalized semicircle integral $\frac{1}{\pi Q D} \int_0^\pi \log^+ |A_T(e^{i\theta}) / B_T(e^{i\theta})|\,d\theta$ (with $QD = 1048576184549376$, equal by conjugate symmetry to the normalized full-circle average) by `posIntUb52_cert / 2^52 = 28306658527 / 2^52`.
 5. **16-Shard Kernel Verification & Assembly (`C82aUB/Shard00.lean`–`C82aUB/Shard15.lean`, `Solution.lean`)**:
-   - Discharges all 16 balanced panel-integration shards, all 100 modular Bézout certificates, and the 320-bit factorization checks inside the Lean 4.36.0 kernel, combining them in `Solution.lean` to prove `zhang_zagier_essential_minimum_upper_bound`.
-
-### Arithmetic and Tactics
-
-All 16 integration shards, modular Bézout checks, and 320-bit polynomial factorization verifiers are discharged inside the Lean 4.36.0 kernel using `decide +kernel` and `decide` (without `native_decide`); complex-analytic, algebraic, and fixed-point soundness proofs use `norm_num`, `ring`, `positivity`, `linarith`, `nlinarith`, `omega`, `field_simp`, and `simp`.
+   - `Solution.lean` combines `mahlerUb52_cert + posIntUb52_cert = 1134334327087315` ($\approx 0.2518728175110 \cdot 2^{52} < 0.2518728176 \cdot 2^{52}$, margin $\approx 8.90 \times 10^{-11}$).
 
 ## Scope & Limitations
 
-- The theorem establishes an unconditional upper bound on the essential minimum $C_{82a}$ (via infinitely many distinct primitive irreducible polynomials with height $\le 157420511/625000000 + \varepsilon$ for every $\varepsilon > 0$) under standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
-- The polynomial family builds on the 5 degree-112 denominator framework introduced in `[Son2026b]` and the 5-denominator, 20-numerator architecture of `[LaV2026b]` (whose total degree is $1{,}000{,}000{,}064$), with offline re-optimized multiplicities (total degree scale `D_cert = 1000000176`) and newly synthesized modular Bézout cofactors, 320-bit root-factorization enclosures, and 16-shard dyadic panel-integration certificates; every algebraic, coprimality, factorization, modulus lower-bound, and integration inequality entering the proof is verified inside Lean 4.36.0.
-- The upper bound $C_{82a} \le 0.2518728176$ remains above known lower bounds ($\approx 0.24983$) and does not determine the exact value of $C_{82a}$.
+- The passage from distinct normalized minimal polynomials to distinct algebraic numbers and to the real essential minimum $C_{82a}$ is proved on paper above; $C_{82a}$ is not defined as a real constant in Lean.
+- This formalization is not independently peer-reviewed.
 
-## Building
+## Building & Verification
 
 ```bash
+lake exe cache get
 lake build
 ```
+
+To print the axioms of the main theorem directly:
+
+```bash
+printf '%s\n' 'import Solution' '#print axioms ZhangZagierC82aUB.zhang_zagier_essential_minimum_upper_bound' | lake env lean --stdin
+```
+
+File checksums are recorded in `SHA256SUMS.txt`.
 
 ## AI Assistance
 
@@ -62,4 +80,4 @@ Prepared with AI assistance.
 
 ## License
 
-This work is licensed under [CC-BY-NC-SA-4.0](../LICENSE) (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International).
+Copyright (c) 2026 G. Du. This work is licensed under [CC-BY-NC-SA-4.0](../LICENSE) (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International).

@@ -4,18 +4,14 @@ version: "v0.4"
 project:
   name: "Lower Bound C_82a >= 99933 / 400000 on the Zhang-Zagier Height Essential Minimum"
   description: >-
-    Self-contained Lean 4.36.0 + Mathlib v4.36.0 formalization establishing the
-    unconditional lower bound C_82a >= 99933 / 400000 = 0.2498325 on the
-    essential minimum of the Zhang-Zagier height h(alpha) + h(1 - alpha)
-    (teorth/optimizationproblems constant 82a): for every H < 99933 / 400000,
-    only finitely many primitive irreducible integer polynomials P with positive
-    leading coefficient and positive degree satisfy zhangZagierHeight P <= H.
-    Combines algebraic resultant and discriminant bounds, Northcott finiteness,
-    the disk superharmonic minimum principle, Frullani-regularized logarithmic
-    energy non-positivity, a degree-2000 Fourier potential with 4 auxiliary
-    polynomials, type-indexed radix-2 DIF-FFT tables, telescoping integration
-    by parts, and 6144-panel 52-bit cubic Hermite verification under standard
-    axioms [propext, Classical.choice, Quot.sound] without native_decide.
+    Proves in Lean 4.36.0 that for every H < 99933 / 400000 = 0.2498325 only
+    finitely many primitive irreducible integer polynomials P with positive
+    leading coefficient and positive degree satisfy zhangZagierHeight P <= H,
+    implying C_82a >= 0.2498325. Uses a K = 2000 signed trigonometric measure
+    with four previously known auxiliary polynomials (re-optimized weights
+    summing to 5102254432721667 / 10^16 < 1), checked in the kernel with
+    52-bit fixed-point arithmetic and adaptive bisection (depth <= 3) across
+    16 shards.
   authors:
     - "G. Du"
   license: "CC-BY-NC-SA-4.0"
@@ -33,6 +29,10 @@ classification:
 sources:
   - title: "Optimization Problems: Constant 82a (Essential minimum of the Zhang-Zagier height)"
     contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
       - name: "Terence Tao"
         role: "maintainer"
     id: "https://teorth.github.io/optimizationproblems/constants/82a.html"
@@ -50,15 +50,15 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       Establishes the lower bound C_82a >= (1/2) log((1 + sqrt(5))/2) = 0.2406059... ([Zag93]).
-  - title: "Positive line bundles on arithmetic varieties"
+  - title: "Positive line bundles on arithmetic surfaces"
     authors:
       - "Shouwu Zhang"
     type: "paper"
-    location: "Journal of the American Mathematical Society 8 (1995), no. 1, 187-221"
+    location: "Annals of Mathematics 136 (1992), no. 3, 569-587"
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      Proves positivity C_82a > 0 of the essential minimum ([Zha95]).
+      Proves positivity C_82a > 0 of the essential minimum ([Zha92]).
   - title: "On the spectrum of the Zhang-Zagier height"
     authors:
       - "Christophe Doche"
@@ -67,29 +67,42 @@ sources:
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      Classical lower bound C_82a >= 0.24824 and upper bound C_82a <= 0.25594 ([Doc01a]).
+      Classical lower bound C_82a >= 0.24824 ([Doc01a]).
   - title: "On the Zhang-Zagier measure"
     authors:
-      - "Valerie Flammang"
+      - "Valérie Flammang"
     type: "paper"
     location: "International Journal of Number Theory 14 (2018), no. 10, 2663-2671"
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      Classical unstarred lower bound C_82a >= 0.24874 ([F18]).
+      Classical lower bound C_82a >= 0.24874 ([F18]) and auxiliary polynomial constructions.
   - title: "Closing the gap around the essential minimum of height functions with linear programming"
     authors:
-      - "Jose Ignacio Burgos Gil"
+      - "José Ignacio Burgos Gil"
       - "Ricardo Menares"
       - "Binggang Qu"
-      - "Martin Sombra"
+      - "Martín Sombra"
     id: "arxiv:2601.18978"
     type: "paper"
     location: "https://arxiv.org/abs/2601.18978"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Linear-programming potential-theory context for essential minima ([BMQS]).
+  - title: "A lower bound for the essential minimum of the Zhang-Zagier height"
+    authors:
+      - "Tejasvi Singh Tomar"
+    id: "https://hexagonmath.org/pdf/2611.00478v2"
+    type: "paper"
+    location: "https://hexagonmath.org/pdf/2611.00478v2"
     relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
-      Linear-programming potential theory framework for essential minima ([BMQS]).
+      Hosted on HexagonMath (not arXiv). Proves C_82a >= 0.24982933; Section 5,
+      pp. 8-9 (Table 1) lists the four previously known auxiliary polynomials
+      (entries 1, 2, 4, and 5: X, X - 1, and degrees 4 and 8) reused here with
+      re-optimized weights and degree-2000 Fourier coefficients.
   - title: "Certified lower bound for the essential minimum of the Zhang-Zagier height (C_82 >= 19518/78125 = 0.2498304)"
     authors:
       - "Will Kirschenman"
@@ -99,40 +112,34 @@ sources:
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      Prior starred lower bound 0.2498304* ([K2026]).
+      Prior candidate lower bound 0.2498304* ([K2026]).
   - title: "Certified lower and upper bounds and potential-theoretic obstructions for the essential minimum of the Zhang-Zagier height"
     authors:
       - "Sonny"
     id: "doi:10.5281/zenodo.24638084"
     type: "other"
     location: "https://doi.org/10.5281/zenodo.24638084"
-    relationship: "adapts"
+    relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
       Prior candidate lower bound 999329/4000000 = 0.24983225* ([Son2026a])
-      using a K = 1600 signed trigonometric measure on T union (1 - T); this
-      formalization adopts the same trigonometric-measure potential-theoretic
-      approach at K = 2000 with newly reoptimized coefficients and 4 auxiliary
-      polynomials verified end-to-end in Lean 4.36.0.
+      using a K = 1600 signed trigonometric measure on T union (1 - T).
   - title: "Lower bound C_82 >= 249832329/1000000000 = 0.249832329 via reoptimized K = 2000 Smyth trigonometric measure"
     authors:
       - "Alexander LaVerdi"
     id: "https://github.com/alexanderlvdi/verified-results/tree/fbfaaf3b7cd3bfb419db6e7885b531a00d528b8b/26-zhang-zagier-c82/lb"
     type: "other"
     location: "https://github.com/alexanderlvdi/verified-results/tree/fbfaaf3b7cd3bfb419db6e7885b531a00d528b8b/26-zhang-zagier-c82/lb"
-    relationship: "adapts"
+    relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
       Prior candidate lower bound 249832329/1000000000 = 0.249832329* ([LaV2026a])
-      via a K = 2000 Smyth trigonometric measure; this formalization follows the
-      same K = 2000 trigonometric-measure framework with newly reoptimized
-      Fourier coefficients and auxiliary polynomials certified in Lean 4.36.0.
+      at K = 2000; this formalization improves that threshold by 1.71e-7.
 
 status:
   scope: >-
-    Complete formal proof of ZhangZagierC82a.zhang_zagier_essential_minimum_lower_bound
-    on Mathlib v4.36.0 using only [propext, Classical.choice, Quot.sound], with no sorry
-    in the proof development (excluding the Comparator placeholder in Challenge.lean).
+    Proves ZhangZagierC82a.zhang_zagier_essential_minimum_lower_bound in
+    Solution.lean (Challenge.lean retains one Comparator placeholder sorry).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -153,29 +160,36 @@ automation:
   methods:
     - method: "agent"
       prompting_notes: >-
-        Offline numerical optimization searched for the K = 2000 Fourier
-        potential coefficients and auxiliary polynomials outside Lean;
-        AI-assisted Lean 4.36.0 formalization and tactic synthesis produced
-        the resultant/Northcott proofs, potential-theory reduction, 52-bit
-        fixed-point dyadic FFT soundness, and sharded kernel verification
-        (using decide +kernel, decide, norm_num, ring, linarith, positivity,
-        simp, and omega).
+        Offline numerical optimization computed the K = 2000 Fourier
+        coefficients and weights for the four auxiliary polynomials outside
+        Lean; AI-assisted Lean 4.36.0 formalization produced the resultant and
+        Northcott proofs, potential-theory reduction, integer fixed-point
+        (52 fractional bits) dyadic FFT soundness, and 16-shard kernel check.
 
-related_formalizations: []
+related_formalizations:
+  - id: "doi:10.5281/zenodo.24638084"
+    relationship: "other"
+    note: >-
+      Prior candidate lower bound [Son2026a], which includes an accompanying
+      Lean verification; no code from that package is imported here.
+  - id: "https://hexagonmath.org/pdf/2611.00478v2"
+    relationship: "other"
+    note: >-
+      Preprint noting an accompanying Lean formalization on p. 9; no code from
+      that formalization is imported here.
 
 fidelity:
   divergences: >-
-    Formalizes complexRoots, zhangZagierHeight, and the exact finiteness statement
-    for primitive irreducible minimal polynomials P in Z[X] with positive leading
-    coefficient and positive degree directly in Mathlib; since each algebraic
-    number has a unique such minimal polynomial and each polynomial has finitely
-    many complex roots, finiteness of the corresponding set of algebraic numbers
-    follows immediately. Limitation: the proved lower
-    bound C_82a >= 99933 / 400000 = 0.2498325 does not determine the exact value of
-    the Zhang-Zagier essential minimum.
+    The Lean theorem proves finiteness of normalized primitive irreducible
+    integer polynomials P in Z[X] with positive leading coefficient, positive
+    degree, and zhangZagierHeight P <= H for every H < 99933 / 400000 =
+    0.2498325. The identity h(alpha) + h(1 - alpha) = zhangZagierHeight
+    (minpoly alpha) (since P(1 - X) preserves primitivity, irreducibility, and
+    |leadingCoeff|) and the passage from polynomial finiteness to the real
+    essential minimum C_82a = sSup {H : {alpha : h(alpha) + h(1 - alpha) <= H}
+    is finite} are proved on paper in README.md and not formalized in Lean.
 
 review:
   status: "unreviewed"
   notes: >-
-    Machine-checked in Lean 4.36.0 under standard axioms only; no independent
-    human or third-party referee report accompanies this formalization.
+    Not independently peer-reviewed.

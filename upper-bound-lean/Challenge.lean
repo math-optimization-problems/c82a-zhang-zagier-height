@@ -9,7 +9,7 @@ public import Mathlib.RingTheory.Polynomial.Content
 
 Defines the Zhang–Zagier height `h_Z(P) = h(α) + h(1 - α)` for a primitive irreducible
 integer polynomial `P ∈ ℤ[X]` with positive leading coefficient and positive degree, and
-states the infinitude theorem certifying `C_{82a} ≤ c82aUbTarget`.
+states the infinitude theorem implying `C_{82a} ≤ c82aUbTarget`.
 -/
 
 @[expose] public section
@@ -30,7 +30,7 @@ noncomputable def zhangZagierHeight (P : Polynomial ℤ) : ℝ :=
 /-- Target rational upper bound `157420511 / 625000000 = 0.2518728176`. -/
 noncomputable def c82aUbTarget : ℝ := (157420511 : ℝ) / (625000000 : ℝ)
 
-/-- Certified upper bound for the essential minimum of the Zhang–Zagier height (`C_{82a}`):
+/-- Infinitude statement implying `C_{82a} ≤ c82aUbTarget`:
 for every `ε > 0`, infinitely many distinct primitive irreducible polynomials `P ∈ ℤ[X]`
 with `P.leadingCoeff > 0` and `P.natDegree > 0` satisfy `zhangZagierHeight P ≤ c82aUbTarget + ε`. -/
 theorem zhang_zagier_essential_minimum_upper_bound (ε : ℝ) (hε : 0 < ε) :

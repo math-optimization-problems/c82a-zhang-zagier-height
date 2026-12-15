@@ -214,8 +214,6 @@ private theorem hNumsMatch : NumsMatch nums52_cert numSpecs_list := by
       (hnf19 0 (by norm_num)).1, hlog19, num52_qalign_19, num52_lalign_19, fun w hw => (hnf19 w hw).2⟩
   exact List.Forall₂.cons hn0 (List.Forall₂.cons hn1 (List.Forall₂.cons hn2 (List.Forall₂.cons hn3 (List.Forall₂.cons hn4 (List.Forall₂.cons hn5 (List.Forall₂.cons hn6 (List.Forall₂.cons hn7 (List.Forall₂.cons hn8 (List.Forall₂.cons hn9 (List.Forall₂.cons hn10 (List.Forall₂.cons hn11 (List.Forall₂.cons hn12 (List.Forall₂.cons hn13 (List.Forall₂.cons hn14 (List.Forall₂.cons hn15 (List.Forall₂.cons hn16 (List.Forall₂.cons hn17 (List.Forall₂.cons hn18 (List.Forall₂.cons hn19 (List.Forall₂.nil))))))))))))))))))))
 
-private def posIntUb52_v2_cert : Int := 28306658527
-
 private theorem subPanel_ok_0
     (hD_eq : D_cert = totalDenDeg (denSpecs_list.map (fun x => (x.1, listToPolyZ x.2.1))))
     (hden_ne : ∀ x ∈ denSpecs_list, listToPolyZ x.2.1 ≠ 0)
@@ -584,7 +582,7 @@ private theorem rootPanel_ok
     (hD_eq : D_cert = totalDenDeg (denSpecs_list.map (fun x => (x.1, listToPolyZ x.2.1))))
     (hden_ne : ∀ x ∈ denSpecs_list, listToPolyZ x.2.1 ≠ 0)
     (hnum_ne : ∀ x ∈ numSpecs_list, listToPolyZ x.2 ≠ 0) :
-    DyadicBoundOk Q_cert denSpecs_list numSpecs_list 0 0 posIntUb52_v2_cert :=
+    DyadicBoundOk Q_cert denSpecs_list numSpecs_list 0 0 posIntUb52_cert :=
   let lift : ∀ {ps k d dMax ub},
       checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert ps k d dMax = some ub →
       DyadicBoundOk Q_cert denSpecs_list numSpecs_list k d ub := fun h =>
@@ -711,8 +709,8 @@ theorem zhang_zagier_essential_minimum_upper_bound (ε : ℝ) (hε : 0 < ε) :
     linarith
   have hdoche_le : docheBound Q_cert densPoly numsPoly ≤ c82aUbTarget := by
     unfold docheBound c82aUbTarget
-    have htot : (mahlerUb52_cert : ℝ) / S_REAL + (posIntUb52_v2_cert : ℝ) / S_REAL ≤ (157420511 : ℝ) / (625000000 : ℝ) := by
-      rw [S_REAL_eq]; unfold mahlerUb52_cert posIntUb52_v2_cert; norm_num
+    have htot : (mahlerUb52_cert : ℝ) / S_REAL + (posIntUb52_cert : ℝ) / S_REAL ≤ (157420511 : ℝ) / (625000000 : ℝ) := by
+      rw [S_REAL_eq]; unfold mahlerUb52_cert posIntUb52_cert; norm_num
     linarith
   have : Fact (Nat.Prime PRIME_P_cert) := ⟨by unfold PRIME_P_cert; norm_num⟩
   have hcop : ∀ p ∈ numsPoly, ∀ q ∈ densPoly, ∃ (u v : Polynomial ℤ) (c : ℤ), c ≠ 0 ∧ u * p.2 + v * q.2 = Polynomial.C c := by

@@ -1,0 +1,56 @@
+# Third-Party Notices & Polynomial Provenance
+
+This repository (`c82a-zhang-zagier-height`) is licensed under [CC-BY-NC-SA-4.0](LICENSE) (Copyright (c) 2026 G. Du).
+
+## Upper-Bound Package (`upper-bound-lean/`)
+
+The upper-bound package reuses 25 integer polynomial factors (5 monic degree-112 denominators and 20 numerators) with unchanged integer coefficients, re-optimizes their multiplicities (`D_cert = 1000000176`, `Q_cert = 2^20`), and provides newly authored Lean 4.36.0 Bézout, factorization, and dyadic-integration proofs. Original upstream attributions and license texts for those polynomial factors are recorded below:
+
+1. **Sonny (2026)** — *PR-#330-Free Certified Upper Bound Below 0.2518731 and Multi-Lattice Sixth-Polynomial Exclusion Evidence for the Zhang–Zagier Height Essential Minimum*, Zenodo record [`doi:10.5281/zenodo.24651446`](https://doi.org/10.5281/zenodo.24651446) (`[Son2026b]`).
+   - **Contribution**: 5 monic degree-112 denominator polynomials and part of the numerator polynomial family.
+   - **Upstream license**: Creative Commons Attribution 4.0 International (**CC BY 4.0**, [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/)).
+   - **Changes made**: Integer polynomial coefficients are unchanged; multiplicities were re-optimized, and all Lean 4 proofs and numerical certificates in this repository are new.
+
+2. **Vidit Patankar (2026)** — *Certificates for Zhang–Zagier height constant `C_82a`* (`v6`, [`vidigoat/optimization-records`](https://github.com/vidigoat/optimization-records/tree/e3bae2ea40c8b1f764a1ba08bcd21fe513b2c45d/tao/certificates/c82/v6), `[Pat26f]`, and `v4` `n11_10_6` for `numCoeffs_19`).
+   - **Contribution**: numerator polynomial factors included among the 20 reused numerators.
+   - **Upstream license**: MIT License (full notice reproduced below).
+
+3. **Ricardo Pinho (2026)** — *Degree-104 joint certificate for `C82`* ([`rpinho/math-certificates`](https://github.com/rpinho/math-certificates/tree/1941674cb81a0527f713d960982ec5ec4c2f3d0d/c82/degree104-joint), `[Pin26c]`, and round-10 numerator `N82r10_1bbacf8ab38a` for `numCoeffs_18`).
+   - **Contribution**: numerator polynomial factor `numCoeffs_18` (`N82r10_1bbacf8ab38a`).
+   - **Upstream license**: MIT License (full notice reproduced below).
+
+4. **Alexander LaVerdi (2026)** — *Upper bound `C_82 <= 0.2518728823720683 < 0.2518729` via Doche limit-point construction* ([`alexanderlvdi/verified-results`](https://github.com/alexanderlvdi/verified-results/tree/fbfaaf3b7cd3bfb419db6e7885b531a00d528b8b/26-zhang-zagier-c82), `[LaV2026b]`, `certificate.json`).
+   - **Role**: Compiles the 25 mathematical integer polynomial factor lists originating from `[Son2026b]`, Patankar, and Pinho listed above. No code from `[LaV2026b]` is copied; Lean code and certificates in this repository are new.
+
+## Lower-Bound Package (`lower-bound-lean/`)
+
+The lower-bound package builds on the signed trigonometric measure framework used in Sonny (`[Son2026a]`) and Alexander LaVerdi (`[LaV2026a]`). Its four auxiliary polynomials ($X$, $X - 1$, degree 4, and degree 8) are classical / previously published polynomials tabulated in Tejasvi Singh Tomar, *A lower bound for the essential minimum of the Zhang–Zagier height* ([hexagonmath.org/pdf/2611.00478v2](https://hexagonmath.org/pdf/2611.00478v2), Section 5, pp. 8–9, Table 1, entries 1, 2, 4, and 5), used here with re-optimized weights and degree-2000 Fourier coefficients. No code from `[Son2026a]`, `[LaV2026a]`, or Tomar is imported.
+
+## Reproduced Upstream MIT License Notices
+
+Applies to upstream polynomial coefficient data from `vidigoat/optimization-records` (Copyright (c) 2026 Vidit Patankar) and `rpinho/math-certificates` (Copyright (c) 2026 Ricardo Pinho):
+
+```text
+MIT License
+
+Copyright (c) 2026 Vidit Patankar (vidigoat/optimization-records)
+Copyright (c) 2026 Ricardo Pinho (rpinho/math-certificates)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
