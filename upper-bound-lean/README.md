@@ -4,7 +4,7 @@ This directory contains a Lean 4.36.0 (`Mathlib v4.36.0`) formalization of `Zhan
 
 $$h_Z(P) \le \frac{157420511}{625000000} + \varepsilon = 0.2518728176 + \varepsilon.$$
 
-- **Implied bound**: $C_{82a} \le 157420511 / 625000000 = 0.2518728176$, narrowing the gap to this repository's lower bound (`../lower-bound-lean/`, $0.2498325$) to $0.0020403176$.
+- **Implied bound & positioning**: $C_{82a} \le 157420511 / 625000000 = 0.2518728176$ (narrowing the gap to this repository's lower bound `../lower-bound-lean/`, $0.2498325$, to $0.0020403176$). This is not the sharpest reported upper bound (`[Son2026j]` reports the tighter Doche-family candidate $0.2518625^*$, and Li 2026 reports an unverified non-Doche preprint claim $0.2508209$); the primary contribution of this directory is the Lean 4 formalization and machine-checked certificate for $157420511 / 625000000$.
 - **Verification**: `Solution.lean` proves `ZhangZagierC82aUB.zhang_zagier_essential_minimum_upper_bound` without importing `Challenge.lean`, using only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) and no `native_decide`. `Challenge.lean` contains an intentional `sorry` placeholder for Comparator checking.
 
 ## Mathematical Background & Comparison with Prior Literature
@@ -21,7 +21,7 @@ Constant `82a` in [`teorth/optimizationproblems`](https://teorth.github.io/optim
   - [Patankar 2026](https://github.com/vidigoat/optimization-records/tree/e3bae2ea40c8b1f764a1ba08bcd21fe513b2c45d/tao/certificates/c82/v6) (`[Pat26f]`, $0.2519694883$),
   - [Pinho 2026](https://github.com/rpinho/math-certificates/tree/1941674cb81a0527f713d960982ec5ec4c2f3d0d/c82/degree104-joint) (`[Pin26c]`, $0.2519694759^*$, six degree-104 denominators),
   - [Sonny 2026](https://doi.org/10.5281/zenodo.24651446) (`[Son2026b]`, $0.2518731^*$, five degree-112 denominators),
-  - [LaVerdi 2026](https://github.com/alexanderlvdi/verified-results/tree/fbfaaf3b7cd3bfb419db6e7885b531a00d528b8b/26-zhang-zagier-c82) (`[LaV2026b]`, $0.2518729^*$, five degree-112 denominators and 20 numerators at total degree $1{,}000{,}000{,}064$),
+  - [LaVerdi 2026](https://github.com/alexanderlvdi/verified-results/tree/fbfaaf3b7cd3bfb419db6e7885b531a00d528b8b/26-zhang-zagier-c82) (`[LaV2026b]`, $0.2518729^*$, five degree-112 denominators (total weighted degree $D = 1{,}000{,}000{,}064$) and 20 numerators),
   - [Feng 2026](https://github.com/kelvinfkr/tao-82a-certificate-20261207/tree/557abb820a4b74ada2da94d85f8ad134ec40c928) (`[Feng2026a82]`, listed as $< 0.2518728179^*$, Arb endpoint $\approx 0.251872817850$),
   - [Sonny 2026](https://github.com/SonnyChecksIn/zhang-zagier-height-82a/tree/990c674f2b195b407675cb365429b201d099e5ec) (`[Son2026j]`, dated 2026-12-15, reports the tighter candidate Doche-family upper bound $20149/80000 = 0.2518625^*$).
 - **Non-Doche preprint**: Adam Shenxiong Li (2026-12-08), [preprints.org/manuscript/202612.0859](https://www.preprints.org/manuscript/202612.0859), reports a claimed upper bound of $0.2508209$ (not tabulated on `teorth/optimizationproblems` as of this writing and not verified here).

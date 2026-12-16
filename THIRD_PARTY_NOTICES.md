@@ -23,7 +23,7 @@ The upper-bound package takes 25 integer polynomial factor lists (5 monic degree
    - **Upstream license**: MIT License (full notice reproduced below).
 
 4. **Alexander LaVerdi (2026)** — *Upper bound `C_82 <= 0.2518728823720683 < 0.2518729` via Doche limit-point construction* ([`alexanderlvdi/verified-results`](https://github.com/alexanderlvdi/verified-results/tree/fbfaaf3b7cd3bfb419db6e7885b531a00d528b8b/26-zhang-zagier-c82), `[LaV2026b]`, `certificate.json`).
-   - **Role**: Compiles the 25 mathematical integer polynomial factor lists (including the six factors from Doche 2001 and the denominators/numerators from `[Son2026b]`, Patankar, and Pinho listed above). No code from `[LaV2026b]` is copied; Lean code and certificates in this repository are new.
+   - **Role & upstream license status**: Compiles the 25 mathematical integer polynomial factor lists (including the six factors from Doche 2001 and the denominators/numerators from `[Son2026b]`, Patankar, and Pinho listed above). Only those 25 public mathematical integer coefficient lists are reused; the upstream repository has no `LICENSE` file, zero code from `[LaV2026b]` is copied, and all Lean code and certificates in this repository are original.
 
 ## Lower-Bound Package (`lower-bound-lean/`)
 
@@ -31,13 +31,38 @@ The lower-bound package builds on the signed trigonometric measure framework use
 
 ## Reproduced Upstream MIT License Notices
 
-Applies to upstream polynomial coefficient data from `vidigoat/optimization-records` (Copyright (c) 2026 Vidit Patankar) and `rpinho/math-certificates` (Copyright (c) 2026 Ricardo Pinho):
+### 1. Vidit Patankar (`vidigoat/optimization-records`)
 
 ```text
 MIT License
 
-Copyright (c) 2026 Vidit Patankar (vidigoat/optimization-records)
-Copyright (c) 2026 Ricardo Pinho (rpinho/math-certificates)
+Copyright (c) 2026 Vidit Patankar
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### 2. Ricardo Pinho (`rpinho/math-certificates`)
+
+```text
+MIT License
+
+Copyright (c) 2026 Ricardo Pinho
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
