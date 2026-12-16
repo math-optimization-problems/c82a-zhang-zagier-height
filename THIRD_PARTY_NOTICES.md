@@ -1,6 +1,6 @@
 # Third-Party Notices & Polynomial Provenance
 
-Original contributions in this repository (`c82a-zhang-zagier-height`) are licensed under [CC-BY-NC-SA-4.0](LICENSE) (Copyright (c) 2026 G. Du). Third-party materials retain their respective licenses, as recorded below.
+Original contributions in this repository (`c82a-zhang-zagier-height`, `v2` lower-bound release) are licensed under [CC-BY-NC-SA-4.0](LICENSE) (Copyright (c) 2026 G. Du). Third-party materials retain their respective licenses, as recorded below.
 
 ## Upper-Bound Package (`upper-bound-lean/`)
 
@@ -27,7 +27,7 @@ The upper-bound package takes 25 integer polynomial factor lists (5 monic degree
 
 ## Lower-Bound Package (`lower-bound-lean/`)
 
-The lower-bound package builds on the signed trigonometric measure framework used in Sonny (`[Son2026a]`) and Alexander LaVerdi (`[LaV2026a]`). Its four auxiliary polynomials ($X$, $X - 1$, degree 4, and degree 8) are previously published polynomials (tracing back to Flammang's polynomial family and tabulated in Tejasvi Singh Tomar, *A lower bound for the essential minimum of the Zhang–Zagier height* ([hexagonmath.org/pdf/2611.00478v2](https://hexagonmath.org/pdf/2611.00478v2), Section 4, p. 5, Table 1, entries 1, 2, 4, and 5)), used here with re-optimized weights and degree-4095 Fourier coefficients. No code from `[Son2026a]`, `[LaV2026a]`, or Tomar is imported.
+The lower-bound package builds on the signed trigonometric measure framework used in Sonny (`[Son2026a]`) and Alexander LaVerdi (`[LaV2026a]`). Its four auxiliary polynomials ($X$, $X - 1$, degree 4, and degree 8) trace back to Flammang's polynomial family and are tabulated in Tejasvi Singh Tomar, *A lower bound for the essential minimum of the Zhang–Zagier height* ([hexagonmath.org/pdf/2611.00478v2](https://hexagonmath.org/pdf/2611.00478v2), Section 4, p. 5, Table 1, entries 1, 2, 4, and 5). Here they are paired with re-optimized weights and degree-4095 Fourier coefficients; no code from `[Son2026a]`, `[LaV2026a]`, or Tomar is imported.
 
 ## Reproduced Upstream MIT License Notices
 

@@ -10,7 +10,7 @@ $$h_Z(P) = \frac{2 \log a + \sum_{P(\beta) = 0} \bigl(\log^+ |\beta| + \log^+ |1
 
 If $\alpha \in \overline{\mathbb{Q}}$ has normalized primitive irreducible minimal polynomial $P \in \mathbb{Z}[X]$ with leading coefficient $a > 0$, then $P(1 - X)$ is primitive and irreducible with leading coefficient $\pm a$ (hence the same $|a|$), so by the standard minimal-polynomial formula for the absolute logarithmic Weil height (e.g. Bombieri–Gubler, *Heights in Diophantine Geometry*, Ch. 1), $h_Z(P) = h(\alpha) + h(1 - \alpha)$. Since every algebraic number has a unique normalized minimal polynomial and each nonzero polynomial has finitely many complex roots, finiteness of the polynomial set implies finiteness of $\{\alpha \in \overline{\mathbb{Q}} : h(\alpha) + h(1 - \alpha) \le H\}$ and hence $C_{82a} \ge 124916313 / 500000000$.
 
-Constant `82a` in [`teorth/optimizationproblems`](https://teorth.github.io/optimizationproblems/constants/82a.html) is $C_{82a} = \sup \{H \in \mathbb{R} : \{\alpha \in \overline{\mathbb{Q}} : h(\alpha) + h(1 - \alpha) \le H\} \text{ is finite}\}$. Prior lower bounds (asterisks `*` mark limited independent verification under the catalog convention):
+Constant `82a` in [`teorth/optimizationproblems`](https://teorth.github.io/optimizationproblems/constants/82a.html) is $C_{82a} = \sup \{H \in \mathbb{R} : \{\alpha \in \overline{\mathbb{Q}} : h(\alpha) + h(1 - \alpha) \le H\} \text{ is finite}\}$. Prior lower bounds (catalog as of 2026-12-15; asterisks `*` mark limited independent verification under the catalog convention):
 
 | Reference | Lower bound | $K$ | Notes |
 | :--- | :--- | :--- | :--- |
@@ -22,13 +22,16 @@ Constant `82a` in [`teorth/optimizationproblems`](https://teorth.github.io/optim
 | Kirschenman (2026) | $19518/78125 = 0.2498304^*$ | — | [`willk30/optimization-certificates`](https://github.com/willk30/optimization-certificates/tree/59c25563fec90c7c911ce5d1b0d54174def4587a/c82-lower) (`[K2026]`) |
 | Sonny (2026a) | $999329/4000000 = 0.24983225^*$ | $1600$ | [doi:10.5281/zenodo.24638084](https://doi.org/10.5281/zenodo.24638084) (`[Son2026a]`) |
 | LaVerdi (2026) | $249832329/10^9 = 0.249832329^*$ | $2000$ | [`alexanderlvdi/verified-results`](https://github.com/alexanderlvdi/verified-results/tree/fbfaaf3b7cd3bfb419db6e7885b531a00d528b8b/26-zhang-zagier-c82/lb) (`[LaV2026a]`) |
-| G. Du (`v1`, this repo) | $99933/400000 = 0.2498325$ | $2000$ | Prior [`v1` commit `477ae67`](https://github.com/math-optimization-problems/c82a-zhang-zagier-height/tree/477ae67) (6,144 panels) |
-| Sonny (2026j) | $124916307/500000000 = 0.249832614^*$ | — | [`SonnyChecksIn/zhang-zagier-height-82a@990c674f`](https://github.com/SonnyChecksIn/zhang-zagier-height-82a/tree/990c674f2b195b407675cb365429b201d099e5ec) (`[Son2026j]`, prior catalog best, marked `*`) |
-| **G. Du (`v2`, this release)** | **$124916313/500000000 = 0.2498326260$** | **$4095$** | **12,288 panels; $+1.20 \times 10^{-8}$ over `[Son2026j]`, $+1.26 \times 10^{-7}$ over `v1`** |
+| G. Du (`v1`, `[Du2026-82a-LB]`) | $99933/400000 = 0.2498325^*$ | $2000$ | Catalogued at [`a22a095e`](https://github.com/math-optimization-problems/c82a-zhang-zagier-height/tree/a22a095ec80561eb12a1a899a1e9ac1b4d84938b/lower-bound-lean); docs revised at `477ae67` (6,144 panels) |
+| Sonny (2026j) | $124916307/500000000 = 0.249832614^*$ | $4096$ | [`SonnyChecksIn/zhang-zagier-height-82a@990c674f`](https://github.com/SonnyChecksIn/zhang-zagier-height-82a/tree/990c674f2b195b407675cb365429b201d099e5ec) (`[Son2026j]`, $N = 196{,}608$, 4 auxiliary polynomials; different panel/verification method) |
+| G. Du (`v2`, unreviewed) | **$124916313/500000000 = 0.2498326260$** | $4095$ | 12,288 panels; $+1.20 \times 10^{-8}$ ($10^{-8}$ scale) over `[Son2026j]`, $+1.26 \times 10^{-7}$ over `v1` |
 
 See also Burgos Gil, Menares, Qu, and Sombra ([arXiv:2601.18978](https://arxiv.org/abs/2601.18978)) for the LP potential-theoretic framework.
 
-This formalization uses a degree $K = 4095$ signed trigonometric measure on $\mathbb{T} \cup (1 - \mathbb{T})$ with four auxiliary polynomials from Tomar's Table 1 (Section 4, p. 5, entries 1, 2, 4, and 5: $X$, $X - 1$, $X^4 - 2X^3 + 4X^2 - 3X + 1$, and $X^8 - 3X^7 + 8X^6 - 16X^5 + 26X^4 - 27X^3 + 17X^2 - 6X + 1$) with re-optimized weights (exact budget $a_0 + \sum_i w_i \deg Q_i = 5102086836664296 / 10^{16} < 1$, where $a_0 = 867432600000000 / 10^{16}$). The 52-bit fixed-point target is $\mathrm{target52} = \lceil 2^{52} \cdot 124916313 / 500000000 \rceil = 1125146121358593$ and the certified self-energy lower bound numerator is `E_LO_52 = 844484710`.
+This `v2` release of `c82a-zhang-zagier-height` uses a signed trigonometric measure on $\mathbb{T} \cup (1 - \mathbb{T})$ stored in a depth-12 (length-4096) radix-2 decimation-in-frequency FFT (DIF-FFT) container with maximum nonzero frequency $K = 4095$ ($k = 0$ separated and tail zero-padded) together with four auxiliary polynomials from Tomar's Table 1 (Section 4, p. 5, entries 1, 2, 4, and 5: $X$, $X - 1$, $X^4 - 2X^3 + 4X^2 - 3X + 1$, and $X^8 - 3X^7 + 8X^6 - 16X^5 + 26X^4 - 27X^3 + 17X^2 - 6X + 1$).
+
+- **Exact budget**: $a_0 + \sum_i w_i \deg Q_i = 5102086836664296 / 10^{16} < 1$ ($a_0 = 867432600000000 / 10^{16}$).
+- **Scale-$2^{52}$ parameters**: $\mathrm{target52} = \lceil 2^{52} \cdot 124916313 / 500000000 \rceil = 1125146121358593$; certified integration-by-parts (IBP) self-energy numerator `E_LO_52 = 844484710`.
 
 ## Proof Architecture
 
@@ -46,7 +49,8 @@ Selected modules in `ZhangZagierLB/` and top-level files:
 
 ## Scope & Verification Boundaries
 
-- The identification with the usual Weil height and the passage from polynomial finiteness to the real essential minimum $C_{82a} = \sup \{H : \dots\}$ are explained above using the standard minimal-polynomial height formula (Bombieri–Gubler, Ch. 1); these steps lie outside the Lean theorem.
+- The Weil-height identification and passage to $C_{82a} = \sup \{H : \dots\}$ are explained above and lie outside Lean.
+- Offline optimization scripts used to compute the Fourier coefficients and weights are not included in this repository.
 - `Solution.lean` does not import `Challenge.lean` and uses only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with no `sorry` or `native_decide` (`Challenge.lean` retains one Comparator placeholder `sorry`). This formalization is not independently peer-reviewed.
 
 ## Building

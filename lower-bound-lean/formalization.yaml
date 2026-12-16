@@ -105,25 +105,25 @@ sources:
     location: "https://github.com/willk30/optimization-certificates/tree/59c25563fec90c7c911ce5d1b0d54174def4587a/c82-lower"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Prior candidate lower bound 0.2498304* ([K2026])."
+    note: "Candidate lower bound 19518/78125 = 0.2498304* ([K2026])."
   - title: "Certified lower and upper bounds and potential-theoretic obstructions for the essential minimum of the Zhang-Zagier height"
     authors:
       - "Sonny"
     id: "doi:10.5281/zenodo.24638084"
     type: "other"
     location: "https://doi.org/10.5281/zenodo.24638084"
-    relationship: "background"
+    relationship: "adapts"
     author_endorsement: "not-contacted"
-    note: "Prior candidate lower bound 999329/4000000 = 0.24983225* ([Son2026a], K = 1600 signed trigonometric measure)."
+    note: "Candidate lower bound 999329/4000000 = 0.24983225* ([Son2026a], K = 1600). We adapt the same signed trigonometric measure framework on T union (1 - T) with auxiliary polynomials (no code or certificate parameters copied); the K = 4095 Fourier coefficients, weights, and Lean 4.36.0 proofs here are new."
   - title: "Lower bound C_82 >= 249832329/1000000000 = 0.249832329 via reoptimized K = 2000 Smyth trigonometric measure"
     authors:
       - "Alexander LaVerdi"
     id: "https://github.com/alexanderlvdi/verified-results/tree/fbfaaf3b7cd3bfb419db6e7885b531a00d528b8b/26-zhang-zagier-c82/lb"
     type: "other"
     location: "https://github.com/alexanderlvdi/verified-results/tree/fbfaaf3b7cd3bfb419db6e7885b531a00d528b8b/26-zhang-zagier-c82/lb"
-    relationship: "background"
+    relationship: "adapts"
     author_endorsement: "not-contacted"
-    note: "Prior candidate lower bound 249832329/1000000000 = 0.249832329* ([LaV2026a]) at K = 2000."
+    note: "Candidate lower bound 249832329/1000000000 = 0.249832329* ([LaV2026a], K = 2000). We adapt the same signed trigonometric measure framework on T union (1 - T) (no code or certificate parameters copied); the K = 4095 Fourier coefficients, weights, and Lean 4.36.0 proofs here are new."
   - title: "Certified bounds for the Zhang-Zagier height essential minimum (124916307/500000000 <= C_82a <= 20149/80000)"
     authors:
       - "Sonny"
@@ -133,10 +133,10 @@ sources:
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      Prior catalog-best candidate lower bound 124916307/500000000 =
-      0.249832614* ([Son2026j], commit 990c674f, also reporting candidate upper
-      bound 20149/80000 = 0.2518625*); this v2 lower bound improves on
-      [Son2026j]'s lower bound by 6/500000000 = 1.20e-8.
+      Catalog label [Son2026j] (commit 990c674f): reports 124916307/500000000 =
+      0.249832614* (K = 4096, N = 196608, four auxiliary polynomials) and upper
+      bound 20149/80000 = 0.2518625*. The present rational lower bound is larger
+      by 6/500000000 = 1.20e-8.
 
 status:
   scope: >-
@@ -163,22 +163,23 @@ automation:
     - method: "agent"
       prompting_notes: >-
         Offline numerical optimization computed the K = 4095 Fourier
-        coefficients and weights for the four auxiliary polynomials outside
-        Lean; AI-assisted Lean 4.36.0 formalization produced the resultant and
-        Northcott proofs, potential-theory reduction, integer fixed-point
-        (52 fractional bits) depth-12 DIF-FFT and Block-32 soundness proofs,
-        and 32-shard (12,288-panel) kernel check.
+        coefficients (in a length-4096 DIF-FFT container) and weights for the
+        four auxiliary polynomials outside Lean (search scripts not included).
+        No external Lean code is imported. AI-assisted Lean 4.36.0 formalization
+        produced the resultant and Northcott proofs, potential-theory reduction,
+        52-bit integer fixed-point DIF-FFT and Block-32 soundness proofs, and
+        32-shard (12,288-panel) kernel check.
 
 related_formalizations:
-  - id: "https://github.com/math-optimization-problems/c82a-zhang-zagier-height/tree/477ae67"
+  - id: "https://github.com/math-optimization-problems/c82a-zhang-zagier-height/tree/a22a095ec80561eb12a1a899a1e9ac1b4d84938b/lower-bound-lean"
     relationship: "supersedes"
-    note: "Prior v1 release in this repository (commit 477ae67, K = 2000, 6,144 panels, C_82a >= 99933/400000 = 0.2498325)."
+    note: "Prior v1 formalization [Du2026-82a-LB] (catalogued at a22a095ec805; commit 477ae67 contains subsequent documentation revisions with the same proof; K = 2000, 6,144 panels, C_82a >= 99933/400000 = 0.2498325*)."
   - id: "doi:10.5281/zenodo.24638084"
     relationship: "other"
-    note: "Prior candidate lower bound [Son2026a] with accompanying Lean verification; no external Lean code is imported here."
+    note: "Candidate lower bound [Son2026a] with accompanying Lean verification."
   - id: "https://hexagonmath.org/pdf/2611.00478v2"
     relationship: "other"
-    note: "Preprint noting an accompanying Lean formalization on p. 9; no external Lean code is imported here."
+    note: "Preprint reporting an accompanying Lean formalization on p. 9."
 
 fidelity:
   divergences: >-
