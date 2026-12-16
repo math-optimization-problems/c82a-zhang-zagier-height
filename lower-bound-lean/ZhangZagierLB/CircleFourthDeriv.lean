@@ -1,6 +1,7 @@
 module
 
 public import ZhangZagierLB.CircleFourthDerivA
+import ZhangZagierLB.EstrinCoreSoundB
 
 
 @[expose] public section

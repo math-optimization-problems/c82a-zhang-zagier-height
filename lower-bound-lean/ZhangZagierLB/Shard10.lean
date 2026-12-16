@@ -1,6 +1,7 @@
 module
 
 public import ZhangZagierLB.PanelCore
+import ZhangZagierLB.Shard4
 
 @[expose] public section
 

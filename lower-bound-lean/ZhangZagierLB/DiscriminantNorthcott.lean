@@ -1,6 +1,7 @@
 module
 
 public import ZhangZagierLB.ResultantBounds
+import ZhangZagierLB.DyadicFFTSound
 
 
 @[expose] public section

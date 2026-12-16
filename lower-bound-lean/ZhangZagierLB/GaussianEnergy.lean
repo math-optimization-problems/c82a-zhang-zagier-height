@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 public import ZhangZagierLB.WeightedCircle
+import ZhangZagierLB.FftSound
 
 
 @[expose] public section

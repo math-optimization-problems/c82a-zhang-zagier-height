@@ -2,6 +2,7 @@ module
 
 public import ZhangZagierLB.EstrinCoreSoundA
 public import ZhangZagierLB.FastLog
+import ZhangZagierLB.FftNodeSound
 
 @[expose] public section
 

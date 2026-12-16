@@ -1,6 +1,7 @@
 module
 
 public import ZhangZagierLB.HermiteCubic
+import ZhangZagierLB.CircleFourthDerivA
 
 
 @[expose] public section

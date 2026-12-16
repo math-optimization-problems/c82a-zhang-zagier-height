@@ -7,6 +7,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.PosLog
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.RingTheory.Polynomial.Content
 import ZhangZagierLB.PanelCore
+import ZhangZagierLB.FixedPointSound
 
 
 @[expose] public section

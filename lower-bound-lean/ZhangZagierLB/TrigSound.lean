@@ -4,6 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Analysis.Calculus.MeanValue
 public import ZhangZagierLB.LogSound
+import ZhangZagierLB.CirclePotential
 
 
 @[expose] public section

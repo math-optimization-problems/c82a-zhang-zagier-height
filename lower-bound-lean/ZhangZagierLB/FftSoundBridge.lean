@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Tactic.IntervalCases
 public import ZhangZagierLB.FftSound
+import ZhangZagierLB.GaussianEnergy
 
 @[expose] public section
 

@@ -4,6 +4,10 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Data.Real.Basic
 public import ZhangZagierLB.FixedPoint
 import ZhangZagierLB.PanelCore
+import ZhangZagierLB.Shard27
+import ZhangZagierLB.Shard28
+import ZhangZagierLB.Shard25
+import ZhangZagierLB.Shard2
 
 
 @[expose] public section

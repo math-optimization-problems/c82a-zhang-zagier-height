@@ -3,6 +3,7 @@ module
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import ZhangZagierLB.CirclePotential
+import ZhangZagierLB.TrigSound
 
 
 @[expose] public section

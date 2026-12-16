@@ -1,6 +1,7 @@
 module
 
 public import ZhangZagierLB.FftSoundBridge
+import ZhangZagierLB.PolyDerivSound
 
 @[expose] public section
 

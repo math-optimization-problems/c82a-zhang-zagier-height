@@ -4,6 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import ZhangZagierLB.PanelCore
 public import ZhangZagierLB.FftSoundBridge
+import ZhangZagierLB.FrullaniKernel
 
 @[expose] public section
 

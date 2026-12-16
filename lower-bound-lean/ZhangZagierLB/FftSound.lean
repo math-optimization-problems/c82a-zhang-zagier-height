@@ -3,6 +3,7 @@ module
 public import ZhangZagierLB.TrigSound
 public import ZhangZagierLB.DyadicFFTSound
 public import ZhangZagierLB.PanelCore
+import ZhangZagierLB.WeightedCircle
 
 @[expose] public section
 

@@ -2,6 +2,7 @@ module
 
 public import ZhangZagierLB.PolyDerivSound
 public import ZhangZagierLB.AuxPolyPotential
+import ZhangZagierLB.PlaneMinPrinciple
 
 @[expose] public section
 

@@ -3,6 +3,7 @@ module
 public import Mathlib.Algebra.BigOperators.Field
 public import ZhangZagierLB.FftLookupSound
 public import ZhangZagierLB.CircleFourthDerivA
+import ZhangZagierLB.EstrinCoreSoundA
 
 @[expose] public section
 

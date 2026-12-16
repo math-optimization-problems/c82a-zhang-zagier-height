@@ -1,6 +1,7 @@
 module
 
 public import ZhangZagierLB.FrullaniKernel
+import ZhangZagierLB.FftLookupSound
 
 
 @[expose] public section

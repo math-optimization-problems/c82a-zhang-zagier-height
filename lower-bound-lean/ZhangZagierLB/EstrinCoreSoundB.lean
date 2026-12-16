@@ -1,6 +1,7 @@
 module
 
 public import ZhangZagierLB.EstrinCoreSoundA
+import ZhangZagierLB.FastLogSound
 
 @[expose] public section
 

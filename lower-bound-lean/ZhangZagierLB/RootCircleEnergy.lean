@@ -1,6 +1,7 @@
 module
 
 public import ZhangZagierLB.PlaneMinPrinciple
+import ZhangZagierLB.CertPolys
 
 
 @[expose] public section

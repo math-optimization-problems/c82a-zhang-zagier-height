@@ -5,6 +5,7 @@ public import Mathlib.MeasureTheory.Integral.CircleAverage
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.Semicontinuity.Basic
 public import ZhangZagierLB.DiscriminantNorthcott
+import ZhangZagierLB.LogSound
 
 
 @[expose] public section

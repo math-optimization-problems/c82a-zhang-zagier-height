@@ -1,6 +1,7 @@
 module
 
 public import ZhangZagierLB.FixedPointSound
+import ZhangZagierLB.DiscriminantNorthcott
 
 
 @[expose] public section

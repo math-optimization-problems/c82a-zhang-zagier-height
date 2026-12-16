@@ -3,6 +3,7 @@ module
 public import ZhangZagierLB.PanelCore
 public import ZhangZagierLB.HermiteCubic
 public import ZhangZagierLB.FftSoundBridge
+import ZhangZagierLB.PolyCubicLog
 
 @[expose] public section
 

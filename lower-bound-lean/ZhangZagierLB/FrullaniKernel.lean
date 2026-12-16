@@ -2,6 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import ZhangZagierLB.GaussianEnergy
+import ZhangZagierLB.FftSoundBridge
 
 
 @[expose] public section

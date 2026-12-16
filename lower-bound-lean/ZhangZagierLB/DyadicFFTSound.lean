@@ -3,6 +3,7 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import ZhangZagierLB.DyadicVec
 public import ZhangZagierLB.FixedPointSound
+import ZhangZagierLB.ResultantBounds
 
 
 @[expose] public section
