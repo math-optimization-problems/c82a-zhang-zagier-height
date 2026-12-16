@@ -221,7 +221,7 @@ theorem applyOnePoly_nearZero_sound
     let av2Hi : Int := Int.ofNat (normCeil52 v.v2x v.v2y + ps.ev2)
     let uHi : Int := Int.ofNat av0Hi + fpMulHi av1Hi radHi + intDivCeil (fpMulHi av2Hi rad2Hi) 2 +
       intDivCeil (Int.ofNat ps.m3 * rad3Hi) 6
-    let lU := logNat52 (max uHi.toNat 1)
+    let lU := fastLogNat52 (max uHi.toNat 1)
     let wLog := if lU.hi ≥ 0 then fpMulHi ps.wHi lU.hi else fpMulHi ps.wLo lU.hi
     w * Real.log ‖((symPoly Q).map (Int.castRingHom ℂ)).eval (circleMap 0 1 (tm + u * h))‖ ≤
       (wLog : ℝ) / S_REAL := by
@@ -366,7 +366,7 @@ theorem applyOnePoly_nearZero_sound
         linarith
       exact_mod_cast hR
     omega
-  have hlog_mem := logNat52_contains hmax_pos hmax_lt
+  have hlog_mem := fastLogNat52_contains hmax_pos hmax_lt
   have hR_le_max : ‖((symPoly Q).map (Int.castRingHom ℂ)).eval (circleMap 0 1 (tm + u * h))‖ ≤ ((max uHi.toNat 1 : Nat) : ℝ) / S_REAL := by
     refine le_trans hR_le_uHi ?_
     have h1 : (uHi : ℝ) ≤ (uHi.toNat : ℝ) := by

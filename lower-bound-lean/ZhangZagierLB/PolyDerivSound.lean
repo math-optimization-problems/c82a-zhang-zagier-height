@@ -377,4 +377,41 @@ theorem evalPolyLoop_sound (coeffs : List Int) (hlen : coeffs.length ≤ 18) (zx
   dsimp only at h ⊢
   simpa only [zero_add, polyEvalDeriv, Finset.sum_mul] using h
 
+theorem evalStrictPolyDeriv_eq {α : Type} (v : PolyDerivVals) (k : PolyDerivVals → α) :
+    evalStrictPolyDeriv v k = k v := by
+  rcases v with ⟨a0, b0, a1, b1, a2, b2, a3, b3⟩
+  simp only [evalStrictPolyDeriv, evalStrictInt_eq]
+
+theorem buildZPows_cons (zx zy : Int) (n : Nat) (px py : Int) :
+    buildZPows zx zy (n + 1) px py =
+      let nxt := fpComplexMul px py zx zy
+      (px, py) :: buildZPows zx zy n nxt.1 nxt.2 := by
+  simp only [buildZPows, matchPair_eq]
+
+theorem evalPolyFromPows_eq_loop (zx zy : Int) :
+    ∀ (coeffs : List Int) (k n : Nat) (zpx zpy : Int) (acc : PolyDerivVals),
+      coeffs.length ≤ n →
+      evalPolyFromPows coeffs k (buildZPows zx zy n zpx zpy) acc =
+        evalPolyLoop zx zy coeffs k zpx zpy acc
+  | [], _, _, _, _, _, _ => by rfl
+  | _ :: _, _, 0, _, _, _, hlen => by simp at hlen
+  | rk :: rest, k, n + 1, zpx, zpy, acc, hlen => by
+      rw [buildZPows_cons]
+      simp only [evalPolyFromPows, evalPolyLoop, evalStrictPair_eq, evalStrictInt_eq]
+      split_ifs
+      · exact evalPolyFromPows_eq_loop zx zy rest (k + 1) n _ _ acc (by simp at hlen; omega)
+      · exact evalPolyFromPows_eq_loop zx zy rest (k + 1) n _ _ _ (by simp at hlen; omega)
+
+theorem withZPows17_eq {α : Type} (zx zy : Int) (k : List (Int × Int) → α) :
+    withZPows17 zx zy k = k (buildZPows zx zy 17 SCALE_INT 0) := by
+  unfold withZPows17
+  simp only [buildZPows, matchPair_eq]
+
+theorem applyOnePolyWithPows_eq (zx zy hLo hHi hMid radHi h2Hi h3Hi rad2Hi rad3Hi rad4Hi h2Mid h3Mid : Int)
+    (ps : PolySpec) (st : CubicState) (hlen : ps.coeffs.length ≤ 17) :
+    applyOnePolyWithPows (buildZPows zx zy 17 SCALE_INT 0) hLo hHi hMid radHi h2Hi h3Hi rad2Hi rad3Hi rad4Hi h2Mid h3Mid ps st =
+      applyOnePoly zx zy hLo hHi hMid radHi h2Hi h3Hi rad2Hi rad3Hi rad4Hi h2Mid h3Mid ps st := by
+  unfold applyOnePolyWithPows applyOnePoly
+  rw [evalPolyFromPows_eq_loop zx zy ps.coeffs 0 17 SCALE_INT 0 _ hlen]
+
 end ZhangZagierC82a

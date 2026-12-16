@@ -50,16 +50,17 @@ def DyadicVec.sumIdxInt {α : Type} (f : Nat → α → Int) : (d : Nat) → Nat
       evalStrictInt (DyadicVec.sumIdxInt f d (base + (1 <<< d)) p.2) fun sr =>
         sl + sr
 
-def prefixFrom11 {α : Type} (k : Nat) (v : DyadicVec α 11) : (d : Nat) × DyadicVec α d :=
+def prefixFrom12 {α : Type} (k : Nat) (v : DyadicVec α 12) : (d : Nat) × DyadicVec α d :=
   match k with
-  | 4 => ⟨4, v.1.1.1.1.1.1.1⟩
-  | 5 => ⟨5, v.1.1.1.1.1.1⟩
-  | 6 => ⟨6, v.1.1.1.1.1⟩
-  | 7 => ⟨7, v.1.1.1.1⟩
-  | 8 => ⟨8, v.1.1.1⟩
-  | 9 => ⟨9, v.1.1⟩
-  | 10 => ⟨10, v.1⟩
-  | _ => ⟨11, v⟩
+  | 4 => ⟨4, v.1.1.1.1.1.1.1.1⟩
+  | 5 => ⟨5, v.1.1.1.1.1.1.1⟩
+  | 6 => ⟨6, v.1.1.1.1.1.1⟩
+  | 7 => ⟨7, v.1.1.1.1.1⟩
+  | 8 => ⟨8, v.1.1.1.1⟩
+  | 9 => ⟨9, v.1.1.1⟩
+  | 10 => ⟨10, v.1.1⟩
+  | 11 => ⟨11, v.1⟩
+  | _ => ⟨12, v⟩
 
 def radix2Butterfly : (d : Nat) →
     DyadicVec (Int × Int) d → DyadicVec (Int × Int) d → DyadicVec (Int × Int) d →

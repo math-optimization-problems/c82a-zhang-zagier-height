@@ -134,7 +134,7 @@ theorem out_u_sound {t : ℝ} (ht3 : π / 3 ≤ t) (htpi : t ≤ π) {zx zy : In
 
 theorem out_log_sound {t : ℝ} (ht3 : π / 3 ≤ t) (htpi : t ≤ π) {hh : Int × Int}
     (hhh_err : ‖toC hh - Complex.exp (((t / 2 : ℝ) : ℂ) * Complex.I)‖ ≤ 1572 / S_REAL) :
-    let l2s := logNat52 (2 * hh.2.toNat)
+    let l2s := fastLogNat52 (2 * hh.2.toNat)
     let pl := intDivFloor (l2s.lo + l2s.hi) 2
     let pld := intDivFloor (hh.1 * SCALE_INT) (2 * hh.2).toNat
     |(pl : ℝ) / S_REAL - Real.log (2 * Real.sin (t / 2))| ≤ 3345 / S_REAL ∧
@@ -179,7 +179,7 @@ theorem out_log_sound {t : ℝ} (ht3 : π / 3 ≤ t) (htpi : t ≤ π) {hh : Int
       linarith
     exact ⟨by exact_mod_cast hlo_R, by exact_mod_cast hhi_R⟩
   constructor
-  · have hmid := logNat52_mid_err hx_range.1 hx_range.2
+  · have hmid := fastLogNat52_mid_err hx_range.1 hx_range.2
     set a := ((2 * hh.2.toNat : Nat) : ℝ) / S_REAL
     set b := 2 * Real.sin (t / 2)
     have ha_ge : 1 - 3144 / S_REAL ≤ a := by dsimp only [a]; rw [h2hh2_cast, mul_div_assoc]; linarith

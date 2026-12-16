@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Data.Real.Basic
 public import ZhangZagierLB.FixedPoint
+import ZhangZagierLB.PanelCore
 
 
 @[expose] public section

@@ -1,10 +1,12 @@
 module
 
 public import ZhangZagierLB.EvalNodeSoundB
+public import ZhangZagierLB.FastLogSound
 
 @[expose] public section
 
 namespace ZhangZagierC82a
+
 
 open Real Complex
 
@@ -287,50 +289,111 @@ private theorem evalNode_false_step (zx zy ux uy : Int) (f : Int → Int → Nod
 private theorem evalNode_false_simp (j : Nat) (zx zy ux uy : Int) (rHi : Nat)
     (hz : expHalfStep (2 * j) = (zx, zy)) (hux : SCALE_INT - zx = ux) (huy : -zy = uy)
     (hrHi : normCeil52 ux uy + 1600 = rHi) :
-    let d := chooseDepthAux 8 4 rHi
-    let ps := pow2SquaresStrict d ux uy
-    let vp := prefixFrom11 d aVal52Lit
-    let dp := prefixFrom11 d aDer52Lit
-    let v := estrinEval vp.1 ps vp.2
-    let dv := estrinEval dp.1 ps dp.2
+    let d := chooseDepthAux 7 5 rHi
+    let res := evalBlock32Pair d ux uy
+    let v := res.1
+    let dv := res.2
     let p2v := (fpComplexMul ux uy v.1 v.2).1
     let p2d := (fpComplexMul zy (-zx) dv.1 dv.2).1
     evalNode false j = ⟨p1Node j + p2v + E_LO_52, d1Node j + p2d, -p2v, -p2d⟩ := by
   let body : Int → Int → Nat → NodeVals := fun ux' uy' rHi' =>
-    let d := chooseDepthAux 8 4 rHi'
-    let ps := pow2SquaresStrict d ux' uy'
-    let vp := prefixFrom11 d aVal52Lit
-    let dp := prefixFrom11 d aDer52Lit
-    evalStrictPair (estrinEval vp.1 ps vp.2) fun vx vy =>
-    evalStrictPair (estrinEval dp.1 ps dp.2) fun dx dy =>
+    let d := chooseDepthAux 7 5 rHi'
+    evalStrictQuad (evalBlock32Pair d ux' uy') fun vx vy dx dy =>
     evalStrictInt (fpComplexMul ux' uy' vx vy).1 fun p2v =>
     evalStrictInt (fpComplexMul zy (-zx) dx dy).1 fun p2d =>
       ⟨p1Node j + p2v + E_LO_52, d1Node j + p2d, -p2v, -p2d⟩
   have hstep1 : evalNode false j = body ux uy (normCeil52 ux uy + 1600) := by
-    unfold evalNode; rw [hz]
+    unfold evalNode; rw [hz, matchPair_eq]
     exact evalNode_false_step zx zy ux uy (fun ux' uy' => body ux' uy' (normCeil52 ux' uy' + 1600)) hux huy
   rw [hstep1, hrHi]
   dsimp only [body]
-  rw [evalStrictPair_eq, evalStrictPair_eq, evalStrictInt_eq, evalStrictInt_eq]
+  rw [evalStrictQuad_eq, evalStrictInt_eq, evalStrictInt_eq]
 
-theorem evalNode_in_sound (j : Nat) (hj : j ≤ 2048) :
-    let t : ℝ := (j : ℝ) * π / 6144
+private theorem in_p2v_sound {t : ℝ} {ux uy : Int} {v : Int × Int}
+    (hv_err : ‖toC (fpComplexMul ux uy v.1 v.2) - trigPoly certA 4095 (1 - circleMap 0 1 t)‖ ≤
+      150 * (1572 / S_REAL) + 20000 / S_REAL) :
+    |((fpComplexMul ux uy v.1 v.2).1 : ℝ) / S_REAL - p2In certA 4095 t| ≤ 263000 / S_REAL := by
+  have hS := S_REAL_pos
+  have hre : (toC (fpComplexMul ux uy v.1 v.2) - trigPoly certA 4095 (1 - circleMap 0 1 t)).re =
+      ((fpComplexMul ux uy v.1 v.2).1 : ℝ) / S_REAL - p2In certA 4095 t := by
+    rw [Complex.sub_re, toC_re]; rfl
+  rw [← hre]
+  have hnum : 150 * (1572 / S_REAL) + 20000 / S_REAL ≤ 263000 / S_REAL := by
+    have : (150 : ℝ) * 1572 + 20000 ≤ 263000 := by norm_num
+    have h1 := div_le_div_of_nonneg_right this hS.le
+    rw [add_div, mul_div_assoc] at h1; exact h1
+  exact le_trans (Complex.abs_re_le_norm _) (le_trans hv_err hnum)
+
+private theorem in_p2d_sound {t : ℝ} (ht0 : 0 ≤ t) (ht3 : t ≤ π / 3)
+    {zx zy : Int} {dv : Int × Int}
+    (hz_err : ‖toC (zx, zy) - circleMap 0 1 t‖ ≤ 1572 / S_REAL)
+    (hdv_err : ‖toC dv - ∑ k ∈ Finset.Icc 1 4095, (certA k : ℂ) * (1 - circleMap 0 1 t) ^ (k - 1)‖ ≤
+      2100 * (1572 / S_REAL) + 2020000 / S_REAL) :
+    |((fpComplexMul zy (-zx) dv.1 dv.2).1 : ℝ) / S_REAL - p2InD1 certA 4095 t| ≤ 5350000 / S_REAL := by
+  have hS := S_REAL_pos
+  set z : ℂ := circleMap 0 1 t
+  set u : ℂ := 1 - z
+  have hu1 : ‖u‖ ≤ 1 := norm_one_sub_circleMap_le_one ht0 ht3
+  set Dsum : ℂ := ∑ k ∈ Finset.Icc 1 4095, (certA k : ℂ) * u ^ (k - 1)
+  have hD_norm : ‖Dsum‖ ≤ 105 / 100 := by
+    refine le_trans (norm_sum_le _ _) (le_trans (Finset.sum_le_sum fun k _ => ?_) l1_d1_bound)
+    rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, norm_pow]
+    exact mul_le_of_le_one_right (abs_nonneg _) (pow_le_one₀ (norm_nonneg u) hu1)
+  have hIZ : toC (zy, -zx) = -Complex.I * toC (zx, zy) := by apply Complex.ext <;> simp [toC, neg_div]
+  have hIZ_err : ‖toC (zy, -zx) - (-Complex.I * z)‖ ≤ 1572 / S_REAL := by
+    rw [hIZ, ← mul_sub, norm_mul, norm_neg, Complex.norm_I, one_mul]; exact hz_err
+  have hIZ_norm : ‖toC (zy, -zx)‖ ≤ 1 + 1572 / S_REAL := by
+    have h1 := norm_add_le (toC (zy, -zx) - (-Complex.I * z)) (-Complex.I * z)
+    rw [sub_add_cancel, norm_mul, norm_neg, Complex.norm_I, one_mul, show ‖z‖ = 1 by simp [z, circleMap]] at h1; linarith
+  have hprod_eq : p2InD1 certA 4095 t = ((-Complex.I * z) * Dsum).re := by
+    unfold p2InD1; dsimp only [Dsum, z, u]; rw [Finset.mul_sum]; congr 1
+    refine Finset.sum_congr rfl fun k _ => by ring
+  have hdecomp : toC (fpComplexMul zy (-zx) dv.1 dv.2) - (-Complex.I * z) * Dsum =
+      (toC (fpComplexMul zy (-zx) dv.1 dv.2) - toC (zy, -zx) * toC dv) +
+      toC (zy, -zx) * (toC dv - Dsum) + (toC (zy, -zx) - (-Complex.I * z)) * Dsum := by ring
+  have hcm := norm_toC_fpComplexMul_sub zy (-zx) dv.1 dv.2
+  have ha := norm_add_le ((toC (fpComplexMul zy (-zx) dv.1 dv.2) - toC (zy, -zx) * toC dv) + toC (zy, -zx) * (toC dv - Dsum))
+    ((toC (zy, -zx) - (-Complex.I * z)) * Dsum)
+  have hb := norm_add_le (toC (fpComplexMul zy (-zx) dv.1 dv.2) - toC (zy, -zx) * toC dv) (toC (zy, -zx) * (toC dv - Dsum))
+  have ht2 : ‖toC (zy, -zx) * (toC dv - Dsum)‖ ≤ (1 + 1572 / S_REAL) * (2100 * (1572 / S_REAL) + 2020000 / S_REAL) := by
+    rw [norm_mul]; exact mul_le_mul hIZ_norm hdv_err (norm_nonneg _) (by positivity)
+  have ht3 : ‖(toC (zy, -zx) - (-Complex.I * z)) * Dsum‖ ≤ 1651 / S_REAL := by
+    rw [norm_mul]
+    have hmul := mul_le_mul hIZ_err hD_norm (norm_nonneg _) (by positivity)
+    have h1 : (1572 : ℝ) * (105 / 100) ≤ 1651 := by norm_num
+    have h2 := div_le_div_of_nonneg_right h1 hS.le
+    rw [mul_div_right_comm] at h2
+    exact le_trans hmul h2
+  have htot : 2 / S_REAL + (1 + 1572 / S_REAL) * (2100 * (1572 / S_REAL) + 2020000 / S_REAL) + 1651 / S_REAL ≤ 5350000 / S_REAL := by
+    have hsmall : 1 + 1572 / S_REAL ≤ 1001 / 1000 := by rw [S_REAL_eq]; norm_num
+    have hmul := mul_le_mul_of_nonneg_right hsmall (show (0 : ℝ) ≤ 2100 * (1572 / S_REAL) + 2020000 / S_REAL by positivity)
+    have hnum : (2 : ℝ) + (1001 / 1000) * (2100 * 1572 + 2020000) + 1651 ≤ 5350000 := by norm_num
+    have hdiv := div_le_div_of_nonneg_right hnum hS.le
+    have hlin : (2 + (1001 / 1000 : ℝ) * (2100 * 1572 + 2020000) + 1651) / S_REAL =
+        2 / S_REAL + (1001 / 1000 : ℝ) * (2100 * (1572 / S_REAL) + 2020000 / S_REAL) + 1651 / S_REAL := by ring
+    linarith
+  have hre : (toC (fpComplexMul zy (-zx) dv.1 dv.2) - (-Complex.I * z) * Dsum).re =
+      ((fpComplexMul zy (-zx) dv.1 dv.2).1 : ℝ) / S_REAL - p2InD1 certA 4095 t := by
+    rw [Complex.sub_re, toC_re, hprod_eq]
+  rw [← hre]; refine le_trans (Complex.abs_re_le_norm _) ?_; rw [hdecomp]; linarith only [ha, hb, hcm, ht2, ht3, htot]
+
+theorem evalNode_in_sound (j : Nat) (hj : j ≤ 4096) :
+    let t : ℝ := (j : ℝ) * π / 12288
     let n := evalNode false j
-    |(n.gv : ℝ) / S_REAL - (p1Cos certA 2000 t + p2In certA 2000 t + (E_LO_52 : ℝ) / S_REAL)| ≤ 361800 / S_REAL ∧
-    |(n.gd : ℝ) / S_REAL - (p1CosD1 certA 2000 t + p2InD1 certA 2000 t)| ≤ 5386000 / S_REAL ∧
-    |(n.uv : ℝ) / S_REAL - (-p2In certA 2000 t)| ≤ 251800 / S_REAL ∧
-    |(n.ud : ℝ) / S_REAL - (-p2InD1 certA 2000 t)| ≤ 5256000 / S_REAL := by
+    |(n.gv : ℝ) / S_REAL - (p1Cos certA 4095 t + p2In certA 4095 t + (E_LO_52 : ℝ) / S_REAL)| ≤ 523000 / S_REAL ∧
+    |(n.gd : ℝ) / S_REAL - (p1CosD1 certA 4095 t + p2InD1 certA 4095 t)| ≤ 5630000 / S_REAL ∧
+    |(n.uv : ℝ) / S_REAL - (-p2In certA 4095 t)| ≤ 263000 / S_REAL ∧
+    |(n.ud : ℝ) / S_REAL - (-p2InD1 certA 4095 t)| ≤ 5350000 / S_REAL := by
   intro t n
   have hS := S_REAL_pos
   have ht0 : 0 ≤ t := by dsimp only [t]; positivity
   have ht3 : t ≤ π / 3 := by
     dsimp only [t]
-    have hjR : (j : ℝ) ≤ 2048 := by exact_mod_cast hj
+    have hjR : (j : ℝ) ≤ 4096 := by exact_mod_cast hj
     nlinarith [Real.pi_pos]
   set z : ℂ := circleMap 0 1 t
   set u : ℂ := 1 - z
-  have hu1 : ‖u‖ ≤ 1 := norm_one_sub_circleMap_le_one ht0 ht3
-  have hz_eq : Complex.exp ((((2 * j : Nat) : ℝ) * π / 12288 : ℝ) * Complex.I) = z := by
+  have hz_eq : Complex.exp ((((2 * j : Nat) : ℝ) * π / 24576 : ℝ) * Complex.I) = z := by
     simp only [z, t, circleMap, zero_add, Complex.ofReal_one, one_mul]; push_cast; ring_nf
   have hz_err : ‖toC (expHalfStep (2 * j)) - z‖ ≤ 1572 / S_REAL := by
     rw [← hz_eq]; exact expHalfStep_sound (2 * j) (by omega)
@@ -352,73 +415,38 @@ theorem evalNode_in_sound (j : Nat) (hj : j ≤ 2048) :
       rw [← hrHi_def]; push_cast; rw [add_div]
     have h1572 : 1572 / S_REAL ≤ 1600 / S_REAL := div_le_div_of_nonneg_right (by norm_num) hS.le
     linarith [htri, hhyp, hu_err, h1600, h1572]
+  have hu1 : ‖u‖ ≤ 1 := norm_one_sub_circleMap_le_one ht0 ht3
   have hest := estrin_p2_sound hu1 (e0 := 1572 / S_REAL) (by positivity)
     (div_le_div_of_nonneg_right (by norm_num) hS.le) hu_err hur
   dsimp only at hest
-  let d := chooseDepthAux 8 4 rHi
-  let ps := pow2SquaresStrict d ux uy
-  let vp := prefixFrom11 d aVal52Lit
-  let dp := prefixFrom11 d aDer52Lit
-  let v := estrinEval vp.1 ps vp.2
-  let dv := estrinEval dp.1 ps dp.2
+  generalize hd_def : chooseDepthAux 7 5 rHi = d
+  rw [hd_def] at hest
+  rcases hres_def : evalBlock32Pair d ux uy with ⟨v, dv⟩
+  rw [hres_def] at hest
   let p2v := (fpComplexMul ux uy v.1 v.2).1
   let p2d := (fpComplexMul zy (-zx) dv.1 dv.2).1
-  have hp2v_err : |(p2v : ℝ) / S_REAL - p2In certA 2000 t| ≤ 251800 / S_REAL := by
-    have hre : (toC (fpComplexMul ux uy v.1 v.2) - trigPoly certA 2000 u).re = (p2v : ℝ) / S_REAL - p2In certA 2000 t := by
-      rw [Complex.sub_re, toC_re]; rfl
-    rw [← hre]
-    have hnum : 150 * (1572 / S_REAL) + 16000 / S_REAL = 251800 / S_REAL := by ring
-    exact le_trans (Complex.abs_re_le_norm _) (hnum ▸ hest.1)
-  have hp2d_err : |(p2d : ℝ) / S_REAL - p2InD1 certA 2000 t| ≤ 5256000 / S_REAL := by
-    set Dsum : ℂ := ∑ k ∈ Finset.Icc 1 2000, (certA k : ℂ) * u ^ (k - 1)
-    have hD_norm : ‖Dsum‖ ≤ 1 := by
-      refine le_trans (norm_sum_le _ _) (le_trans (Finset.sum_le_sum fun k _ => ?_) l1_d1_bound)
-      rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, norm_pow]
-      exact mul_le_of_le_one_right (abs_nonneg _) (pow_le_one₀ (norm_nonneg u) hu1)
-    have hIZ : toC (zy, -zx) = -Complex.I * toC (zx, zy) := by apply Complex.ext <;> simp [toC, neg_div]
-    have hIZ_err : ‖toC (zy, -zx) - (-Complex.I * z)‖ ≤ 1572 / S_REAL := by
-      rw [hIZ, ← mul_sub, norm_mul, norm_neg, Complex.norm_I, one_mul]; exact hz_err
-    have hIZ_norm : ‖toC (zy, -zx)‖ ≤ 1 + 1572 / S_REAL := by
-      have h1 := norm_add_le (toC (zy, -zx) - (-Complex.I * z)) (-Complex.I * z)
-      rw [sub_add_cancel, norm_mul, norm_neg, Complex.norm_I, one_mul, show ‖z‖ = 1 by simp [z, circleMap]] at h1; linarith
-    have hprod_eq : p2InD1 certA 2000 t = ((-Complex.I * z) * Dsum).re := by
-      unfold p2InD1; dsimp only [Dsum, z, u]; rw [Finset.mul_sum]; congr 1
-      refine Finset.sum_congr rfl fun k _ => by ring
-    have hdecomp : toC (fpComplexMul zy (-zx) dv.1 dv.2) - (-Complex.I * z) * Dsum =
-        (toC (fpComplexMul zy (-zx) dv.1 dv.2) - toC (zy, -zx) * toC dv) +
-        toC (zy, -zx) * (toC dv - Dsum) + (toC (zy, -zx) - (-Complex.I * z)) * Dsum := by ring
-    have hcm := norm_toC_fpComplexMul_sub zy (-zx) dv.1 dv.2
-    have ha := norm_add_le ((toC (fpComplexMul zy (-zx) dv.1 dv.2) - toC (zy, -zx) * toC dv) + toC (zy, -zx) * (toC dv - Dsum))
-      ((toC (zy, -zx) - (-Complex.I * z)) * Dsum)
-    have hb := norm_add_le (toC (fpComplexMul zy (-zx) dv.1 dv.2) - toC (zy, -zx) * toC dv) (toC (zy, -zx) * (toC dv - Dsum))
-    have ht2 : ‖toC (zy, -zx) * (toC dv - Dsum)‖ ≤ (1 + 1572 / S_REAL) * (2060 * (1572 / S_REAL) + 2016000 / S_REAL) := by
-      rw [norm_mul]; exact mul_le_mul hIZ_norm hest.2 (norm_nonneg _) (by positivity)
-    have ht3 : ‖(toC (zy, -zx) - (-Complex.I * z)) * Dsum‖ ≤ 1572 / S_REAL := by
-      rw [norm_mul]; exact le_trans (mul_le_mul hIZ_err hD_norm (norm_nonneg _) (by positivity)) (by linarith)
-    have htot : 2 / S_REAL + (1 + 1572 / S_REAL) * (2060 * (1572 / S_REAL) + 2016000 / S_REAL) + 1572 / S_REAL ≤ 5256000 / S_REAL := by
-      rw [S_REAL_eq]; norm_num
-    have hre : (toC (fpComplexMul zy (-zx) dv.1 dv.2) - (-Complex.I * z) * Dsum).re = (p2d : ℝ) / S_REAL - p2InD1 certA 2000 t := by
-      rw [Complex.sub_re, toC_re, hprod_eq]
-    rw [← hre]; refine le_trans (Complex.abs_re_le_norm _) ?_; rw [hdecomp]; linarith
-  have hp1 : |(p1Node j : ℝ) / S_REAL - p1Cos certA 2000 t| ≤ 110000 / S_REAL := p1Node_sound j (by omega)
-  have hd1 : |(d1Node j : ℝ) / S_REAL - p1CosD1 certA 2000 t| ≤ 130000 / S_REAL := by
+  have hp2v_err : |(p2v : ℝ) / S_REAL - p2In certA 4095 t| ≤ 263000 / S_REAL := in_p2v_sound hest.1
+  have hp2d_err : |(p2d : ℝ) / S_REAL - p2InD1 certA 4095 t| ≤ 5350000 / S_REAL := in_p2d_sound ht0 ht3 hz_err hest.2
+  have hp1 : |(p1Node j : ℝ) / S_REAL - p1Cos certA 4095 t| ≤ 260000 / S_REAL := p1Node_sound j (by omega)
+  have hd1 : |(d1Node j : ℝ) / S_REAL - p1CosD1 certA 4095 t| ≤ 280000 / S_REAL := by
     have h := d1Node_sound j (by omega)
-    have heq : -∑ k ∈ Finset.Icc 1 2000, certA k * Real.sin ((k : ℝ) * t) = p1CosD1 certA 2000 t := by
+    have heq : -∑ k ∈ Finset.Icc 1 4095, certA k * Real.sin ((k : ℝ) * t) = p1CosD1 certA 4095 t := by
       unfold p1CosD1; rw [← Finset.sum_neg_distrib]; refine Finset.sum_congr rfl fun k _ => by ring
     rwa [heq] at h
-  have hn_eq : n = ⟨p1Node j + p2v + E_LO_52, d1Node j + p2d, -p2v, -p2d⟩ :=
-    evalNode_false_simp j zx zy ux uy rHi hz_def hux_def huy_def hrHi_def
+  have hn_eq : n = ⟨p1Node j + p2v + E_LO_52, d1Node j + p2d, -p2v, -p2d⟩ := by
+    have h0 := evalNode_false_simp j zx zy ux uy rHi hz_def hux_def huy_def hrHi_def
+    dsimp only at h0; rw [hd_def, hres_def] at h0; exact h0
   rw [hn_eq]; dsimp only
   refine ⟨?_, ?_, ?_, ?_⟩
-  · have hdiff : (((p1Node j + p2v + E_LO_52 : Int) : ℝ) / S_REAL) - (p1Cos certA 2000 t + p2In certA 2000 t + (E_LO_52 : ℝ) / S_REAL) =
-        ((p1Node j : ℝ) / S_REAL - p1Cos certA 2000 t) + ((p2v : ℝ) / S_REAL - p2In certA 2000 t) := by push_cast; ring
-    rw [hdiff]; exact le_trans (abs_add_le _ _) (by linarith [show 110000 / S_REAL + 251800 / S_REAL = 361800 / S_REAL by ring])
-  · have hdiff : (((d1Node j + p2d : Int) : ℝ) / S_REAL) - (p1CosD1 certA 2000 t + p2InD1 certA 2000 t) =
-        ((d1Node j : ℝ) / S_REAL - p1CosD1 certA 2000 t) + ((p2d : ℝ) / S_REAL - p2InD1 certA 2000 t) := by push_cast; ring
-    rw [hdiff]; exact le_trans (abs_add_le _ _) (by linarith [show 130000 / S_REAL + 5256000 / S_REAL = 5386000 / S_REAL by ring])
-  · rw [Int.cast_neg, show (-(p2v : ℝ)) / S_REAL - -p2In certA 2000 t = -((p2v : ℝ) / S_REAL - p2In certA 2000 t) by ring, abs_neg]
+  · have hdiff : (((p1Node j + p2v + E_LO_52 : Int) : ℝ) / S_REAL) - (p1Cos certA 4095 t + p2In certA 4095 t + (E_LO_52 : ℝ) / S_REAL) =
+        ((p1Node j : ℝ) / S_REAL - p1Cos certA 4095 t) + ((p2v : ℝ) / S_REAL - p2In certA 4095 t) := by push_cast; ring
+    rw [hdiff]; exact le_trans (abs_add_le _ _) (by linarith [show 260000 / S_REAL + 263000 / S_REAL = 523000 / S_REAL by ring])
+  · have hdiff : (((d1Node j + p2d : Int) : ℝ) / S_REAL) - (p1CosD1 certA 4095 t + p2InD1 certA 4095 t) =
+        ((d1Node j : ℝ) / S_REAL - p1CosD1 certA 4095 t) + ((p2d : ℝ) / S_REAL - p2InD1 certA 4095 t) := by push_cast; ring
+    rw [hdiff]; exact le_trans (abs_add_le _ _) (by linarith [show 280000 / S_REAL + 5350000 / S_REAL = 5630000 / S_REAL by ring])
+  · rw [Int.cast_neg, show (-(p2v : ℝ)) / S_REAL - -p2In certA 4095 t = -((p2v : ℝ) / S_REAL - p2In certA 4095 t) by ring, abs_neg]
     exact hp2v_err
-  · rw [Int.cast_neg, show (-(p2d : ℝ)) / S_REAL - -p2InD1 certA 2000 t = -((p2d : ℝ) / S_REAL - p2InD1 certA 2000 t) by ring, abs_neg]
+  · rw [Int.cast_neg, show (-(p2d : ℝ)) / S_REAL - -p2InD1 certA 4095 t = -((p2d : ℝ) / S_REAL - p2InD1 certA 4095 t) by ring, abs_neg]
     exact hp2d_err
 
 end ZhangZagierC82a

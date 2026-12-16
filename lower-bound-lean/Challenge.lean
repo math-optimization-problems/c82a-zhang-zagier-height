@@ -9,7 +9,7 @@ public import Mathlib.RingTheory.Polynomial.Content
 
 Defines the Zhang-Zagier height `h_Z(P) = h(α) + h(1 - α)` for a primitive irreducible
 integer polynomial `P ∈ ℤ[X]` with positive leading coefficient and positive degree, and
-states the finiteness theorem implying `C_{82a} ≥ 99933 / 400000 = 0.2498325`.
+states the finiteness theorem implying `C_{82a} ≥ 124916313 / 500000000 = 0.2498326260`.
 -/
 
 @[expose] public section
@@ -28,11 +28,11 @@ noncomputable def zhangZagierHeight (P : Polynomial ℤ) : ℝ :=
     ((complexRoots P).map (fun z : ℂ => Real.posLog ‖z‖ + Real.posLog ‖1 - z‖)).sum) /
     (P.natDegree : ℝ)
 
-/-- Target rational lower bound `99933 / 400000 = 0.2498325`. -/
-noncomputable def c82aTarget : ℝ := (99933 : ℝ) / (400000 : ℝ)
+/-- Target rational lower bound `124916313 / 500000000 = 0.2498326260`. -/
+noncomputable def c82aTarget : ℝ := (124916313 : ℝ) / (500000000 : ℝ)
 
-/-- Finiteness statement implying `C_{82a} ≥ 99933 / 400000`:
-for every `H < 99933 / 400000`, only finitely many primitive irreducible polynomials
+/-- Finiteness statement implying `C_{82a} ≥ 124916313 / 500000000`:
+for every `H < 124916313 / 500000000`, only finitely many primitive irreducible polynomials
 `P ∈ ℤ[X]` with `P.leadingCoeff > 0` and `P.natDegree > 0` satisfy `zhangZagierHeight P ≤ H`. -/
 theorem zhang_zagier_essential_minimum_lower_bound (H : ℝ) (hH : H < c82aTarget) :
     Set.Finite { P : Polynomial ℤ |

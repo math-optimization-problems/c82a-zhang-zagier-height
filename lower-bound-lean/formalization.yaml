@@ -2,16 +2,18 @@
 version: "v0.4"
 
 project:
-  name: "Lower Bound C_82a >= 99933 / 400000 on the Zhang-Zagier Height Essential Minimum"
+  name: "Lower Bound C_82a >= 124916313 / 500000000 on the Zhang-Zagier Height Essential Minimum"
   description: >-
-    Proves in Lean 4.36.0 that for every H < 99933 / 400000 = 0.2498325 only
-    finitely many primitive irreducible integer polynomials P with positive
-    leading coefficient and positive degree satisfy zhangZagierHeight P <= H,
-    implying C_82a >= 0.2498325. Uses a K = 2000 signed trigonometric measure
-    with four previously known auxiliary polynomials (re-optimized weights
-    summing to 5102254432721667 / 10^16 < 1), checked in the kernel with
-    52-bit fixed-point arithmetic and adaptive bisection (depth <= 3) across
-    16 shards.
+    Proves in Lean 4.36.0 that for every H < 124916313 / 500000000 =
+    0.2498326260 only finitely many primitive irreducible integer polynomials P
+    with positive leading coefficient and positive degree satisfy
+    zhangZagierHeight P <= H, implying C_82a >= 0.2498326260. Uses a K = 4095
+    signed trigonometric measure with four previously known auxiliary
+    polynomials (re-optimized budget a_0 + sum(w_i deg Q_i) =
+    5102086836664296 / 10^16 < 1), checked in the kernel with 52-bit
+    fixed-point arithmetic, depth-12 quarter-split radix-2 DIF-FFT tables,
+    Block-32 evaluation, telescoping integration by parts, and 12,288 panels
+    with adaptive bisection (depth <= 3) across 32 shards.
   authors:
     - "G. Du"
   license: "CC-BY-NC-SA-4.0"
@@ -62,6 +64,7 @@ sources:
   - title: "On the spectrum of the Zhang-Zagier height"
     authors:
       - "Christophe Doche"
+    id: "doi:10.1090/s0025-5718-00-01183-2"
     type: "paper"
     location: "Mathematics of Computation 70 (2001), no. 233, 419-430"
     relationship: "background"
@@ -102,7 +105,7 @@ sources:
       Hosted on HexagonMath (not arXiv). Proves C_82a >= 0.24982933; Section 4,
       p. 5 (Table 1) lists the four previously known auxiliary polynomials
       (entries 1, 2, 4, and 5: X, X - 1, and degrees 4 and 8) reused here with
-      re-optimized weights and degree-2000 Fourier coefficients.
+      re-optimized weights and degree-4095 Fourier coefficients.
   - title: "Certified lower bound for the essential minimum of the Zhang-Zagier height (C_82 >= 19518/78125 = 0.2498304)"
     authors:
       - "Will Kirschenman"
@@ -122,8 +125,9 @@ sources:
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      Prior candidate lower bound 999329/4000000 = 0.24983225* ([Son2026a])
-      using a K = 1600 signed trigonometric measure on T union (1 - T).
+      Prior candidate lower bound 999329/4000000 = 0.24983225* ([Son2026a],
+      K = 1600 signed trigonometric measure on T union (1 - T); later improved
+      on teorth/optimizationproblems in [Son2026j] to 0.2498326140*).
   - title: "Lower bound C_82 >= 249832329/1000000000 = 0.249832329 via reoptimized K = 2000 Smyth trigonometric measure"
     authors:
       - "Alexander LaVerdi"
@@ -134,7 +138,7 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       Prior candidate lower bound 249832329/1000000000 = 0.249832329* ([LaV2026a])
-      at K = 2000; this formalization improves that threshold by 1.71e-7.
+      at K = 2000.
 
 status:
   scope: >-
@@ -160,13 +164,21 @@ automation:
   methods:
     - method: "agent"
       prompting_notes: >-
-        Offline numerical optimization computed the K = 2000 Fourier
+        Offline numerical optimization computed the K = 4095 Fourier
         coefficients and weights for the four auxiliary polynomials outside
         Lean; AI-assisted Lean 4.36.0 formalization produced the resultant and
         Northcott proofs, potential-theory reduction, integer fixed-point
-        (52 fractional bits) dyadic FFT soundness, and 16-shard kernel check.
+        (52 fractional bits) depth-12 DIF-FFT and Block-32 soundness proofs,
+        and 32-shard (12,288-panel) kernel check.
 
 related_formalizations:
+  - id: "https://github.com/math-optimization-problems/c82a-zhang-zagier-height"
+    relationship: "supersedes"
+    note: >-
+      Prior v1 release in this repository (lower-bound-lean/, K = 2000, 6,144
+      panels, proving C_82a >= 99933/400000 = 0.2498325); superseded here by
+      K = 4095 and 12,288 panels proving C_82a >= 124916313/500000000 =
+      0.2498326260.
   - id: "doi:10.5281/zenodo.24638084"
     relationship: "other"
     note: >-
@@ -182,8 +194,8 @@ fidelity:
   divergences: >-
     The Lean theorem proves finiteness of normalized primitive irreducible
     integer polynomials P in Z[X] with positive leading coefficient, positive
-    degree, and zhangZagierHeight P <= H for every H < 99933 / 400000 =
-    0.2498325. The identity h(alpha) + h(1 - alpha) = zhangZagierHeight
+    degree, and zhangZagierHeight P <= H for every H < 124916313 / 500000000 =
+    0.2498326260. The identity h(alpha) + h(1 - alpha) = zhangZagierHeight
     (minpoly alpha) (since P(1 - X) preserves primitivity, irreducibility, and
     |leadingCoeff|) and the passage from polynomial finiteness to the real
     essential minimum C_82a = sSup {H : {alpha : h(alpha) + h(1 - alpha) <= H}

@@ -95,7 +95,7 @@ private theorem cubic_weight_step {l1 l2 l3 remLog wLo wHi : Int} {av0Hi : Nat} 
     (hremLog_nn : 0 ≤ (remLog : ℝ) / S_REAL)
     (hlog_step : Real.log ‖Rval‖ ≤ Real.log ‖v0‖ +
       (((l1 : ℝ) / S_REAL) * u + ((l2 : ℝ) / S_REAL) * u ^ 2 + ((l3 : ℝ) / S_REAL) * u ^ 3 + (remLog : ℝ) / S_REAL) / 2) :
-    let lav0 := logNat52 av0Hi
+    let lav0 := fastLogNat52 av0Hi
     let wLog0 := if lav0.hi ≥ 0 then fpMulHi wHi lav0.hi else fpMulHi wLo lav0.hi
     let dl1 := intDivFloor (fpMulLo wLo l1) 2
     let dl2 := intDivFloor (fpMulLo wLo l2) 2
@@ -108,7 +108,7 @@ private theorem cubic_weight_step {l1 l2 l3 remLog wLo wHi : Int} {av0Hi : Nat} 
   have hS := S_REAL_pos
   have hw_pos : 0 < w := lt_of_lt_of_le (div_pos (by exact_mod_cast hwLo) hS) hw_lo
   have hlogv0 : w * Real.log ‖v0‖ ≤ (wLog0 : ℝ) / S_REAL :=
-    wLog_ub hwLo hw_lo hw_hi (le_trans (Real.log_le_log (norm_pos_iff.mpr hv0) hv0_le) (logNat52_contains hav_pos hav_lt).2)
+    wLog_ub hwLo hw_lo hw_hi (le_trans (Real.log_le_log (norm_pos_iff.mpr hv0) hv0_le) (fastLogNat52_contains hav_pos hav_lt).2)
   have hrem_w : w * ((remLog : ℝ) / S_REAL) / 2 ≤ (intDivCeil (fpMulHi wHi remLog) 2 : ℝ) / S_REAL := by
     have hm := le_trans (mul_le_mul hw_hi le_rfl hremLog_nn (by linarith only [hw_pos, hw_hi])) (real_le_fpMulHi wHi remLog)
     exact le_trans (div_le_div_of_nonneg_right hm (by norm_num : (0 : ℝ) ≤ 2))
@@ -155,7 +155,7 @@ theorem applyOnePoly_cubic_step
     let uRound := intDivCeil (intAbs u1 * 4) SCALE_NAT + 32
     let remLog := fpMulHi (SCALE_INT + uMax + fpMulHi uMax uMax) remU +
       intDivCeil (fpMulHi (intAbs u1) (intAbs u3 + 4)) 16 + intDivCeil ab3mA3 3 + uRound
-    let lav0 := logNat52 av0Hi
+    let lav0 := fastLogNat52 av0Hi
     let wLog0 := if lav0.hi ≥ 0 then fpMulHi wHi lav0.hi else fpMulHi wLo lav0.hi
     let dl1 := intDivFloor (fpMulLo wLo l1) 2
     let dl2 := intDivFloor (fpMulLo wLo l2) 2

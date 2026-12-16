@@ -6,6 +6,7 @@ public import Mathlib.FieldTheory.Separable
 public import Mathlib.Analysis.SpecialFunctions.Log.PosLog
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.RingTheory.Polynomial.Content
+import ZhangZagierLB.PanelCore
 
 
 @[expose] public section
@@ -22,7 +23,7 @@ noncomputable def zhangZagierHeight (P : Polynomial ℤ) : ℝ :=
     ((complexRoots P).map (fun z : ℂ => Real.posLog ‖z‖ + Real.posLog ‖1 - z‖)).sum) /
     (P.natDegree : ℝ)
 
-noncomputable def c82aTarget : ℝ := (99933 : ℝ) / (400000 : ℝ)
+noncomputable def c82aTarget : ℝ := (124916313 : ℝ) / (500000000 : ℝ)
 
 theorem card_complexRoots (P : Polynomial ℤ) : (complexRoots P).card = P.natDegree := by
   calc (complexRoots P).card

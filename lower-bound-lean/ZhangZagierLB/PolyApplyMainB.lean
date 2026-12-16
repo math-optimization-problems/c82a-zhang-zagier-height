@@ -29,6 +29,12 @@ private theorem evalCubic_sub_step (st : CubicState) (a0 a1 a2 a3 ar : Int) (u w
       ((a0 : ℝ) + (a1 : ℝ) * u + (a2 : ℝ) * u ^ 2 + (a3 : ℝ) * u ^ 3 + (ar : ℝ)) / S_REAL := by ring
   linarith only [h, hsplit]
 
+private theorem evalStrictInt_of {α : Type} {x y : Int} (h : x = y) (k : Int → α) :
+    evalStrictInt x k = k y := by rw [h, evalStrictInt_eq]
+
+private theorem bNat_of {α : Type} {x y : Nat} (h : x = y) (k : Nat → α) :
+    bNat x k = k y := by rw [h, bNat_eq]
+
 theorem applyOnePoly_sound
     {zx zy hLo hHi hMid radHi h2Hi h3Hi rad2Hi rad3Hi rad4Hi h2Mid h3Mid : Int}
     {ps : PolySpec} {st : CubicState} {w tm h u : ℝ} {Q : Polynomial ℤ}
@@ -58,13 +64,16 @@ theorem applyOnePoly_sound
         let av2Hi : Int := Int.ofNat (normCeil52 v.v2x v.v2y + ps.ev2)
         let uHi : Int := Int.ofNat av0Hi + fpMulHi av1Hi radHi + intDivCeil (fpMulHi av2Hi rad2Hi) 2 +
           intDivCeil (Int.ofNat ps.m3 * rad3Hi) 6
-        let lU := logNat52 (max uHi.toNat 1)
+        let lU := fastLogNat52 (max uHi.toNat 1)
         let wLog := if lU.hi ≥ 0 then fpMulHi ps.wHi lU.hi else fpMulHi ps.wLo lU.hi
         ⟨st.g0 - wLog, st.g1, st.g2, st.g3, st.rem⟩ := by
-      unfold applyOnePoly
-      change (if av0Lo < AV_THRESH then _ else _) = _
-      simp only [hnear, ↓reduceIte]
-      rw [evalStrictInt_eq]
+      unfold applyOnePoly applyOnePolyFromVals
+      rw [evalStrictPolyDeriv_eq]
+      cases st with
+      | mk sg0 sg1 sg2 sg3 srem =>
+        dsimp only
+        rw [evalStrictInt_of (y := av0Lo) rfl, bNat_eq]
+        simp only [hnear, ↓reduceIte, evalStrictInt_eq]; rfl
     rw [hret]
     exact evalCubic_sub_g0 st _ u w _
       (applyOnePoly_nearZero_sound hps hz_err hh_pos hrad1 hrad1_le hrad2 hrad2_le hrad3 hrad3_le hu1 hu2 hRne)
@@ -132,36 +141,55 @@ theorem applyOnePoly_sound
       exact_mod_cast hR2
     have hstep := applyOnePoly_cubic_step herr.1 hRne hu1 hu2 herrQ_nn herr.2 hv0_le hav_pos hav_lt
       hps.hwLo_pos hps.hwHi_eq hps.hw_lo hps.hw_hi
+    let u1 := 2 * q1x
+    let u2 := 2 * q2x + fpMulLo q1x q1x + fpMulLo q1y q1y
+    let u3 := 2 * q3x + 2 * (fpMulLo q1x q2x + fpMulLo q1y q2y)
+    let qMax := intDivCeil q1n 2 + intDivCeil q2n 4 + intDivCeil q3n 8 + errQ
+    let q23 := intDivCeil q2n 4 + intDivCeil q3n 8
+    let remU := fpMulHi q23 q23 + intDivCeil (2 * fpMulHi q1n q3n) 16 + 2 * fpMulHi (SCALE_INT + qMax) errQ + 8
+    let A := intDivCeil (intAbs u1) 2
+    let B := intDivCeil (intAbs u2 + 2) 4 + intDivCeil (intAbs u3 + 4) 8
+    let uMax := A + B + remU
+    let l1 := u1
+    let l2 := u2 - intDivFloor (fpMulLo u1 u1) 2
+    let l3 := u3 - fpMulLo u1 u2 + intDivFloor (fpMulLo (fpMulLo u1 u1) u1) 3
+    let AB := A + B
+    let ab3mA3 := fpMulHi (fpMulHi AB AB) AB - fpMulLo (fpMulLo A A) A
+    let uRound := intDivCeil (intAbs u1 * 4) SCALE_NAT + 32
+    let remLog := fpMulHi (SCALE_INT + uMax + fpMulHi uMax uMax) remU +
+      intDivCeil (fpMulHi (intAbs u1) (intAbs u3 + 4)) 16 + intDivCeil ab3mA3 3 + uRound
+    let lav0 := fastLogNat52 av0Hi
+    let wLog0 := if lav0.hi ≥ 0 then fpMulHi ps.wHi lav0.hi else fpMulHi ps.wLo lav0.hi
+    let dl1 := intDivFloor (fpMulLo ps.wLo l1) 2
+    let dl2 := intDivFloor (fpMulLo ps.wLo l2) 2
+    let dl3 := intDivFloor (fpMulLo ps.wLo l3) 2
+    let wCoeffErr := intDivCeil (intAbs l1 + 4) 2 + intDivCeil (intAbs l2 + 4) 4 + intDivCeil (intAbs l3 + 4) 8
+    let dRem := intDivCeil (fpMulHi ps.wHi remLog) 2 + intDivCeil wCoeffErr SCALE_NAT + 8
     have hret : applyOnePoly zx zy hLo hHi hMid radHi h2Hi h3Hi rad2Hi rad3Hi rad4Hi h2Mid h3Mid ps st =
-        let u1 := 2 * q1x
-        let u2 := 2 * q2x + fpMulLo q1x q1x + fpMulLo q1y q1y
-        let u3 := 2 * q3x + 2 * (fpMulLo q1x q2x + fpMulLo q1y q2y)
-        let qMax := intDivCeil q1n 2 + intDivCeil q2n 4 + intDivCeil q3n 8 + errQ
-        let q23 := intDivCeil q2n 4 + intDivCeil q3n 8
-        let remU := fpMulHi q23 q23 + intDivCeil (2 * fpMulHi q1n q3n) 16 + 2 * fpMulHi (SCALE_INT + qMax) errQ + 8
-        let A := intDivCeil (intAbs u1) 2
-        let B := intDivCeil (intAbs u2 + 2) 4 + intDivCeil (intAbs u3 + 4) 8
-        let uMax := A + B + remU
-        let l1 := u1
-        let l2 := u2 - intDivFloor (fpMulLo u1 u1) 2
-        let l3 := u3 - fpMulLo u1 u2 + intDivFloor (fpMulLo (fpMulLo u1 u1) u1) 3
-        let AB := A + B
-        let ab3mA3 := fpMulHi (fpMulHi AB AB) AB - fpMulLo (fpMulLo A A) A
-        let uRound := intDivCeil (intAbs u1 * 4) SCALE_NAT + 32
-        let remLog := fpMulHi (SCALE_INT + uMax + fpMulHi uMax uMax) remU +
-          intDivCeil (fpMulHi (intAbs u1) (intAbs u3 + 4)) 16 + intDivCeil ab3mA3 3 + uRound
-        let lav0 := logNat52 av0Hi
-        let wLog0 := if lav0.hi ≥ 0 then fpMulHi ps.wHi lav0.hi else fpMulHi ps.wLo lav0.hi
-        let dl1 := intDivFloor (fpMulLo ps.wLo l1) 2
-        let dl2 := intDivFloor (fpMulLo ps.wLo l2) 2
-        let dl3 := intDivFloor (fpMulLo ps.wLo l3) 2
-        let wCoeffErr := intDivCeil (intAbs l1 + 4) 2 + intDivCeil (intAbs l2 + 4) 4 + intDivCeil (intAbs l3 + 4) 8
-        let dRem := intDivCeil (fpMulHi ps.wHi remLog) 2 + intDivCeil wCoeffErr SCALE_NAT + 8
         ⟨st.g0 - wLog0, st.g1 - dl1, st.g2 - dl2, st.g3 - dl3, st.rem + dRem⟩ := by
-      unfold applyOnePoly
-      change (if av0Lo < AV_THRESH then _ else _) = _
-      simp only [hnear, ↓reduceIte]
-      rw [evalStrictInt_eq, evalStrictInt_eq, evalStrictInt_eq, evalStrictInt_eq, evalStrictInt_eq]
+      unfold applyOnePoly applyOnePolyFromVals
+      rw [evalStrictPolyDeriv_eq]
+      cases st with
+      | mk sg0 sg1 sg2 sg3 srem =>
+        dsimp only
+        rw [evalStrictInt_of (y := av0Lo) rfl, bNat_of (y := av0Hi) rfl]
+        simp only [hnear, ↓reduceIte]
+        rw [bNat_of (y := den) rfl, bNat_of (y := av0LoN) rfl,
+            evalStrictInt_of (y := a1x) rfl, evalStrictInt_of (y := a1y) rfl,
+            evalStrictInt_of (y := a2x) rfl, evalStrictInt_of (y := a2y) rfl,
+            evalStrictInt_of (y := a3x) rfl, evalStrictInt_of (y := a3y) rfl,
+            evalStrictInt_of (y := q1x) rfl, evalStrictInt_of (y := q1y) rfl,
+            evalStrictInt_of (y := q2x) rfl, evalStrictInt_of (y := q2y) rfl,
+            evalStrictInt_of (y := q3x) rfl, evalStrictInt_of (y := q3y) rfl,
+            evalStrictInt_of (y := q1n) rfl, evalStrictInt_of (y := q2n) rfl,
+            evalStrictInt_of (y := q3n) rfl, evalStrictInt_of (y := errQ) rfl,
+            evalStrictInt_of (y := u1) rfl, evalStrictInt_of (y := u2) rfl,
+            evalStrictInt_of (y := u3) rfl, evalStrictInt_of (y := remU) rfl,
+            evalStrictInt_of (y := A) rfl, evalStrictInt_of (y := B) rfl,
+            evalStrictInt_of (y := uMax) rfl, evalStrictInt_of (y := l2) rfl,
+            evalStrictInt_of (y := l3) rfl, evalStrictInt_of (y := AB) rfl,
+            evalStrictInt_of (y := remLog) rfl, evalStrictInt_of (y := lav0.hi) rfl,
+            evalStrictInt_eq, evalStrictInt_eq, evalStrictInt_eq, evalStrictInt_eq, evalStrictInt_eq]
     rw [hret]
     exact evalCubic_sub_step st _ _ _ _ _ u w _ hstep
 
@@ -169,17 +197,17 @@ theorem evalSub52_sound
     {lvl : Nat} (hlvl : lvl < 4) {zx zy : Int} {st0 : CubicState} {tm u : ℝ}
     (hz_err : ‖toC (zx, zy) - Complex.exp ((tm : ℂ) * Complex.I)‖ ≤ 2000 / S_REAL)
     (hu1 : -(1 / 2 : ℝ) ≤ u) (hu2 : u ≤ 1 / 2)
-    (hnotz : circleMap 0 1 (tm + u * (π / (6144 * (2 : ℝ) ^ lvl))) ∉ symZeroSet certPolys)
+    (hnotz : circleMap 0 1 (tm + u * (π / (12288 * (2 : ℝ) ^ lvl))) ∉ symZeroSet certPolys)
     (hok : evalSub52 zx zy (hBoundsAt lvl).1 (hBoundsAt lvl).2 st0 = true) :
     (target52 : ℝ) / S_REAL ≤ evalCubic st0 u -
       (certPolys.map (fun p => p.1 * Real.log ‖((symPoly p.2).map (Int.castRingHom ℂ)).eval
-        (circleMap 0 1 (tm + u * (π / (6144 * (2 : ℝ) ^ lvl))))‖)).sum := by
+        (circleMap 0 1 (tm + u * (π / (12288 * (2 : ℝ) ^ lvl))))‖)).sum := by
   have hS := S_REAL_pos
   have hslack := depth_rad4_slack lvl hlvl
   dsimp only at hslack
   set hLo := (hBoundsAt lvl).1
   set hHi := (hBoundsAt lvl).2
-  set h : ℝ := π / (6144 * (2 : ℝ) ^ lvl)
+  set h : ℝ := π / (12288 * (2 : ℝ) ^ lvl)
   set hMid := intDivFloor (hLo + hHi) 2
   set radHi := intDivCeil hHi 2
   set h2Hi := fpMulHi hHi hHi; set h3Hi := fpMulHi h2Hi hHi
@@ -195,24 +223,24 @@ theorem evalSub52_sound
     rw [S_REAL_eq] at hpi_lo hpi_hi
     dsimp only [hLo, hHi, h, hMid]
     interval_cases lvl
-    · have h1 : (hBoundsAt 0).1 = 2302811768238 := rfl
-      have h2 : (hBoundsAt 0).2 = 2302811768239 := rfl
-      have h3 : intDivFloor ((hBoundsAt 0).1 + (hBoundsAt 0).2) 2 = 2302811768238 := rfl
+    · have h1 : (hBoundsAt 0).1 = 1151405884119 := rfl
+      have h2 : (hBoundsAt 0).2 = 1151405884120 := rfl
+      have h3 : intDivFloor ((hBoundsAt 0).1 + (hBoundsAt 0).2) 2 = 1151405884119 := rfl
       rw [h3, h1, h2, S_REAL_eq]; norm_num at hpi_lo hpi_hi
       exact ⟨by norm_num; linarith, by norm_num; linarith, by norm_num, by norm_num; linarith, by norm_num; linarith⟩
-    · have h1 : (hBoundsAt 1).1 = 1151405884119 := rfl
-      have h2 : (hBoundsAt 1).2 = 1151405884120 := rfl
-      have h3 : intDivFloor ((hBoundsAt 1).1 + (hBoundsAt 1).2) 2 = 1151405884119 := rfl
+    · have h1 : (hBoundsAt 1).1 = 575702942059 := rfl
+      have h2 : (hBoundsAt 1).2 = 575702942060 := rfl
+      have h3 : intDivFloor ((hBoundsAt 1).1 + (hBoundsAt 1).2) 2 = 575702942059 := rfl
       rw [h3, h1, h2, S_REAL_eq]; norm_num at hpi_lo hpi_hi
       exact ⟨by norm_num; linarith, by norm_num; linarith, by norm_num, by norm_num; linarith, by norm_num; linarith⟩
-    · have h1 : (hBoundsAt 2).1 = 575702942059 := rfl
-      have h2 : (hBoundsAt 2).2 = 575702942060 := rfl
-      have h3 : intDivFloor ((hBoundsAt 2).1 + (hBoundsAt 2).2) 2 = 575702942059 := rfl
+    · have h1 : (hBoundsAt 2).1 = 287851471029 := rfl
+      have h2 : (hBoundsAt 2).2 = 287851471030 := rfl
+      have h3 : intDivFloor ((hBoundsAt 2).1 + (hBoundsAt 2).2) 2 = 287851471029 := rfl
       rw [h3, h1, h2, S_REAL_eq]; norm_num at hpi_lo hpi_hi
       exact ⟨by norm_num; linarith, by norm_num; linarith, by norm_num, by norm_num; linarith, by norm_num; linarith⟩
-    · have h1 : (hBoundsAt 3).1 = 287851471029 := rfl
-      have h2 : (hBoundsAt 3).2 = 287851471030 := rfl
-      have h3 : intDivFloor ((hBoundsAt 3).1 + (hBoundsAt 3).2) 2 = 287851471029 := rfl
+    · have h1 : (hBoundsAt 3).1 = 143925735514 := rfl
+      have h2 : (hBoundsAt 3).2 = 143925735515 := rfl
+      have h3 : intDivFloor ((hBoundsAt 3).1 + (hBoundsAt 3).2) 2 = 143925735514 := rfl
       rw [h3, h1, h2, S_REAL_eq]; norm_num at hpi_lo hpi_hi
       exact ⟨by norm_num; linarith, by norm_num; linarith, by norm_num, by norm_num; linarith, by norm_num; linarith⟩
   have hh_le : h ≤ (hHi : ℝ) / S_REAL := hh_bds.2.1
@@ -274,7 +302,18 @@ theorem evalSub52_sound
   have h4 := applyOnePoly_sound (hLo := hLo) (st := st3) polySpecSound_4 hz_err hh_pos hh_le hh2_le hh3_le hhMid_lo hhMid_err
     hrad1 hrad1_le hrad2 hrad2_le hrad3 hrad3_le hslack.2.2.2 hu1 hu2 hne4
   have hchk : checkCubicMin52 st4.g0 st4.g1 st4.g2 st4.g3 st4.rem target52 = true := by
-    dsimp only [evalSub52, certPolySpecs, List.foldl] at hok
+    unfold evalSub52 at hok
+    rw [evalStrictInt_of (y := hMid) rfl, evalStrictInt_of (y := radHi) rfl,
+        evalStrictInt_of (y := h2Hi) rfl, evalStrictInt_of (y := h3Hi) rfl,
+        evalStrictInt_of (y := rad2Hi) rfl, evalStrictInt_of (y := rad3Hi) rfl,
+        evalStrictInt_of (y := rad4Hi) rfl, evalStrictInt_of (y := h2Mid) rfl,
+        evalStrictInt_of (y := h3Mid) rfl, withZPows17_eq] at hok
+    dsimp only [certPolySpecs, List.foldl] at hok
+    rw [applyOnePolyWithPows_eq (hlen := by decide),
+        applyOnePolyWithPows_eq (hlen := by decide),
+        applyOnePolyWithPows_eq (hlen := by decide),
+        applyOnePolyWithPows_eq (hlen := by decide)] at hok
+    change (match st4 with | ⟨fg0, fg1, fg2, fg3, frem⟩ => checkCubicMin52 fg0 fg1 fg2 fg3 frem target52) = true at hok
     exact hok
   have hmin_div : (target52 : ℝ) / S_REAL ≤ evalCubic st4 u := by
     unfold evalCubic

@@ -78,8 +78,8 @@ private theorem checkPanel52Aux_succ (evalSub : Int → Int → Int → Int → 
   unfold checkPanel52Aux at hok
   cases h : evalSub zx zy hLo hHi st
   · right
-    simp only [h, Bool.false_eq_true, ↓reduceIte, Bool.and_eq_true] at hok
-    simpa only [evalStrictPair_eq] using hok
+    simp only [h, Bool.false_eq_true, ↓reduceIte, Bool.and_eq_true, evalStrictInt_eq, matchPair_eq] at hok
+    exact hok
   · left; rfl
 
 private theorem checkPanel52Aux_sound
@@ -87,20 +87,20 @@ private theorem checkPanel52Aux_sound
     (hevalSub : ∀ {lvl : Nat}, lvl < 4 → ∀ {zx zy : Int} {st0 : CubicState} {tm u : ℝ},
       ‖toC (zx, zy) - Complex.exp ((tm : ℂ) * Complex.I)‖ ≤ 2000 / S_REAL →
       -(1 / 2 : ℝ) ≤ u → u ≤ 1 / 2 →
-      circleMap 0 1 (tm + u * (π / (6144 * (2 : ℝ) ^ lvl))) ∉ symZeroSet certPolys →
+      circleMap 0 1 (tm + u * (π / (12288 * (2 : ℝ) ^ lvl))) ∉ symZeroSet certPolys →
       evalSub zx zy (hBoundsAt lvl).1 (hBoundsAt lvl).2 st0 = true →
       (target52 : ℝ) / S_REAL ≤ evalCubic st0 u -
         (certPolys.map (fun p => p.1 * Real.log ‖((symPoly p.2).map (Int.castRingHom ℂ)).eval
-          (circleMap 0 1 (tm + u * (π / (6144 * (2 : ℝ) ^ lvl))))‖)).sum) :
+          (circleMap 0 1 (tm + u * (π / (12288 * (2 : ℝ) ^ lvl))))‖)).sum) :
     ∀ (depth : Nat), depth ≤ 3 →
       ∀ {zx zy : Int} {st : CubicState} {tm : ℝ},
         ‖toC (zx, zy) - Complex.exp ((tm : ℂ) * Complex.I)‖ ≤ (1572 + 131 * ((3 - depth : Nat) : ℝ)) / S_REAL →
         checkPanel52Aux evalSub depth zx zy (hBoundsAt (3 - depth)).1 (hBoundsAt (3 - depth)).2 st = true →
         ∀ u : ℝ, -(1 / 2 : ℝ) ≤ u → u ≤ 1 / 2 →
-          circleMap 0 1 (tm + u * (π / (6144 * (2 : ℝ) ^ (3 - depth)))) ∉ symZeroSet certPolys →
+          circleMap 0 1 (tm + u * (π / (12288 * (2 : ℝ) ^ (3 - depth)))) ∉ symZeroSet certPolys →
           (target52 : ℝ) / S_REAL ≤ evalCubic st u -
             (certPolys.map (fun p => p.1 * Real.log ‖((symPoly p.2).map (Int.castRingHom ℂ)).eval
-              (circleMap 0 1 (tm + u * (π / (6144 * (2 : ℝ) ^ (3 - depth)))))‖)).sum
+              (circleMap 0 1 (tm + u * (π / (12288 * (2 : ℝ) ^ (3 - depth)))))‖)).sum
   | 0, _, zx, zy, st, tm, hz_err, hok, u, hu1, hu2, hnotz => by
       have hz2000 : ‖toC (zx, zy) - Complex.exp ((tm : ℂ) * Complex.I)‖ ≤ 2000 / S_REAL := by
         refine le_trans hz_err (div_le_div_of_nonneg_right ?_ S_REAL_pos.le); norm_num
@@ -120,8 +120,8 @@ private theorem checkPanel52Aux_sound
         have hB_next : (intDivFloor (hBoundsAt lvl).1 2, intDivCeil (hBoundsAt lvl).2 2) = hBoundsAt (3 - d) := by
           rw [hlvl_next]; rfl
         have hrot := subRot_sound lvl hlvl3
-        set h : ℝ := π / (6144 * (2 : ℝ) ^ lvl)
-        have hrot_ang : π / (24576 * (2 ^ lvl : Nat) : ℝ) = h / 4 := by
+        set h : ℝ := π / (12288 * (2 : ℝ) ^ lvl)
+        have hrot_ang : π / (49152 * (2 ^ lvl : Nat) : ℝ) = h / 4 := by
           dsimp only [h]; push_cast; ring
         rw [hrot_ang] at hrot
         have hhalf : ∀ (sgn : Int) (hsgn : sgn = -1 ∨ sgn = 1) (v : ℝ),
@@ -138,9 +138,9 @@ private theorem checkPanel52Aux_sound
           intro sgn hsgn v hv1 hv2 huv hchk_half
           set rot := subRot lvl
           set tm2 : ℝ := tm + (sgn : ℝ) * (h / 4)
-          have htm_eq : tm2 + v * (π / (6144 * (2 : ℝ) ^ (3 - d))) = tm + u * h := by
+          have htm_eq : tm2 + v * (π / (12288 * (2 : ℝ) ^ (3 - d))) = tm + u * h := by
             rw [hlvl_next, pow_succ]; dsimp only [tm2, h]; rw [huv]; ring
-          have hrot_sgn : ‖toC (rot.1, sgn * rot.2) - Complex.exp ((((sgn : ℝ) * (h / 4) : ℝ) : ℂ) * Complex.I)‖ ≤ 128 / S_REAL := by
+          have hrot_sgn : ‖toC (rot.1, sgn * rot.2) - Complex.exp ((((sgn : ℝ) * (h / 4) : ℝ) : ℂ) * Complex.I)‖ ≤ 92 / S_REAL := by
             rcases hsgn with rfl | rfl
             · have hconj : toC (rot.1, (-1) * rot.2) - Complex.exp (((((-1 : Int) : ℝ) * (h / 4) : ℝ) : ℂ) * Complex.I) =
                   starRingEnd ℂ (toC rot - Complex.exp (((h / 4 : ℝ) : ℂ) * Complex.I)) := by
@@ -171,7 +171,7 @@ private theorem checkPanel52Aux_sound
               have := norm_add_le (toC (zx, zy) - Complex.exp ((tm : ℂ) * Complex.I)) (Complex.exp ((tm : ℂ) * Complex.I))
               rw [sub_add_cancel, Complex.norm_exp_ofReal_mul_I] at this; linarith
             have ht2 : ‖toC (zx, zy) * (toC (rot.1, sgn * rot.2) - Complex.exp ((((sgn : ℝ) * (h / 4) : ℝ) : ℂ) * Complex.I))‖ ≤
-                (1 + 2000 / S_REAL) * (128 / S_REAL) := by
+                (1 + 2000 / S_REAL) * (92 / S_REAL) := by
               rw [norm_mul]; exact mul_le_mul hz_norm hrot_sgn (norm_nonneg _) (by positivity)
             have ht3 : ‖(toC (zx, zy) - Complex.exp ((tm : ℂ) * Complex.I)) * Complex.exp ((((sgn : ℝ) * (h / 4) : ℝ) : ℂ) * Complex.I)‖ ≤
                 (1572 + 131 * (lvl : ℝ)) / S_REAL := by
@@ -182,7 +182,7 @@ private theorem checkPanel52Aux_sound
                 ((toC (zx, zy) - Complex.exp ((tm : ℂ) * Complex.I)) * Complex.exp ((((sgn : ℝ) * (h / 4) : ℝ) : ℂ) * Complex.I))
             have hb := norm_add_le (toC (fpComplexMul zx zy rot.1 (sgn * rot.2)) - toC (zx, zy) * toC (rot.1, sgn * rot.2))
                 (toC (zx, zy) * (toC (rot.1, sgn * rot.2) - Complex.exp ((((sgn : ℝ) * (h / 4) : ℝ) : ℂ) * Complex.I)))
-            have h131 : 2 / S_REAL + (1 + 2000 / S_REAL) * (128 / S_REAL) ≤ 131 / S_REAL := by rw [S_REAL_eq]; norm_num
+            have h131 : 2 / S_REAL + (1 + 2000 / S_REAL) * (92 / S_REAL) ≤ 131 / S_REAL := by rw [S_REAL_eq]; norm_num
             have hcast : ((3 - d : Nat) : ℝ) = (lvl : ℝ) + 1 := by rw [hlvl_next]; push_cast; ring
             rw [hcast]
             linarith [show (1572 + 131 * ((lvl : ℝ) + 1)) / S_REAL = (1572 + 131 * (lvl : ℝ)) / S_REAL + 131 / S_REAL by ring]
@@ -263,10 +263,10 @@ theorem checkPanel52_sound
     (hz_err : ‖toC (zx, zy) - Complex.exp ((tm : ℂ) * Complex.I)‖ ≤ (1572 + 131 * ((3 - depth : Nat) : ℝ)) / S_REAL)
     (hok : checkPanel52 depth zx zy (hBoundsAt (3 - depth)).1 (hBoundsAt (3 - depth)).2 st = true)
     (u : ℝ) (hu1 : -(1 / 2 : ℝ) ≤ u) (hu2 : u ≤ 1 / 2)
-    (hnotz : circleMap 0 1 (tm + u * (π / (6144 * (2 : ℝ) ^ (3 - depth)))) ∉ symZeroSet certPolys) :
+    (hnotz : circleMap 0 1 (tm + u * (π / (12288 * (2 : ℝ) ^ (3 - depth)))) ∉ symZeroSet certPolys) :
     (target52 : ℝ) / S_REAL ≤ evalCubic st u -
       (certPolys.map (fun p => p.1 * Real.log ‖((symPoly p.2).map (Int.castRingHom ℂ)).eval
-        (circleMap 0 1 (tm + u * (π / (6144 * (2 : ℝ) ^ (3 - depth)))))‖)).sum :=
+        (circleMap 0 1 (tm + u * (π / (12288 * (2 : ℝ) ^ (3 - depth)))))‖)).sum :=
   checkPanel52Aux_sound evalSub52 evalSub52_sound depth hd hz_err hok u hu1 hu2 hnotz
 
 end ZhangZagierC82a
