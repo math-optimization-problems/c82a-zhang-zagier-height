@@ -165,7 +165,9 @@ automation:
         Offline numerical optimization computed the K = 4095 Fourier
         coefficients (in a length-4096 DIF-FFT container) and weights for the
         four auxiliary polynomials outside Lean (search scripts not included).
-        No external Lean code is imported. AI-assisted Lean 4.36.0 formalization
+        The development depends on pinned Mathlib v4.36.0 (as recorded in
+        lake-manifest.json); no Lean code is imported from the cited prior
+        Zhang-Zagier developments. AI-assisted Lean 4.36.0 formalization
         produced the resultant and Northcott proofs, potential-theory reduction,
         52-bit integer fixed-point DIF-FFT and Block-32 soundness proofs, and
         32-shard (12,288-panel) kernel check.
