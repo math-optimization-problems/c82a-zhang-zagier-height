@@ -12,7 +12,7 @@ The upper-bound package takes 25 integer polynomial factor lists (5 monic degree
 1. **Sonny (2026)** — *PR-#330-Free Certified Upper Bound Below 0.2518731 and Multi-Lattice Sixth-Polynomial Exclusion Evidence for the Zhang–Zagier Height Essential Minimum*, Zenodo record [`doi:10.5281/zenodo.24651446`](https://doi.org/10.5281/zenodo.24651446) (`[Son2026b]`).
    - **Contribution**: 5 monic degree-112 denominator polynomials and part of the numerator polynomial family.
    - **Upstream license**: Creative Commons Attribution 4.0 International (**CC BY 4.0**, [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/)).
-   - **Changes made**: Integer polynomial coefficients are unchanged; multiplicities were re-optimized, and all Lean 4 proofs and numerical certificates in this repository are new.
+   - **Changes made**: Integer polynomial coefficients are unchanged; multiplicities were re-optimized, and the Lean 4 proofs and numerical certificate in `upper-bound-lean/` were authored independently of `[Son2026b]`.
 
 2. **Vidit Patankar (2026)** — *Certificates for Zhang–Zagier height constant `C_82a`* (`v6`, [`vidigoat/optimization-records`](https://github.com/vidigoat/optimization-records/tree/e3bae2ea40c8b1f764a1ba08bcd21fe513b2c45d/tao/certificates/c82/v6), `[Pat26f]`; and `v4` `n11_10_6` for `numCoeffs_19`, [`vidigoat/optimization-records@79ce0df`](https://github.com/vidigoat/optimization-records/blob/79ce0dfb211a67ff7e387b58b0d19ff1d6accfba/tao/certificates/c82/v4/certificate.json)).
    - **Contribution**: numerator polynomial factors included among the 20 reused numerators.

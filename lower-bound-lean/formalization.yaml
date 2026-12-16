@@ -114,7 +114,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.24638084"
     relationship: "adapts"
     author_endorsement: "not-contacted"
-    note: "Candidate lower bound 999329/4000000 = 0.24983225* ([Son2026a], K = 1600). We adapt the same signed trigonometric measure framework on T union (1 - T) with auxiliary polynomials (no code or certificate parameters copied); the K = 4095 Fourier coefficients, weights, and Lean 4.36.0 proofs here are new."
+    note: "Candidate lower bound 999329/4000000 = 0.24983225* ([Son2026a], K = 1600). We adapt the same signed trigonometric measure framework on T union (1 - T) with auxiliary polynomials (no code or certificate parameters copied); reusing the general mathematical development of our v1 formalization, v2 supplies re-optimized K = 4095 Fourier coefficients, weights, updated certificate data, and the additional Lean 4.36.0 proofs for the higher-degree certificate."
   - title: "Lower bound C_82 >= 249832329/1000000000 = 0.249832329 via reoptimized K = 2000 Smyth trigonometric measure"
     authors:
       - "Alexander LaVerdi"
@@ -123,7 +123,7 @@ sources:
     location: "https://github.com/alexanderlvdi/verified-results/tree/fbfaaf3b7cd3bfb419db6e7885b531a00d528b8b/26-zhang-zagier-c82/lb"
     relationship: "adapts"
     author_endorsement: "not-contacted"
-    note: "Candidate lower bound 249832329/1000000000 = 0.249832329* ([LaV2026a], K = 2000). We adapt the same signed trigonometric measure framework on T union (1 - T) (no code or certificate parameters copied); the K = 4095 Fourier coefficients, weights, and Lean 4.36.0 proofs here are new."
+    note: "Candidate lower bound 249832329/1000000000 = 0.249832329* ([LaV2026a], K = 2000). We adapt the same signed trigonometric measure framework on T union (1 - T) (no code or certificate parameters copied); reusing the general mathematical development of our v1 formalization, v2 supplies re-optimized K = 4095 Fourier coefficients, weights, updated certificate data, and the additional Lean 4.36.0 proofs for the higher-degree certificate."
   - title: "Certified bounds for the Zhang-Zagier height essential minimum (124916307/500000000 <= C_82a <= 20149/80000)"
     authors:
       - "Sonny"
@@ -163,7 +163,9 @@ automation:
     - method: "agent"
       prompting_notes: >-
         Offline numerical optimization computed the K = 4095 Fourier
-        coefficients (in a length-4096 DIF-FFT container) and weights for the
+        coefficients (stored in a 4,096-entry vector and evaluated per coset via
+        a zero-padded 8,192-point radix-2 DIF-FFT into twelve 4,096-entry
+        tables) and weights for the
         four auxiliary polynomials outside Lean (search scripts not included).
         The development depends on pinned Mathlib v4.36.0 (as recorded in
         lake-manifest.json); no Lean code is imported from the cited prior
@@ -181,7 +183,7 @@ related_formalizations:
     note: "Candidate lower bound [Son2026a] with accompanying Lean verification."
   - id: "https://hexagonmath.org/pdf/2611.00478v2"
     relationship: "other"
-    note: "Preprint reporting an accompanying Lean formalization on p. 9."
+    note: "Preprint reporting an accompanying Lean formalization on pp. 8-9."
 
 fidelity:
   divergences: >-
