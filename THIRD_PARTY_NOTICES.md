@@ -22,9 +22,9 @@ The `v2` upper-bound package uses 3 monic degree-112 denominator factors and 24 
 2. **Sonny (2026b)** — *PR-#330-Free Certified Upper Bound Below 0.2518731 and Multi-Lattice Sixth-Polynomial Exclusion Evidence for the Zhang–Zagier Height Essential Minimum*, Zenodo record [`doi:10.5281/zenodo.24651446`](https://doi.org/10.5281/zenodo.24651446) (`[Son2026b]`).
    - **Contribution**: The 3 monic degree-112 denominator polynomials (`denCoeffs_0`–`denCoeffs_2`).
    - **Upstream license**: Creative Commons Attribution 4.0 International (**CC BY 4.0**, [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/)).
-   - **Changes made**: Integer polynomial coefficients are unchanged; multiplicities, Bézout cofactors, 320-bit factorizations, panel tables, and all Lean 4 proofs are new.
+   - **Changes made**: Integer polynomial coefficients are unchanged; multiplicities, Bézout cofactors, 320-bit factorizations, and panel tables are new for `v2`, and the Lean 4 proofs in `upper-bound-lean/` were authored independently of `[Son2026b]` (reusing our `v1` soundness modules where noted in `formalization.yaml`).
 
-3. **Sonny (2026j)** — *Certified two-sided bounds for the Zhang–Zagier height essential minimum*, [`SonnyChecksIn/zhang-zagier-height-82a`](https://github.com/SonnyChecksIn/zhang-zagier-height-82a/tree/990c674f2b195b407675cb365429b201d099e5ec) (`c82_upper.json`, commit `990c674f2b195b407675cb365429b201d099e5ec`, `[Son2026j]`).
+3. **Sonny (2026j)** — *Certified two-sided bounds 124916307/500000000 = 0.249832614 <= C_82 <= 20149/80000 = 0.2518625 for the Zhang-Zagier height essential minimum*, [`SonnyChecksIn/zhang-zagier-height-82a`](https://github.com/SonnyChecksIn/zhang-zagier-height-82a/tree/990c674f2b195b407675cb365429b201d099e5ec) (`c82_upper.json`, commit `990c674f2b195b407675cb365429b201d099e5ec`, `[Son2026j]`).
    - **Contribution**: Shared numerator coefficient lists `P1_24_d16` (`numCoeffs_5`), `ZZ82D_r7_n43_d24` (`numCoeffs_7`), `ZZ82D_r6_n39_d26` (`numCoeffs_8`), and `ZZ82D_r5_n36_d20` (`numCoeffs_21`), plus the 3 degree-112 denominators from `[Son2026b]`. No source code from `[Son2026j]` is copied here.
    - **Upstream license**: MIT License (full notice reproduced below).
 

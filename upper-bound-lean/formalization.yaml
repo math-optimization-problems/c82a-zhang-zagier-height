@@ -135,8 +135,8 @@ related_formalizations:
       Prior v1 Lean 4.36.0 formalization [Du2026-82a] proving C_82a <=
       157420511/625000000 = 0.2518728176* (catalogued at a22a095ec805; commit
       477ae67 contains subsequent documentation revisions with the same proof).
-      This v2 release reuses the v1 Doche, QuadAlgSound, and Ord2Nat soundness
-      framework with a newly mined certificate reaching 5037103/20000000 =
+      This v2 release reuses the v1 Doche, QuadAlgSound, and Ord2Core/Ord2Sound*
+      soundness modules with a newly mined certificate reaching 5037103/20000000 =
       0.25185515.
 
 status:

@@ -37,9 +37,9 @@ Selected Doche-family upper bounds (catalog as of 2026-12-15; `*` marks limited 
 
 - **Denominators**: 3 monic degree-112 integer polynomials (`denCoeffs_0..2`) from `[Son2026b]` (CC BY 4.0) with multiplicities `5303907`, `3314590`, `310074`, giving $D_{\mathrm{cert}} = \sum m_i \deg R_i = 999999952$ and $Q_{\mathrm{cert}} = 1048576 = 2^{20}$ ($Q D = 1048575949668352$).
 - **Numerators**: 24 integer polynomials (`numCoeffs_0..23`, degrees 1 to 55): 5 classical factors from Doche (2001, $P_1, -P_2, P_4, P_6, P_9$), 4 shared factors (`numCoeffs_5, 7, 8, 21`) appearing in `[Son2026j]` (MIT), and 15 newly mined factors (degrees 17–55). Total weighted numerator degree is $977846702818839 < Q D$ (ratio $\approx 0.932547$). See [`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) for the full factor table and reproduced license notices.
-- **Scale-$2^{52}$ bounds** (`C82aUB/CertData.lean`):
-  - Denominator weighted log-Mahler bound: `mahlerUb52_cert = 1134242135675113` ($\approx 0.251852346905 \cdot 2^{52}$).
-  - Normalized positive-part integral bound: `posIntUb52_cert = 12617018571` ($\approx 2.8015409039 \times 10^{-6} \cdot 2^{52}$).
+- **Scale-$2^{52}$ bounds**:
+  - Denominator weighted log-Mahler bound: `mahlerUb52_cert = 1134242135675113` (`C82aUB/CertData.lean`, $\approx 0.251852346905 \cdot 2^{52}$).
+  - Normalized positive-part integral bound: `posIntUb52_v2_cert = 12617018571` (private constant in `Solution.lean`; `C82aUB/CertData.lean` also defines `posIntUb52_cert` with the same value, $\approx 2.8015409039 \times 10^{-6} \cdot 2^{52}$).
   - Combined certified bound: `1134254752693684 / 2^52` $\approx 0.251855148446 < 5037103 / 20000000 = 0.25185515$ (margin $\approx 1.554 \times 10^{-9}$).
 
 ## Proof Architecture
@@ -55,7 +55,7 @@ The package contains 37 `.lean` files (`Solution.lean` does not import `Challeng
    - Certifies all 72 denominator–numerator Bézout identities modulo `PRIME_P_cert = 10007`, lifted to $\mathbb{Z}[X]$ via Gauss's Lemma to exclude common complex roots.
    - Certifies 320-bit fixed-point approximate root factorizations (uniform error $\le 10^{-38}$ on $|w| \le 2$) and a uniform $\ge \exp(-60)$ lower bound on each approximate denominator product along $T(e^{i\theta})$ for $\theta \in [0, \pi]$, yielding `mahlerUb52_cert`.
 4. **Two-Mode Adaptive Dyadic Integration (`C82aUB/KernelCore.lean`, `C82aUB/KernelSound.lean`, `C82aUB/NatData.lean`, `C82aUB/Ord2Core.lean`, `C82aUB/Ord2SoundA.lean`–`C82aUB/Ord2SoundC3.lean`, `C82aUB/QuadPanelSound.lean`)**:
-   - Implements a Mathlib-free two-mode (`O1Nat` first-order and `SlimO2Nat` second-order) shifted pure-`Nat` dyadic 52-bit integrator over 1,800 adaptive leaves (662 first-order, 1,138 second-order, depths 6–24, grouped into 445 panel lists across 16 shards), bounding the normalized semicircle integral by `posIntUb52_cert / 2^52`.
+   - Implements a Mathlib-free two-mode (`O1Nat` first-order and `SlimO2Nat` second-order) shifted pure-`Nat` dyadic 52-bit integrator over 1,800 adaptive leaves (662 first-order, 1,138 second-order, depths 6–24, grouped into 445 panel lists across 16 shards), bounding the normalized semicircle integral by `posIntUb52_v2_cert / 2^52`.
 5. **16-Shard Kernel Verification & Assembly (`C82aUB/Shard00.lean`–`C82aUB/Shard15.lean`, `Solution.lean`)**:
    - Discharges all 16 integration shards, 72 modular Bézout checks, and 320-bit factorization checks inside the Lean 4.36.0 kernel via `decide +kernel` and `decide` (with private `import` ordering across shards to bound parallel build memory), closing `zhang_zagier_essential_minimum_upper_bound` in `Solution.lean`.
 
