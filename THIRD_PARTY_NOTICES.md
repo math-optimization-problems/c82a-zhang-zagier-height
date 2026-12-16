@@ -23,11 +23,11 @@ The upper-bound package takes 25 integer polynomial factor lists (5 monic degree
    - **Upstream license**: MIT License (full notice reproduced below).
 
 4. **Alexander LaVerdi (2026)** — *Upper bound `C_82 <= 0.2518728823720683 < 0.2518729` via Doche limit-point construction* ([`alexanderlvdi/verified-results`](https://github.com/alexanderlvdi/verified-results/tree/fbfaaf3b7cd3bfb419db6e7885b531a00d528b8b/26-zhang-zagier-c82), `[LaV2026b]`, `certificate.json`).
-   - **Role & upstream license status**: Compiles the 25 mathematical integer polynomial factor lists (including the six factors from Doche 2001 and the denominators/numerators from `[Son2026b]`, Patankar, and Pinho listed above). Only those 25 public mathematical integer coefficient lists are reused; the upstream repository has no `LICENSE` file, zero code from `[LaV2026b]` is copied, and all Lean code and certificates in this repository are original.
+   - **Role & upstream license status**: Compiles the 25 mathematical integer polynomial factor lists (including the six factors from Doche 2001 and the denominators/numerators from `[Son2026b]`, Patankar, and Pinho listed above). Only those 25 public mathematical integer coefficient lists are reused; the upstream repository has no `LICENSE` file, no code from `[LaV2026b]` is copied.
 
 ## Lower-Bound Package (`lower-bound-lean/`)
 
-The lower-bound package builds on the signed trigonometric measure framework used in Sonny (`[Son2026a]`) and Alexander LaVerdi (`[LaV2026a]`). Its four auxiliary polynomials ($X$, $X - 1$, degree 4, and degree 8) are classical / previously published polynomials tabulated in Tejasvi Singh Tomar, *A lower bound for the essential minimum of the Zhang–Zagier height* ([hexagonmath.org/pdf/2611.00478v2](https://hexagonmath.org/pdf/2611.00478v2), Section 4, p. 5, Table 1, entries 1, 2, 4, and 5), used here with re-optimized weights and degree-4095 Fourier coefficients. No code from `[Son2026a]`, `[LaV2026a]`, or Tomar is imported.
+The lower-bound package builds on the signed trigonometric measure framework used in Sonny (`[Son2026a]`) and Alexander LaVerdi (`[LaV2026a]`). Its four auxiliary polynomials ($X$, $X - 1$, degree 4, and degree 8) are previously published polynomials (tracing back to Flammang's polynomial family and tabulated in Tejasvi Singh Tomar, *A lower bound for the essential minimum of the Zhang–Zagier height* ([hexagonmath.org/pdf/2611.00478v2](https://hexagonmath.org/pdf/2611.00478v2), Section 4, p. 5, Table 1, entries 1, 2, 4, and 5)), used here with re-optimized weights and degree-4095 Fourier coefficients. No code from `[Son2026a]`, `[LaV2026a]`, or Tomar is imported.
 
 ## Reproduced Upstream MIT License Notices
 

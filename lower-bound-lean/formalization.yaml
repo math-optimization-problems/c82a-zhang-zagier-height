@@ -9,11 +9,8 @@ project:
     with positive leading coefficient and positive degree satisfy
     zhangZagierHeight P <= H, implying C_82a >= 0.2498326260. Uses a K = 4095
     signed trigonometric measure with four previously known auxiliary
-    polynomials (re-optimized budget a_0 + sum(w_i deg Q_i) =
-    5102086836664296 / 10^16 < 1), checked in the kernel with 52-bit
-    fixed-point arithmetic, depth-12 quarter-split radix-2 DIF-FFT tables,
-    Block-32 evaluation, telescoping integration by parts, and 12,288 panels
-    with adaptive bisection (depth <= 3) across 32 shards.
+    polynomials (budget 5102086836664296 / 10^16 < 1), verified with 52-bit
+    fixed-point arithmetic across 12,288 panels (32 shards).
   authors:
     - "G. Du"
   license: "CC-BY-NC-SA-4.0"
@@ -41,8 +38,7 @@ sources:
     type: "other"
     location: "https://github.com/teorth/optimizationproblems/blob/main/constants/82a.md"
     relationship: "background"
-    note: >-
-      Public problem table defining C_82a and tracking lower and upper bounds.
+    note: "Public problem table defining C_82a and tracking lower and upper bounds."
   - title: "Algebraic numbers close to both 0 and 1"
     authors:
       - "Don Zagier"
@@ -50,8 +46,7 @@ sources:
     location: "Mathematics of Computation 61 (1993), no. 203, 485-491"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: >-
-      Establishes the lower bound C_82a >= (1/2) log((1 + sqrt(5))/2) = 0.2406059... ([Zag93]).
+    note: "Classical lower bound C_82a >= (1/2) log((1 + sqrt(5))/2) = 0.2406059... ([Zag93])."
   - title: "Positive line bundles on arithmetic surfaces"
     authors:
       - "Shouwu Zhang"
@@ -59,8 +54,7 @@ sources:
     location: "Annals of Mathematics 136 (1992), no. 3, 569-587"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: >-
-      Proves positivity C_82a > 0 of the essential minimum ([Zha92]).
+    note: "Positivity C_82a > 0 (see also Zhang 1995, J. Amer. Math. Soc. 8 (1995), no. 1, 187-221, listed on the 82a catalog)."
   - title: "On the spectrum of the Zhang-Zagier height"
     authors:
       - "Christophe Doche"
@@ -69,8 +63,7 @@ sources:
     location: "Mathematics of Computation 70 (2001), no. 233, 419-430"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: >-
-      Classical lower bound C_82a >= 0.24824 ([Doc01a]).
+    note: "Classical lower bound C_82a >= 0.24824 ([Doc01a])."
   - title: "On the Zhang-Zagier measure"
     authors:
       - "Valérie Flammang"
@@ -78,8 +71,7 @@ sources:
     location: "International Journal of Number Theory 14 (2018), no. 10, 2663-2671"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: >-
-      Classical lower bound C_82a >= 0.24874 ([F18]) and auxiliary polynomial constructions.
+    note: "Classical lower bound C_82a >= 0.24874 ([F18]) and auxiliary polynomial constructions."
   - title: "Closing the gap around the essential minimum of height functions with linear programming"
     authors:
       - "José Ignacio Burgos Gil"
@@ -91,8 +83,7 @@ sources:
     location: "https://arxiv.org/abs/2601.18978"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: >-
-      Linear-programming potential-theory context for essential minima ([BMQS]).
+    note: "Linear-programming potential-theory context for essential minima ([BMQS])."
   - title: "A lower bound for the essential minimum of the Zhang-Zagier height"
     authors:
       - "Tejasvi Singh Tomar"
@@ -102,10 +93,10 @@ sources:
     relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
-      Hosted on HexagonMath (not arXiv). Proves C_82a >= 0.24982933; Section 4,
-      p. 5 (Table 1) lists the four previously known auxiliary polynomials
-      (entries 1, 2, 4, and 5: X, X - 1, and degrees 4 and 8) reused here with
-      re-optimized weights and degree-4095 Fourier coefficients.
+      Proves C_82a >= 0.24982933; Section 4, p. 5 (Table 1, entries 1, 2, 4, 5)
+      tabulates the four previously known auxiliary polynomials (X, X - 1, and
+      degrees 4 and 8, tracing back to Flammang) reused here with re-optimized
+      weights and K = 4095 Fourier coefficients.
   - title: "Certified lower bound for the essential minimum of the Zhang-Zagier height (C_82 >= 19518/78125 = 0.2498304)"
     authors:
       - "Will Kirschenman"
@@ -114,8 +105,7 @@ sources:
     location: "https://github.com/willk30/optimization-certificates/tree/59c25563fec90c7c911ce5d1b0d54174def4587a/c82-lower"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: >-
-      Prior candidate lower bound 0.2498304* ([K2026]).
+    note: "Prior candidate lower bound 0.2498304* ([K2026])."
   - title: "Certified lower and upper bounds and potential-theoretic obstructions for the essential minimum of the Zhang-Zagier height"
     authors:
       - "Sonny"
@@ -124,10 +114,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.24638084"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: >-
-      Prior candidate lower bound 999329/4000000 = 0.24983225* ([Son2026a],
-      K = 1600 signed trigonometric measure on T union (1 - T); later improved
-      on teorth/optimizationproblems in [Son2026j] to 0.2498326140*).
+    note: "Prior candidate lower bound 999329/4000000 = 0.24983225* ([Son2026a], K = 1600 signed trigonometric measure)."
   - title: "Lower bound C_82 >= 249832329/1000000000 = 0.249832329 via reoptimized K = 2000 Smyth trigonometric measure"
     authors:
       - "Alexander LaVerdi"
@@ -136,9 +123,20 @@ sources:
     location: "https://github.com/alexanderlvdi/verified-results/tree/fbfaaf3b7cd3bfb419db6e7885b531a00d528b8b/26-zhang-zagier-c82/lb"
     relationship: "background"
     author_endorsement: "not-contacted"
+    note: "Prior candidate lower bound 249832329/1000000000 = 0.249832329* ([LaV2026a]) at K = 2000."
+  - title: "Certified bounds for the Zhang-Zagier height essential minimum (124916307/500000000 <= C_82a <= 20149/80000)"
+    authors:
+      - "Sonny"
+    id: "https://github.com/SonnyChecksIn/zhang-zagier-height-82a/tree/990c674f2b195b407675cb365429b201d099e5ec"
+    type: "other"
+    location: "https://github.com/SonnyChecksIn/zhang-zagier-height-82a/tree/990c674f2b195b407675cb365429b201d099e5ec"
+    relationship: "background"
+    author_endorsement: "not-contacted"
     note: >-
-      Prior candidate lower bound 249832329/1000000000 = 0.249832329* ([LaV2026a])
-      at K = 2000.
+      Prior catalog-best candidate lower bound 124916307/500000000 =
+      0.249832614* ([Son2026j], commit 990c674f, also reporting candidate upper
+      bound 20149/80000 = 0.2518625*); this v2 lower bound improves on
+      [Son2026j]'s lower bound by 6/500000000 = 1.20e-8.
 
 status:
   scope: >-
@@ -172,36 +170,25 @@ automation:
         and 32-shard (12,288-panel) kernel check.
 
 related_formalizations:
-  - id: "https://github.com/math-optimization-problems/c82a-zhang-zagier-height"
+  - id: "https://github.com/math-optimization-problems/c82a-zhang-zagier-height/tree/477ae67"
     relationship: "supersedes"
-    note: >-
-      Prior v1 release in this repository (lower-bound-lean/, K = 2000, 6,144
-      panels, proving C_82a >= 99933/400000 = 0.2498325); superseded here by
-      K = 4095 and 12,288 panels proving C_82a >= 124916313/500000000 =
-      0.2498326260.
+    note: "Prior v1 release in this repository (commit 477ae67, K = 2000, 6,144 panels, C_82a >= 99933/400000 = 0.2498325)."
   - id: "doi:10.5281/zenodo.24638084"
     relationship: "other"
-    note: >-
-      Prior candidate lower bound [Son2026a], which includes an accompanying
-      Lean verification; no code from that package is imported here.
+    note: "Prior candidate lower bound [Son2026a] with accompanying Lean verification; no external Lean code is imported here."
   - id: "https://hexagonmath.org/pdf/2611.00478v2"
     relationship: "other"
-    note: >-
-      Preprint noting an accompanying Lean formalization on p. 9; no code from
-      that formalization is imported here.
+    note: "Preprint noting an accompanying Lean formalization on p. 9; no external Lean code is imported here."
 
 fidelity:
   divergences: >-
     The Lean theorem proves finiteness of normalized primitive irreducible
     integer polynomials P in Z[X] with positive leading coefficient, positive
     degree, and zhangZagierHeight P <= H for every H < 124916313 / 500000000 =
-    0.2498326260. The identity h(alpha) + h(1 - alpha) = zhangZagierHeight
-    (minpoly alpha) (since P(1 - X) preserves primitivity, irreducibility, and
-    |leadingCoeff|) and the passage from polynomial finiteness to the real
-    essential minimum C_82a = sSup {H : {alpha : h(alpha) + h(1 - alpha) <= H}
-    is finite} are proved on paper in README.md and not formalized in Lean.
+    0.2498326260. The identification with the usual Weil height h(alpha) +
+    h(1 - alpha) and the passage to the essential minimum C_82a are explained
+    in README.md using the standard minimal-polynomial height formula
+    (Bombieri-Gubler, Ch. 1) and lie outside the Lean theorem.
 
 review:
   status: "unreviewed"
-  notes: >-
-    Not independently peer-reviewed.
