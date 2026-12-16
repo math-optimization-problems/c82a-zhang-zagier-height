@@ -4,7 +4,7 @@ Original contributions in this repository (`c82a-zhang-zagier-height`, `v2` rele
 
 ## Upper-Bound Package (`upper-bound-lean/`)
 
-The `v2` upper-bound package uses 3 monic degree-112 denominator factors and 24 integer numerator factors (`C82aUB/CertData.lean`), with `D_cert = 999999952`, `Q_cert = 2^20`, and newly computed multiplicities, 72 modular Bézout cofactors, 320-bit root enclosures, and 16-shard dyadic panel integration certificates. Factor-by-factor provenance is recorded below:
+The `v2` upper-bound package uses 3 monic degree-112 denominator factors and 24 integer numerator factors (`C82aUB/CertData.lean`), with `D_cert = 999999952`, `Q_cert = 2^20`, and newly computed multiplicities, 72 modular Bézout cofactors, 320-bit approximate factorizations with certified uniform error bounds, and 16-shard dyadic panel integration certificates. Factor-by-factor provenance is recorded below:
 
 | Local identifier(s) | Degree(s) | Upstream name / origin | License / status |
 | :--- | :--- | :--- | :--- |
