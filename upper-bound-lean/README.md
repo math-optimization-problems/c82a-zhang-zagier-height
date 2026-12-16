@@ -22,15 +22,16 @@ Constant `82a` in [`teorth/optimizationproblems`](https://teorth.github.io/optim
   - [Pinho 2026](https://github.com/rpinho/math-certificates/tree/1941674cb81a0527f713d960982ec5ec4c2f3d0d/c82/degree104-joint) (`[Pin26c]`, $0.2519694759^*$, six degree-104 denominators),
   - [Sonny 2026](https://doi.org/10.5281/zenodo.24651446) (`[Son2026b]`, $0.2518731^*$, five degree-112 denominators),
   - [LaVerdi 2026](https://github.com/alexanderlvdi/verified-results/tree/fbfaaf3b7cd3bfb419db6e7885b531a00d528b8b/26-zhang-zagier-c82) (`[LaV2026b]`, $0.2518729^*$, five degree-112 denominators and 20 numerators at total degree $1{,}000{,}000{,}064$),
-  - [Feng 2026](https://github.com/kelvinfkr/tao-82a-certificate-20261207/tree/557abb820a4b74ada2da94d85f8ad134ec40c928) (`[Feng2026a82]`, listed as $< 0.2518728179^*$, Arb endpoint $\approx 0.251872817850$).
+  - [Feng 2026](https://github.com/kelvinfkr/tao-82a-certificate-20261207/tree/557abb820a4b74ada2da94d85f8ad134ec40c928) (`[Feng2026a82]`, listed as $< 0.2518728179^*$, Arb endpoint $\approx 0.251872817850$),
+  - [Sonny 2026](https://github.com/SonnyChecksIn/zhang-zagier-height-82a/tree/990c674f2b195b407675cb365429b201d099e5ec) (`[Son2026j]`, dated 2026-12-15, reports the tighter candidate Doche-family upper bound $20149/80000 = 0.2518625^*$).
 - **Non-Doche preprint**: Adam Shenxiong Li (2026-12-08), [preprints.org/manuscript/202612.0859](https://www.preprints.org/manuscript/202612.0859), reports a claimed upper bound of $0.2508209$ (not tabulated on `teorth/optimizationproblems` as of this writing and not verified here).
 
-Among tabulated Doche-family bounds on `constants/82a.md`, the proved bound $157420511/625000000 = 0.2518728176$ improves on `[Feng2026a82]`'s listed bound by $3.0 \times 10^{-10}$ (and by $\approx 2.50 \times 10^{-10}$ over Feng's Arb endpoint).
+Relative to `[Feng2026a82]`, the proved bound $157420511/625000000 = 0.2518728176$ improves on the listed bound by $3.0 \times 10^{-10}$ (and by $\approx 2.50 \times 10^{-10}$ over Feng's Arb endpoint); the subsequent candidate certificate `[Son2026j]` ($0.2518625^*$) is tighter by $1.03176 \times 10^{-5}$.
 
 ## Polynomial Provenance
 
-- **Reused factors**: 5 monic degree-112 denominators and 20 numerators, with unchanged integer coefficients.
-- **Upstream provenance**: Compiled in `[LaV2026b]` (`certificate.json`), originating from `[Son2026b]`, Vidit Patankar (`[Pat26f]` and v4 `n11_10_6` for `numCoeffs_19` at [`vidigoat/optimization-records@79ce0df`](https://github.com/vidigoat/optimization-records/blob/79ce0dfb211a67ff7e387b58b0d19ff1d6accfba/tao/certificates/c82/v4/certificate.json)), and Ricardo Pinho (round-10 `N82r10_1bbacf8ab38a` for `numCoeffs_18` at [`rpinho/math-certificates@977121e`](https://github.com/rpinho/math-certificates/blob/977121e04d22dd9cde69e3765b3eed2a78376e3d/c82/degree104-joint/certificate.json)). See [`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) for license notices.
+- **Reused factors**: All 25 coefficient lists (5 monic degree-112 denominators and 20 numerators) were taken unchanged from LaVerdi's `certificate.json` (`[LaV2026b]`).
+- **Upstream provenance**: The first six numerator factors (`numCoeffs_0` through `numCoeffs_5`) already occur in Doche (2001), pp. 105–106, as $P_1, -P_2, P_3, P_4, P_6, P_9$. The remaining factors originate from `[Son2026b]`, Vidit Patankar (`[Pat26f]` and v4 `n11_10_6` for `numCoeffs_19` at [`vidigoat/optimization-records@79ce0df`](https://github.com/vidigoat/optimization-records/blob/79ce0dfb211a67ff7e387b58b0d19ff1d6accfba/tao/certificates/c82/v4/certificate.json)), and Ricardo Pinho (round-10 `N82r10_1bbacf8ab38a` for `numCoeffs_18` at [`rpinho/math-certificates@977121e`](https://github.com/rpinho/math-certificates/blob/977121e04d22dd9cde69e3765b3eed2a78376e3d/c82/degree104-joint/certificate.json)). See [`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) for license attributions.
 - **New in this repository**: Re-optimized multiplicities (`D_cert = 1000000176` vs LaVerdi's `1000000064`, `Q_cert = 2^20`) together with new Lean-checkable Bézout, factorization, and dyadic-integration proofs.
 
 ## Proof Architecture
@@ -81,4 +82,4 @@ Prepared with AI assistance.
 
 ## License
 
-Copyright (c) 2026 G. Du. This work is licensed under [CC-BY-NC-SA-4.0](../LICENSE) (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International).
+Copyright (c) 2026 G. Du. Original contributions are licensed under [CC-BY-NC-SA-4.0](../LICENSE). Third-party materials retain their respective licenses, as detailed in [`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md).

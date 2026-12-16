@@ -14,12 +14,14 @@ project:
     T(X) = X - X^2, B_T = (prod R_i^{Q m_i}) o T (degree 2 Q D),
     A_T = (prod S_j^{n_j}) o T (deg A_T < 2 Q D), and P_k = B_T^{2^k} + A_T^{2^k}
     (k >= 1). All 25 polynomial factors (5 degree-112 denominators and 20
-    numerators) have unchanged integer coefficients from [Son2026b], Patankar,
-    and Pinho (compiled in [LaV2026b]), with re-optimized multiplicities
-    (D_cert = 1000000176, Q_cert = 2^20), 100 modular Bezout identities mod 10007,
-    320-bit approximate factorizations (with a uniform >= exp(-60) lower bound
-    for each approximate denominator product along T(e^{i theta})),
-    and a 16-shard 52-bit adaptive dyadic integrator.
+    numerators) have unchanged integer coefficients taken from LaVerdi's
+    certificate [LaV2026b] (the first six numerators already appear in Doche
+    2001 as P_1, -P_2, P_3, P_4, P_6, P_9; remaining factors originate from
+    [Son2026b], Patankar, and Pinho), with re-optimized multiplicities
+    (D_cert = 1000000176, Q_cert = 2^20), 100 pairs of modular Bezout
+    cofactors mod 10007, 320-bit approximate factorizations (with a uniform
+    >= exp(-60) lower bound for each approximate denominator product along
+    T(e^{i theta})), and a 16-shard 52-bit adaptive dyadic integrator.
   authors:
     - "G. Du"
   license: "CC-BY-NC-SA-4.0"
@@ -44,7 +46,9 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       Upstream source [Doc01b] introducing the rational perturbation limit-point
-      method (via B^n - A^n) and proving C_82a <= 0.25444.
+      method (via B^n - A^n) and proving C_82a <= 0.25444. The first six
+      numerator factors (numCoeffs_0..5) already occur on pp. 105-106 as
+      P_1, -P_2, P_3, P_4, P_6, P_9.
   - title: "Certificates for Zhang-Zagier height constant C_82a (v6)"
     authors:
       - "Vidit Patankar"
@@ -111,6 +115,18 @@ sources:
       Prior tabulated candidate upper bound C_82a < 0.2518728179* ([Feng2026a82],
       Arb endpoint approx. 0.251872817850); this formalization improves the
       listed bound by 3.0e-10 (approx. 2.50e-10 over the Arb endpoint).
+  - title: "Doche limit-point upper bound certificate for C_82a <= 20149/80000"
+    authors:
+      - "Sonny"
+    id: "https://github.com/SonnyChecksIn/zhang-zagier-height-82a/tree/990c674f2b195b407675cb365429b201d099e5ec"
+    type: "other"
+    location: "https://github.com/SonnyChecksIn/zhang-zagier-height-82a/tree/990c674f2b195b407675cb365429b201d099e5ec"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Subsequent Doche-family candidate certificate ([Son2026j], dated
+      2026-12-15) reporting the tighter upper bound 20149/80000 = 0.2518625*
+      on constants/82a.md.
   - title: "Optimization Problems: Constant 82a (Essential minimum of Zhang-Zagier height)"
     contributors:
       - name: "Damek Davis"
@@ -164,11 +180,13 @@ automation:
   methods:
     - method: "agent"
       prompting_notes: >-
-        Polynomial factors were taken unchanged from [LaV2026b] (originating from
-        [Son2026b], Patankar, and Pinho); multiplicities (D_cert = 1000000176)
-        and all certificate data (100 modular Bezout cofactors, 320-bit
-        approximate factorizations, and 16-shard dyadic integration data) were
-        computed offline; Lean 4.36.0 proofs were written with AI assistance.
+        Polynomial factors were taken unchanged from [LaV2026b] (the first six
+        numerators already appear in Doche 2001; remaining factors originate
+        from [Son2026b], Patankar, and Pinho); multiplicities
+        (D_cert = 1000000176) and all certificate data (100 pairs of modular
+        Bezout cofactors, 320-bit approximate factorizations, and 16-shard
+        dyadic integration data) were computed offline; Lean 4.36.0 proofs were
+        written with AI assistance.
 
 fidelity:
   divergences: >-

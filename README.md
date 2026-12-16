@@ -2,7 +2,7 @@
 
 Lean 4.36.0 (`Mathlib v4.36.0`) formalizations of lower and upper bounds on the essential minimum $C_{82a}$ of the Zhang–Zagier height $h(\alpha) + h(1 - \alpha)$ ([`teorth/optimizationproblems` constant `82a`](https://teorth.github.io/optimizationproblems/constants/82a.html)).
 
-- **Implied bounds**: $99933/400000 = 0.2498325 \le C_{82a} \le 157420511/625000000 = 0.2518728176$ (gap $0.0020403176$), via Lean theorems on normalized primitive irreducible integer polynomials $P \in \mathbb{Z}[X]$ with positive leading coefficient and positive degree.
+- **Implied bounds**: $99933/400000 = 0.2498325 \le C_{82a} \le 157420511/625000000 = 0.2518728176$ (difference between the two bounds in this repository: $0.0020403176$), via Lean theorems on primitive irreducible integer polynomials $P \in \mathbb{Z}[X]$ with positive leading coefficient and positive degree.
 - **Provenance & notices**: see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for upstream polynomial provenance and third-party license attributions.
 
 ## Contents
@@ -34,4 +34,4 @@ Prepared with AI assistance.
 
 ## License
 
-Copyright (c) 2026 G. Du. This repository is licensed under [CC-BY-NC-SA-4.0](LICENSE) (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International).
+Copyright (c) 2026 G. Du. Original contributions are licensed under [CC-BY-NC-SA-4.0](LICENSE). Third-party materials retain their respective licenses, as detailed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

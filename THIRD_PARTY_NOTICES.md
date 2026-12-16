@@ -1,10 +1,13 @@
 # Third-Party Notices & Polynomial Provenance
 
-This repository (`c82a-zhang-zagier-height`) is licensed under [CC-BY-NC-SA-4.0](LICENSE) (Copyright (c) 2026 G. Du).
+Original contributions in this repository (`c82a-zhang-zagier-height`) are licensed under [CC-BY-NC-SA-4.0](LICENSE) (Copyright (c) 2026 G. Du). Third-party materials retain their respective licenses, as recorded below.
 
 ## Upper-Bound Package (`upper-bound-lean/`)
 
-The upper-bound package reuses 25 integer polynomial factors (5 monic degree-112 denominators and 20 numerators) with unchanged integer coefficients, re-optimizes their multiplicities (`D_cert = 1000000176`, `Q_cert = 2^20`), and provides newly authored Lean 4.36.0 Bézout, factorization, and dyadic-integration proofs. Original upstream attributions and license texts for those polynomial factors are recorded below:
+The upper-bound package takes 25 integer polynomial factor lists (5 monic degree-112 denominators and 20 numerators) with unchanged integer coefficients from LaVerdi's `certificate.json` (`[LaV2026b]`), re-optimizes their multiplicities (`D_cert = 1000000176`, `Q_cert = 2^20`), and provides newly authored Lean 4.36.0 Bézout, factorization, and dyadic-integration proofs. Upstream attributions and license information for those polynomial factors are recorded below:
+
+0. **Christophe Doche (2001)** — *Zhang–Zagier heights of perturbed polynomials*, J. Théor. Nombres Bordeaux 13(1) (2001), 103–110 ([doi:10.5802/jtnb.307](https://doi.org/10.5802/jtnb.307), pp. 105–106).
+   - **Contribution**: The first six numerator factors (`numCoeffs_0` through `numCoeffs_5` in `C82aUB/CertData.lean`) already appear in Doche (2001) as $P_1, -P_2, P_3, P_4, P_6, P_9$.
 
 1. **Sonny (2026)** — *PR-#330-Free Certified Upper Bound Below 0.2518731 and Multi-Lattice Sixth-Polynomial Exclusion Evidence for the Zhang–Zagier Height Essential Minimum*, Zenodo record [`doi:10.5281/zenodo.24651446`](https://doi.org/10.5281/zenodo.24651446) (`[Son2026b]`).
    - **Contribution**: 5 monic degree-112 denominator polynomials and part of the numerator polynomial family.
@@ -20,7 +23,7 @@ The upper-bound package reuses 25 integer polynomial factors (5 monic degree-112
    - **Upstream license**: MIT License (full notice reproduced below).
 
 4. **Alexander LaVerdi (2026)** — *Upper bound `C_82 <= 0.2518728823720683 < 0.2518729` via Doche limit-point construction* ([`alexanderlvdi/verified-results`](https://github.com/alexanderlvdi/verified-results/tree/fbfaaf3b7cd3bfb419db6e7885b531a00d528b8b/26-zhang-zagier-c82), `[LaV2026b]`, `certificate.json`).
-   - **Role**: Compiles the 25 mathematical integer polynomial factor lists originating from `[Son2026b]`, Patankar, and Pinho listed above. No code from `[LaV2026b]` is copied; Lean code and certificates in this repository are new.
+   - **Role**: Compiles the 25 mathematical integer polynomial factor lists (including the six factors from Doche 2001 and the denominators/numerators from `[Son2026b]`, Patankar, and Pinho listed above). No code from `[LaV2026b]` is copied; Lean code and certificates in this repository are new.
 
 ## Lower-Bound Package (`lower-bound-lean/`)
 
