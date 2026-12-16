@@ -2,26 +2,19 @@
 version: "v0.4"
 
 project:
-  name: "Upper Bound for the Zhang-Zagier Height Essential Minimum (C_82a <= 157420511 / 625000000)"
+  name: "Upper Bound for the Zhang-Zagier Height Essential Minimum (C_82a <= 5037103 / 20000000)"
   description: >-
-    Lean 4.36.0 + Mathlib v4.36.0 formalization proving an upper bound for
-    the essential minimum of the Zhang-Zagier height h(alpha) + h(1 - alpha)
-    (teorth/optimizationproblems constant 82a): for every epsilon > 0, there
-    exist infinitely many primitive irreducible integer polynomials P with
-    positive leading coefficient and positive degree such that
-    zhangZagierHeight P <= 157420511 / 625000000 + epsilon = 0.2518728176 +
-    epsilon. Following Doche's (2001) limit-point method, C82aUB.Doche sets
-    T(X) = X - X^2, B_T = (prod R_i^{Q m_i}) o T (degree 2 Q D),
-    A_T = (prod S_j^{n_j}) o T (deg A_T < 2 Q D), and P_k = B_T^{2^k} + A_T^{2^k}
-    (k >= 1). All 25 polynomial factors (5 degree-112 denominators and 20
-    numerators) have unchanged integer coefficients taken from LaVerdi's
-    certificate [LaV2026b] (the first six numerators already appear in Doche
-    2001 as P_1, -P_2, P_3, P_4, P_6, P_9; remaining factors originate from
-    [Son2026b], Patankar, and Pinho), with re-optimized multiplicities
-    (D_cert = 1000000176, Q_cert = 2^20), 100 pairs of modular Bezout
-    cofactors mod 10007, 320-bit approximate factorizations (with a uniform
-    >= exp(-60) lower bound for each approximate denominator product along
-    T(e^{i theta})), and a 16-shard 52-bit adaptive dyadic integrator.
+    Lean 4.36.0 + Mathlib v4.36.0 formalization proving that for every
+    epsilon > 0 there exist infinitely many primitive irreducible integer
+    polynomials P with positive leading coefficient and positive degree
+    satisfying zhangZagierHeight P <= 5037103 / 20000000 + epsilon
+    (= 0.25185515 + epsilon), implying C_82a <= 5037103 / 20000000 for
+    teorth/optimizationproblems constant 82a. The proof adapts Doche's (2001)
+    rational perturbation limit-point construction via P_k = B_T^{2^k} + A_T^{2^k}
+    with T(X) = X - X^2, using 3 monic degree-112 denominators and 24 integer
+    numerators (degrees 1 to 55, each checked coprime to every denominator over
+    Q) verified by modular Bezout lifting, 320-bit root factorizations, and a
+    1,800-leaf two-mode dyadic panel integrator under standard axioms only.
   authors:
     - "G. Du"
   license: "CC-BY-NC-SA-4.0"
@@ -45,38 +38,9 @@ sources:
     relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
-      Upstream source [Doc01b] introducing the rational perturbation limit-point
-      method (via B^n - A^n) and proving C_82a <= 0.25444. The first six
-      numerator factors (numCoeffs_0..5) already occur on pp. 105-106 as
-      P_1, -P_2, P_3, P_4, P_6, P_9.
-  - title: "Certificates for Zhang-Zagier height constant C_82a (v6)"
-    authors:
-      - "Vidit Patankar"
-    id: "https://github.com/vidigoat/optimization-records/tree/e3bae2ea40c8b1f764a1ba08bcd21fe513b2c45d/tao/certificates/c82/v6"
-    type: "other"
-    location: "https://github.com/vidigoat/optimization-records/tree/e3bae2ea40c8b1f764a1ba08bcd21fe513b2c45d/tao/certificates/c82/v6"
-    relationship: "adapts"
-    author_endorsement: "not-contacted"
-    note: >-
-      Prior upper bound C_82a <= 0.2519694883 ([Pat26f]); Patankar [Pat26f] and
-      Patankar v4 (n11_10_6, numCoeffs_19, commit
-      79ce0dfb211a67ff7e387b58b0d19ff1d6accfba, tao/certificates/c82/v4/certificate.json)
-      contribute numerator factors included among the 20 numerators reused with
-      unchanged integer coefficients via [LaV2026b].
-  - title: "Degree-104 joint certificate for C82"
-    authors:
-      - "Ricardo Pinho"
-    id: "https://github.com/rpinho/math-certificates/tree/1941674cb81a0527f713d960982ec5ec4c2f3d0d/c82/degree104-joint"
-    type: "other"
-    location: "https://github.com/rpinho/math-certificates/tree/1941674cb81a0527f713d960982ec5ec4c2f3d0d/c82/degree104-joint"
-    relationship: "adapts"
-    author_endorsement: "not-contacted"
-    note: >-
-      Prior candidate upper bound C_82a <= 0.2519694759* ([Pin26c]) using six
-      degree-104 denominators; Pinho's round-10 numerator N82r10_1bbacf8ab38a
-      (numCoeffs_18, commit 977121e04d22dd9cde69e3765b3eed2a78376e3d,
-      c82/degree104-joint/certificate.json) is among the 20 numerators reused
-      with unchanged integer coefficients via [LaV2026b].
+      Catalog label [Doc01b]. Introduces the rational perturbation limit-point
+      upper bound method (C_82a <= 0.25444) and the five classical numerator
+      factors numCoeffs_0..4 (P_1, -P_2, P_4, P_6, P_9 on pp. 105-106).
   - title: "PR-#330-Free Certified Upper Bound Below 0.2518731 and Multi-Lattice Sixth-Polynomial Exclusion Evidence for the Zhang-Zagier Height Essential Minimum"
     authors:
       - "Sonny"
@@ -86,23 +50,51 @@ sources:
     relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
-      Introduces the 5 monic degree-112 denominators and part of the numerator
-      family reused with unchanged integer coefficients via [LaV2026b]
-      (C_82a <= 0.2518731*, [Son2026b]).
+      Catalog label [Son2026b] (CC BY 4.0; C_82a <= 0.2518731*). Source of the
+      3 monic degree-112 denominator polynomials denCoeffs_0..2 reused here with
+      unchanged integer coefficients and new multiplicities.
+  - title: "Certified two-sided bounds 124916307/500000000 = 0.249832614 <= C_82 <= 20149/80000 = 0.2518625 for the Zhang-Zagier height essential minimum"
+    authors:
+      - "Sonny"
+    id: "https://github.com/SonnyChecksIn/zhang-zagier-height-82a/tree/990c674f2b195b407675cb365429b201d099e5ec"
+    type: "other"
+    location: "https://github.com/SonnyChecksIn/zhang-zagier-height-82a/tree/990c674f2b195b407675cb365429b201d099e5ec"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Catalog label [Son2026j] (MIT License). Reports C_82a <= 20149/80000 =
+      0.2518625* (Arb B_ub = 0.251862448854*, 3 degree-112 denominators and 27
+      numerators). Four numerator factors (numCoeffs_5 = P1_24_d16,
+      numCoeffs_7 = ZZ82D_r7_n43_d24, numCoeffs_8 = ZZ82D_r6_n39_d26,
+      numCoeffs_21 = ZZ82D_r5_n36_d20) also appear in c82_upper.json (MIT notice
+      reproduced in THIRD_PARTY_NOTICES.md); no code from [Son2026j] is copied.
+  - title: "Sixteen new numerators on the PR #330 denominators for Doche's limit-point construction"
+    authors:
+      - "Vidit Patankar"
+    id: "https://github.com/vidigoat/optimization-records/tree/e3bae2ea40c8b1f764a1ba08bcd21fe513b2c45d/tao/certificates/c82/v6"
+    type: "other"
+    location: "https://github.com/vidigoat/optimization-records/tree/e3bae2ea40c8b1f764a1ba08bcd21fe513b2c45d/tao/certificates/c82/v6"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Prior Doche-family upper bound C_82a <= 0.2519694883 ([Pat26f])."
+  - title: "Degree-104 joint certificate for C82"
+    authors:
+      - "Ricardo Pinho"
+    id: "https://github.com/rpinho/math-certificates/tree/1941674cb81a0527f713d960982ec5ec4c2f3d0d/c82/degree104-joint"
+    type: "other"
+    location: "https://github.com/rpinho/math-certificates/tree/1941674cb81a0527f713d960982ec5ec4c2f3d0d/c82/degree104-joint"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Prior Doche-family upper bound C_82a <= 0.2519694759* ([Pin26c])."
   - title: "Upper bound C_82 <= 0.2518728823720683 < 0.2518729 via Doche limit-point construction"
     authors:
       - "Alexander LaVerdi"
     id: "https://github.com/alexanderlvdi/verified-results/tree/fbfaaf3b7cd3bfb419db6e7885b531a00d528b8b/26-zhang-zagier-c82"
     type: "other"
     location: "https://github.com/alexanderlvdi/verified-results/tree/fbfaaf3b7cd3bfb419db6e7885b531a00d528b8b/26-zhang-zagier-c82"
-    relationship: "adapts"
+    relationship: "background"
     author_endorsement: "not-contacted"
-    note: >-
-      Prior candidate upper bound C_82a <= 0.2518729* ([LaV2026b]). All 25
-      polynomial factors (5 denominators and 20 numerators) are reused with
-      unchanged integer coefficients from LaVerdi's certificate.json, with
-      re-optimized multiplicities (D_cert = 1000000176 vs 1000000064) and new
-      Lean-checkable certificates.
+    note: "Prior Doche-family upper bound C_82a <= 0.2518729* ([LaV2026b])."
   - title: "A tighter integral enclosure for LaVerdi's Zhang-Zagier upper certificate"
     authors:
       - "Kairui Feng"
@@ -111,22 +103,16 @@ sources:
     location: "https://github.com/kelvinfkr/tao-82a-certificate-20261207/tree/557abb820a4b74ada2da94d85f8ad134ec40c928"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: >-
-      Prior tabulated candidate upper bound C_82a < 0.2518728179* ([Feng2026a82],
-      Arb endpoint approx. 0.251872817850); this formalization improves the
-      listed bound by 3.0e-10 (approx. 2.50e-10 over the Arb endpoint).
-  - title: "Doche limit-point upper bound certificate for C_82a <= 20149/80000"
+    note: "Prior Doche-family upper bound C_82a < 0.2518728179* ([Feng2026a82])."
+  - title: "Improved upper bound on the Zhang-Zagier height essential minimum"
     authors:
-      - "Sonny"
-    id: "https://github.com/SonnyChecksIn/zhang-zagier-height-82a/tree/990c674f2b195b407675cb365429b201d099e5ec"
-    type: "other"
-    location: "https://github.com/SonnyChecksIn/zhang-zagier-height-82a/tree/990c674f2b195b407675cb365429b201d099e5ec"
+      - "Adam Shenxiong Li"
+    id: "https://www.preprints.org/manuscript/202612.0859"
+    type: "paper"
+    location: "https://www.preprints.org/manuscript/202612.0859"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: >-
-      Subsequent Doche-family candidate certificate ([Son2026j], dated
-      2026-12-15) reporting the tighter upper bound 20149/80000 = 0.2518625*
-      on constants/82a.md.
+    note: "Non-Doche preprint (2026-12-08) claiming C_82a <= 0.2508209; not tabulated on teorth/optimizationproblems as of 2026-12-15 and not verified here."
   - title: "Optimization Problems: Constant 82a (Essential minimum of Zhang-Zagier height)"
     contributors:
       - name: "Damek Davis"
@@ -139,27 +125,25 @@ sources:
     type: "other"
     location: "https://github.com/teorth/optimizationproblems/blob/main/constants/82a.md"
     relationship: "background"
-    note: >-
-      Public problem table defining C_82a and tracking upper and lower bounds.
-  - title: "An Upper Bound for the Essential Minimum of the Zhang-Zagier Height"
-    authors:
-      - "Adam Shenxiong Li"
-    id: "https://www.preprints.org/manuscript/202612.0859"
-    type: "paper"
-    location: "https://www.preprints.org/manuscript/202612.0859"
-    relationship: "background"
     author_endorsement: "not-contacted"
-    note: >-
-      2026-12-08 preprint reporting a claimed upper bound of 0.2508209 outside
-      the Doche-family certificates tabulated on teorth/optimizationproblems
-      (not verified here).
+    note: "Public problem table defining C_82a and tracking upper and lower bounds."
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/math-optimization-problems/c82a-zhang-zagier-height/tree/a22a095ec80561eb12a1a899a1e9ac1b4d84938b/upper-bound-lean"
+    relationship: "supersedes"
+    note: >-
+      Prior v1 Lean 4.36.0 formalization [Du2026-82a] proving C_82a <=
+      157420511/625000000 = 0.2518728176* (catalogued at a22a095ec805; commit
+      477ae67 contains subsequent documentation revisions with the same proof).
+      This v2 release reuses the v1 Doche, QuadAlgSound, and Ord2Nat soundness
+      framework with a newly mined certificate reaching 5037103/20000000 =
+      0.25185515.
 
 status:
   scope: >-
-    Proves ZhangZagierC82aUB.zhang_zagier_essential_minimum_upper_bound in
-    Solution.lean (Challenge.lean retains one Comparator placeholder sorry).
+    sorry_count covers Solution.lean and its C82aUB.* import closure (36
+    modules); the sole placeholder sorry is in Challenge.lean for Comparator
+    checking.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -180,28 +164,31 @@ automation:
   methods:
     - method: "agent"
       prompting_notes: >-
-        Polynomial factors were taken unchanged from [LaV2026b] (the first six
-        numerators already appear in Doche 2001; remaining factors originate
-        from [Son2026b], Patankar, and Pinho); multiplicities
-        (D_cert = 1000000176) and all certificate data (100 pairs of modular
-        Bezout cofactors, 320-bit approximate factorizations, and 16-shard
-        dyadic integration data) were computed offline; Lean 4.36.0 proofs were
-        written with AI assistance.
+        Inherited Lean formalization from v1 (a22a095ec805): the reused proof
+        modules (Potential, Doche, KernelCore, KernelSound, QuadCore,
+        QuadAlgSound, QuadPanelSound, Ord2Core, Ord2SoundA..C3) were developed
+        with AI-assisted Lean formalization and tactic synthesis. Additional AI
+        role in v2: AI-assisted updates to Challenge.lean, Solution.lean, shard
+        wiring (Shard00..15), private import DAG ordering, and repository
+        documentation/metadata. Distinct offline numerical certificate
+        generation: lattice-reduction search, LP multiplicity optimization,
+        modular Bezout cofactor computation, 320-bit root enclosure generation,
+        and 1,800-leaf adaptive dyadic panel partitioning were run outside Lean
+        (search scripts are not included); all resulting inequalities are
+        checked inside Lean 4.36.0 using decide +kernel, decide, norm_num, ring,
+        positivity, linarith, nlinarith, omega, field_simp, and simp.
 
 fidelity:
   divergences: >-
-    The Lean theorem proves that for every epsilon > 0 there exist infinitely
-    many distinct primitive irreducible integer polynomials P with positive
-    leading coefficient, positive degree, and zhangZagierHeight P <=
-    157420511 / 625000000 + epsilon. The passage from distinct normalized
-    minimal polynomials to distinct algebraic numbers and the real essential
-    minimum C_82a = sSup {H : {alpha : h(alpha) + h(1 - alpha) <= H} is
-    finite} is proved on paper in README.md and not defined as a real constant
-    in Lean. Unlike Doche's (2001) power-difference family B^n - A^n,
-    C82aUB.Doche uses T(X) = X - X^2 and P_k = B_T^{2^k} + A_T^{2^k} (k >= 1),
-    proving an infinitude criterion sufficient for the upper bound.
+    Formalizes complexRoots, zhangZagierHeight, and the infinitude upper-bound
+    statement on primitive irreducible integer polynomials in Challenge.lean.
+    The Weil-height identification (via Bombieri-Gubler Ch. 1 and invariance of
+    |a_d| under P(1 - X)) and passage to C_82a = sup {H : finite} are explained
+    in README.md and lie outside Lean. Unlike Doche's (2001) B^n - A^n family,
+    C82aUB.Doche uses P_k = B_T^{2^k} + A_T^{2^k} with T(X) = X - X^2.
 
 review:
   status: "unreviewed"
   notes: >-
-    Not independently peer-reviewed.
+    Machine-checked in Lean 4.36.0 under standard axioms only; no independent
+    human or third-party referee report accompanies this formalization.

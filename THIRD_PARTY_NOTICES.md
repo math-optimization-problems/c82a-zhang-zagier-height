@@ -1,68 +1,45 @@
 # Third-Party Notices & Polynomial Provenance
 
-Original contributions in this repository (`c82a-zhang-zagier-height`, `v2` lower-bound release) are licensed under [CC-BY-NC-SA-4.0](LICENSE) (Copyright (c) 2026 G. Du). Third-party materials retain their respective licenses, as recorded below.
+Original contributions in this repository (`c82a-zhang-zagier-height`, `v2` release) are licensed under [CC-BY-NC-SA-4.0](LICENSE) (Copyright (c) 2026 G. Du). Third-party materials retain their respective licenses, as recorded below.
 
 ## Upper-Bound Package (`upper-bound-lean/`)
 
-The upper-bound package takes 25 integer polynomial factor lists (5 monic degree-112 denominators and 20 numerators) with unchanged integer coefficients from LaVerdi's `certificate.json` (`[LaV2026b]`), re-optimizes their multiplicities (`D_cert = 1000000176`, `Q_cert = 2^20`), and provides newly authored Lean 4.36.0 Bézout, factorization, and dyadic-integration proofs. Upstream attributions and license information for those polynomial factors are recorded below:
+The `v2` upper-bound package uses 3 monic degree-112 denominator factors and 24 integer numerator factors (`C82aUB/CertData.lean`), with `D_cert = 999999952`, `Q_cert = 2^20`, and newly computed multiplicities, 72 modular Bézout cofactors, 320-bit root enclosures, and 16-shard dyadic panel integration certificates. Factor-by-factor provenance is recorded below:
 
-0. **Christophe Doche (2001)** — *Zhang–Zagier heights of perturbed polynomials*, J. Théor. Nombres Bordeaux 13(1) (2001), 103–110 ([doi:10.5802/jtnb.307](https://doi.org/10.5802/jtnb.307), pp. 105–106).
-   - **Contribution**: The first six numerator factors (`numCoeffs_0` through `numCoeffs_5` in `C82aUB/CertData.lean`) already appear in Doche (2001) as $P_1, -P_2, P_3, P_4, P_6, P_9$.
+| Local identifier(s) | Degree(s) | Upstream name / origin | License / status |
+| :--- | :--- | :--- | :--- |
+| `denCoeffs_0`, `denCoeffs_1`, `denCoeffs_2` | 112 (×3) | `SP_d112_e85_q55_s101_a52b49_p_d0`, `SW_d112_e85_q7_s100_a48b52_m_d0`, `SP_d112_e85_q25_s101_a52b49_p_d1` from Sonny (`[Son2026b]`, `doi:10.5281/zenodo.24651446`; also used in `[Son2026j]` and `[LaV2026b]`) | **CC BY 4.0** (`[Son2026b]`) / **MIT** (`[Son2026j]`) |
+| `numCoeffs_0`–`numCoeffs_4` | 1, 1, 4, 8, 16 | Classical factors $P_1, -P_2, P_4, P_6, P_9$ in Doche (2001), *J. Théor. Nombres Bordeaux* 13(1), 103–110 ([doi:10.5802/jtnb.307](https://doi.org/10.5802/jtnb.307), pp. 105–106) | Published mathematical polynomials |
+| `numCoeffs_5` | 16 | `P1_24_d16` (shared factor in Sonny `[Son2026j]`, `c82_upper.json`, and `[LaV2026b]`) | **MIT** (`[Son2026j]`, notice below) |
+| `numCoeffs_7`, `numCoeffs_8`, `numCoeffs_21` | 24, 26, 20 | `ZZ82D_r7_n43_d24`, `ZZ82D_r6_n39_d26`, `ZZ82D_r5_n36_d20` (also appearing in Sonny `[Son2026j]`, `c82_upper.json`) | **MIT** (`[Son2026j]`, notice below) |
+| `numCoeffs_6`, `numCoeffs_9`–`numCoeffs_20`, `numCoeffs_22`, `numCoeffs_23` | 17–55 (15 factors) | Newly mined integer numerator factors for this `v2` certificate | Original (`CC-BY-NC-SA-4.0`) |
 
-1. **Sonny (2026)** — *PR-#330-Free Certified Upper Bound Below 0.2518731 and Multi-Lattice Sixth-Polynomial Exclusion Evidence for the Zhang–Zagier Height Essential Minimum*, Zenodo record [`doi:10.5281/zenodo.24651446`](https://doi.org/10.5281/zenodo.24651446) (`[Son2026b]`).
-   - **Contribution**: 5 monic degree-112 denominator polynomials and part of the numerator polynomial family.
+### Upstream Sources & Licenses for `upper-bound-lean/`
+
+1. **Christophe Doche (2001)** — *Zhang–Zagier heights of perturbed polynomials*, J. Théor. Nombres Bordeaux 13(1) (2001), 103–110 ([doi:10.5802/jtnb.307](https://doi.org/10.5802/jtnb.307), pp. 105–106).
+   - **Contribution**: Rational perturbation limit-point framework and the five classical numerator factors `numCoeffs_0`–`numCoeffs_4` ($P_1, -P_2, P_4, P_6, P_9$).
+
+2. **Sonny (2026b)** — *PR-#330-Free Certified Upper Bound Below 0.2518731 and Multi-Lattice Sixth-Polynomial Exclusion Evidence for the Zhang–Zagier Height Essential Minimum*, Zenodo record [`doi:10.5281/zenodo.24651446`](https://doi.org/10.5281/zenodo.24651446) (`[Son2026b]`).
+   - **Contribution**: The 3 monic degree-112 denominator polynomials (`denCoeffs_0`–`denCoeffs_2`).
    - **Upstream license**: Creative Commons Attribution 4.0 International (**CC BY 4.0**, [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/)).
-   - **Changes made**: Integer polynomial coefficients are unchanged; multiplicities were re-optimized, and the Lean 4 proofs and numerical certificate in `upper-bound-lean/` were authored independently of `[Son2026b]`.
+   - **Changes made**: Integer polynomial coefficients are unchanged; multiplicities, Bézout cofactors, 320-bit factorizations, panel tables, and all Lean 4 proofs are new.
 
-2. **Vidit Patankar (2026)** — *Certificates for Zhang–Zagier height constant `C_82a`* (`v6`, [`vidigoat/optimization-records`](https://github.com/vidigoat/optimization-records/tree/e3bae2ea40c8b1f764a1ba08bcd21fe513b2c45d/tao/certificates/c82/v6), `[Pat26f]`; and `v4` `n11_10_6` for `numCoeffs_19`, [`vidigoat/optimization-records@79ce0df`](https://github.com/vidigoat/optimization-records/blob/79ce0dfb211a67ff7e387b58b0d19ff1d6accfba/tao/certificates/c82/v4/certificate.json)).
-   - **Contribution**: numerator polynomial factors included among the 20 reused numerators.
+3. **Sonny (2026j)** — *Certified two-sided bounds for the Zhang–Zagier height essential minimum*, [`SonnyChecksIn/zhang-zagier-height-82a`](https://github.com/SonnyChecksIn/zhang-zagier-height-82a/tree/990c674f2b195b407675cb365429b201d099e5ec) (`c82_upper.json`, commit `990c674f2b195b407675cb365429b201d099e5ec`, `[Son2026j]`).
+   - **Contribution**: Shared numerator coefficient lists `P1_24_d16` (`numCoeffs_5`), `ZZ82D_r7_n43_d24` (`numCoeffs_7`), `ZZ82D_r6_n39_d26` (`numCoeffs_8`), and `ZZ82D_r5_n36_d20` (`numCoeffs_21`), plus the 3 degree-112 denominators from `[Son2026b]`. No source code from `[Son2026j]` is copied here.
    - **Upstream license**: MIT License (full notice reproduced below).
-
-3. **Ricardo Pinho (2026)** — *Degree-104 joint certificate for `C82`* ([`rpinho/math-certificates`](https://github.com/rpinho/math-certificates/tree/1941674cb81a0527f713d960982ec5ec4c2f3d0d/c82/degree104-joint), `[Pin26c]`; and round-10 numerator `N82r10_1bbacf8ab38a` for `numCoeffs_18`, [`rpinho/math-certificates@977121e`](https://github.com/rpinho/math-certificates/blob/977121e04d22dd9cde69e3765b3eed2a78376e3d/c82/degree104-joint/certificate.json)).
-   - **Contribution**: numerator polynomial factor `numCoeffs_18` (`N82r10_1bbacf8ab38a`).
-   - **Upstream license**: MIT License (full notice reproduced below).
-
-4. **Alexander LaVerdi (2026)** — *Upper bound `C_82 <= 0.2518728823720683 < 0.2518729` via Doche limit-point construction* ([`alexanderlvdi/verified-results`](https://github.com/alexanderlvdi/verified-results/tree/fbfaaf3b7cd3bfb419db6e7885b531a00d528b8b/26-zhang-zagier-c82), `[LaV2026b]`, `certificate.json`).
-   - **Role & upstream license status**: Compiles the 25 mathematical integer polynomial factor lists (including the six factors from Doche 2001 and the denominators/numerators from `[Son2026b]`, Patankar, and Pinho listed above). Only those 25 public mathematical integer coefficient lists are reused; the upstream repository has no `LICENSE` file, no code from `[LaV2026b]` is copied.
 
 ## Lower-Bound Package (`lower-bound-lean/`)
 
 The lower-bound package builds on the signed trigonometric measure framework used in Sonny (`[Son2026a]`) and Alexander LaVerdi (`[LaV2026a]`). Its four auxiliary polynomials ($X$, $X - 1$, degree 4, and degree 8) trace back to Flammang's polynomial family and are tabulated in Tejasvi Singh Tomar, *A lower bound for the essential minimum of the Zhang–Zagier height* ([hexagonmath.org/pdf/2611.00478v2](https://hexagonmath.org/pdf/2611.00478v2), Section 4, p. 5, Table 1, entries 1, 2, 4, and 5). Here they are paired with re-optimized weights and degree-4095 Fourier coefficients; no code from `[Son2026a]`, `[LaV2026a]`, or Tomar is imported.
 
-## Reproduced Upstream MIT License Notices
+## Reproduced Upstream MIT License Notice
 
-### 1. Vidit Patankar (`vidigoat/optimization-records`)
-
-```text
-MIT License
-
-Copyright (c) 2026 Vidit Patankar
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
-
-### 2. Ricardo Pinho (`rpinho/math-certificates`)
+### Sonny (`SonnyChecksIn/zhang-zagier-height-82a@990c674f`)
 
 ```text
 MIT License
 
-Copyright (c) 2026 Ricardo Pinho
+Copyright (c) 2026 Sonny
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

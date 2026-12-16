@@ -1,6 +1,7 @@
 module
 
 public import C82aUB.QuadCore
+import C82aUB.CertData
 
 @[expose] public section
 

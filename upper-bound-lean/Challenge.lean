@@ -27,10 +27,10 @@ noncomputable def zhangZagierHeight (P : Polynomial ℤ) : ℝ :=
     ((complexRoots P).map (fun z : ℂ => Real.posLog ‖z‖ + Real.posLog ‖1 - z‖)).sum) /
     (P.natDegree : ℝ)
 
-/-- Target rational upper bound `157420511 / 625000000 = 0.2518728176`. -/
-noncomputable def c82aUbTarget : ℝ := (157420511 : ℝ) / (625000000 : ℝ)
+/-- Target rational upper bound `5037103 / 20000000 = 0.25185515`. -/
+noncomputable def c82aUbTarget : ℝ := (5037103 : ℝ) / (20000000 : ℝ)
 
-/-- Infinitude statement implying `C_{82a} ≤ c82aUbTarget`:
+/-- Upper bound for the essential minimum of the Zhang–Zagier height (`C_{82a}`):
 for every `ε > 0`, infinitely many distinct primitive irreducible polynomials `P ∈ ℤ[X]`
 with `P.leadingCoeff > 0` and `P.natDegree > 0` satisfy `zhangZagierHeight P ≤ c82aUbTarget + ε`. -/
 theorem zhang_zagier_essential_minimum_upper_bound (ε : ℝ) (hε : 0 < ε) :

@@ -2,81 +2,94 @@ module
 
 public import C82aUB.Ord2Core
 public import C82aUB.NatData
+import C82aUB.Shard01
 
 @[expose] public section
 
 namespace ZhangZagierC82aUB
 
-def panelList_18 : List (Nat × Nat × Nat) := [(1, 41728, 18), (1, 41729, 18), (1, 41730, 18), (1, 41731, 18), (1, 41732, 18), (1, 41733, 18), (1, 41734, 18), (1, 41735, 18)]
-theorem panel_18_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_18 5216 15 18 = some 6279146495006 := by decide +kernel
+def panelList_38 : List (Nat × Nat × Nat) := [(1, 170688, 20), (1, 170689, 20), (1, 170690, 20), (1, 170691, 20), (1, 170692, 20), (1, 170693, 20), (1, 170694, 20), (1, 170695, 20)]
+theorem panel_38_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_38 21336 17 20 = some 1474331672169 := by decide +kernel
 
-def panelList_102 : List (Nat × Nat × Nat) := [(1, 27680, 17), (1, 27681, 17), (1, 27682, 17), (1, 27683, 17), (1, 27684, 17), (1, 27685, 17), (1, 27686, 17), (1, 27687, 17)]
-theorem panel_102_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_102 3460 14 17 = some 8168476190882 := by decide +kernel
+def panelList_215 : List (Nat × Nat × Nat) := [(1, 501816, 20), (1, 501817, 20), (1, 501818, 20), (1, 501819, 20), (1, 501820, 20), (1, 501821, 20), (1, 501822, 20), (1, 501823, 20)]
+theorem panel_215_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_215 62727 17 20 = some 4001758050859 := by decide +kernel
 
-def panelList_145 : List (Nat × Nat × Nat) := [(1, 30264, 17), (1, 30265, 17), (1, 30266, 17), (1, 30267, 17), (1, 30268, 17), (1, 30269, 17), (1, 30270, 17), (1, 30271, 17)]
-theorem panel_145_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_145 3783 14 17 = some 569391364027 := by decide +kernel
+def panelList_336 : List (Nat × Nat × Nat) := [(1, 735408, 20), (1, 735409, 20), (1, 735410, 20), (1, 735411, 20), (1, 735412, 20), (1, 735413, 20), (1, 735414, 20), (1, 735415, 20)]
+theorem panel_336_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_336 91926 17 20 = some 5970752722663 := by decide +kernel
 
-def panelList_233 : List (Nat × Nat × Nat) := [(1, 66624, 17), (1, 66625, 17), (1, 66626, 17), (1, 66627, 17), (1, 66628, 17), (1, 66629, 17), (1, 66630, 17), (1, 66631, 17)]
-theorem panel_233_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_233 8328 14 17 = some 3977515573681 := by decide +kernel
+def panelList_402 : List (Nat × Nat × Nat) := [(1, 1914992, 21), (1, 1914993, 21), (1, 1914994, 21), (1, 1914995, 21), (1, 1914996, 21), (1, 1914997, 21), (1, 1914998, 21), (1, 1914999, 21)]
+theorem panel_402_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_402 239374 18 21 = some 18708715382908 := by decide +kernel
 
-def panelList_370 : List (Nat × Nat × Nat) := [(1, 124360, 17), (1, 124361, 17), (1, 124362, 17), (1, 124363, 17), (1, 124364, 17), (1, 124365, 17), (1, 124366, 17), (1, 124367, 17)]
-theorem panel_370_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_370 15545 14 17 = some 3135841886742 := by decide +kernel
+def panelList_421 : List (Nat × Nat × Nat) := [(1, 957592, 20), (1, 957593, 20), (1, 957594, 20), (1, 957595, 20), (1, 957596, 20), (1, 957597, 20), (1, 957598, 20), (1, 957599, 20)]
+theorem panel_421_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_421 119699 17 20 = some 5563637152829 := by decide +kernel
 
-def panelList_369 : List (Nat × Nat × Nat) := [(1, 62176, 16), (1, 124354, 17), (1, 124355, 17), (1, 124356, 17), (1, 124357, 17), (1, 124358, 17), (1, 124359, 17)]
-theorem panel_369_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_369 15544 14 17 = some 687609479049 := by decide +kernel
+def panelList_8 : List (Nat × Nat × Nat) := [(1, 9768, 16), (1, 19538, 17), (1, 39078, 18), (1, 78158, 19), (1, 78159, 19), (1, 4885, 15), (0, 2443, 14)]
+theorem panel_8_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_8 1221 13 19 = some 237326346208 := by decide +kernel
 
-def panelList_269 : List (Nat × Nat × Nat) := [(0, 160, 8), (0, 322, 9), (0, 323, 9), (0, 162, 8), (1, 326, 9), (0, 1308, 11), (0, 1309, 11), (1, 655, 10)]
-theorem panel_269_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_269 40 6 11 = some 0 := by decide +kernel
+def panelList_134 : List (Nat × Nat × Nat) := [(1, 7146, 15), (1, 28588, 17), (1, 57178, 18), (1, 114358, 19), (1, 114359, 19), (1, 14295, 16)]
+theorem panel_134_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_134 3573 14 19 = some 8952144545 := by decide +kernel
 
-def panelList_13 : List (Nat × Nat × Nat) := [(0, 2604, 14), (0, 5210, 15), (1, 20844, 17), (1, 20845, 17), (1, 20846, 17), (1, 20847, 17)]
-theorem panel_13_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_13 1302 13 17 = some 325106721581 := by decide +kernel
+def panelList_140 : List (Nat × Nat × Nat) := [(0, 28776, 17), (1, 115108, 19), (1, 230218, 20), (1, 230219, 20), (1, 115110, 19), (1, 115111, 19)]
+theorem panel_140_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_140 14388 16 20 = some 54435845035 := by decide +kernel
 
-def panelList_304 : List (Nat × Nat × Nat) := [(1, 183856, 18), (1, 183857, 18), (1, 91929, 17), (1, 91930, 17), (1, 91931, 17)]
-theorem panel_304_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_304 22982 15 18 = some 6922914462219 := by decide +kernel
+def panelList_284 : List (Nat × Nat × Nat) := [(0, 75072, 17), (0, 150146, 18), (0, 300294, 19), (1, 300295, 19), (1, 37537, 16), (1, 18769, 15)]
+theorem panel_284_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_284 9384 14 19 = some 8296405088 := by decide +kernel
 
-def panelList_184 : List (Nat × Nat × Nat) := [(1, 16012, 16), (1, 16013, 16), (1, 16014, 16), (1, 16015, 16)]
-theorem panel_184_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_184 4003 14 16 = some 1406269464348 := by decide +kernel
+def panelList_200 : List (Nat × Nat × Nat) := [(0, 256, 10), (0, 514, 11), (0, 515, 11), (0, 258, 10), (0, 259, 10), (0, 130, 9), (0, 262, 10), (0, 263, 10)]
+theorem panel_200_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_200 32 7 11 = some 0 := by decide +kernel
 
-def panelList_118 : List (Nat × Nat × Nat) := [(0, 448, 11), (0, 898, 12), (0, 1798, 13), (0, 1799, 13), (0, 450, 11), (0, 451, 11)]
-theorem panel_118_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_118 112 9 13 = some 0 := by decide +kernel
+def panelList_97 : List (Nat × Nat × Nat) := [(1, 99128, 19), (1, 99129, 19), (1, 99130, 19), (1, 99131, 19)]
+theorem panel_97_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_97 24782 17 19 = some 1838784220538 := by decide +kernel
 
-def panelList_310 : List (Nat × Nat × Nat) := [(0, 368, 9), (0, 369, 9), (0, 740, 10), (0, 741, 10), (0, 371, 9), (0, 93, 7)]
-theorem panel_310_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_310 46 6 10 = some 0 := by decide +kernel
+def panelList_209 : List (Nat × Nat × Nat) := [(0, 240, 9), (0, 482, 10), (0, 966, 11), (0, 967, 11), (0, 242, 9), (0, 243, 9)]
+theorem panel_209_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_209 60 7 11 = some 0 := by decide +kernel
 
-def panelList_268 : List (Nat × Nat × Nat) := [(0, 38, 6), (0, 312, 9), (0, 313, 9), (0, 157, 8), (0, 79, 7)]
-theorem panel_268_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_268 19 5 9 = some 0 := by decide +kernel
+def panelList_253 : List (Nat × Nat × Nat) := [(1, 133268, 18), (1, 133269, 18), (1, 66635, 17)]
+theorem panel_253_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_253 33317 16 18 = some 702750424095 := by decide +kernel
 
-def panelList_35 : List (Nat × Nat × Nat) := [(0, 84, 9), (0, 170, 10), (0, 342, 11), (0, 343, 11)]
-theorem panel_35_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_35 42 8 11 = some 0 := by decide +kernel
+def panelList_289 : List (Nat × Nat × Nat) := [(0, 1176, 11), (0, 1177, 11), (0, 589, 10), (0, 295, 9)]
+theorem panel_289_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_289 147 8 11 = some 0 := by decide +kernel
 
-def panelList_244 : List (Nat × Nat × Nat) := [(0, 548, 10), (0, 1098, 11), (0, 2198, 12), (0, 2199, 12)]
-theorem panel_244_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_244 274 9 12 = some 0 := by decide +kernel
+def panelList_32 : List (Nat × Nat × Nat) := [(1, 5330, 15), (1, 5331, 15)]
+theorem panel_32_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_32 2665 14 15 = some 6333630359529 := by decide +kernel
 
-def panelList_172 : List (Nat × Nat × Nat) := [(0, 988, 12), (0, 989, 12), (0, 495, 11)]
-theorem panel_172_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_172 247 10 12 = some 0 := by decide +kernel
+def panelList_52 : List (Nat × Nat × Nat) := [(0, 5712, 15), (0, 11426, 16), (0, 11427, 16)]
+theorem panel_52_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_52 2856 14 16 = some 0 := by decide +kernel
 
-def panelList_63 : List (Nat × Nat × Nat) := [(1, 374, 11), (0, 375, 11)]
-theorem panel_63_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_63 187 10 11 = some 0 := by decide +kernel
+def panelList_316 : List (Nat × Nat × Nat) := [(0, 176, 8), (0, 354, 9), (0, 355, 9)]
+theorem panel_316_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_316 88 7 9 = some 0 := by decide +kernel
 
-def panelList_24 : List (Nat × Nat × Nat) := [(0, 164, 10), (0, 165, 10)]
-theorem panel_24_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_24 82 9 10 = some 0 := by decide +kernel
+def panelList_180 : List (Nat × Nat × Nat) := [(0, 1968, 13), (1, 1969, 13)]
+theorem panel_180_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_180 984 12 13 = some 0 := by decide +kernel
 
-def panelList_201 : List (Nat × Nat × Nat) := [(0, 976, 11), (0, 977, 11)]
-theorem panel_201_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_201 488 10 11 = some 0 := by decide +kernel
+def panelList_179 : List (Nat × Nat × Nat) := [(0, 490, 11), (0, 491, 11)]
+theorem panel_179_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_179 245 10 11 = some 0 := by decide +kernel
 
-def panelList_273 : List (Nat × Nat × Nat) := [(1, 2650, 12)]
-theorem panel_273_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_273 2650 12 12 = some 0 := by decide +kernel
+def panelList_11 : List (Nat × Nat × Nat) := [(1, 77, 9)]
+theorem panel_11_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_11 77 9 9 = some 0 := by decide +kernel
 
-def panelList_112 : List (Nat × Nat × Nat) := [(0, 867, 12)]
-theorem panel_112_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_112 867 12 12 = some 0 := by decide +kernel
+def panelList_178 : List (Nat × Nat × Nat) := [(1, 979, 12)]
+theorem panel_178_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_178 979 12 12 = some 0 := by decide +kernel
 
-def panelList_214 : List (Nat × Nat × Nat) := [(0, 1961, 12)]
-theorem panel_214_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_214 1961 12 12 = some 0 := by decide +kernel
+def panelList_309 : List (Nat × Nat × Nat) := [(1, 11025, 14)]
+theorem panel_309_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_309 11025 14 14 = some 2960344456694 := by decide +kernel
 
-def panelList_272 : List (Nat × Nat × Nat) := [(0, 1324, 11)]
-theorem panel_272_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_272 1324 11 11 = some 0 := by decide +kernel
+def panelList_24 : List (Nat × Nat × Nat) := [(0, 5212, 15)]
+theorem panel_24_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_24 5212 15 15 = some 0 := by decide +kernel
 
-def panelList_362 : List (Nat × Nat × Nat) := [(0, 1871, 11)]
-theorem panel_362_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_362 1871 11 11 = some 0 := by decide +kernel
+def panelList_126 : List (Nat × Nat × Nat) := [(0, 6927, 15)]
+theorem panel_126_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_126 6927 15 15 = some 0 := by decide +kernel
+
+def panelList_197 : List (Nat × Nat × Nat) := [(0, 501, 11)]
+theorem panel_197_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_197 501 11 11 = some 0 := by decide +kernel
+
+def panelList_245 : List (Nat × Nat × Nat) := [(0, 4162, 13)]
+theorem panel_245_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_245 4162 13 13 = some 0 := by decide +kernel
+
+def panelList_314 : List (Nat × Nat × Nat) := [(0, 173, 8)]
+theorem panel_314_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_314 173 8 8 = some 0 := by decide +kernel
+
+def panelList_385 : List (Nat × Nat × Nat) := [(0, 14958, 14)]
+theorem panel_385_ok : checkPanelListNat Q_cert D_cert densNat_cert numsNat_cert panelList_385 14958 14 14 = some 0 := by decide +kernel
 
 end ZhangZagierC82aUB

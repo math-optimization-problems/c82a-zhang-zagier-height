@@ -5,6 +5,8 @@ public import Mathlib.MeasureTheory.Integral.CircleAverage
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.RingTheory.Polynomial.Content
+import C82aUB.Shard14
+import C82aUB.Shard15
 
 
 @[expose] public section
@@ -21,7 +23,7 @@ noncomputable def zhangZagierHeight (P : Polynomial ℤ) : ℝ :=
     ((complexRoots P).map (fun z : ℂ => Real.posLog ‖z‖ + Real.posLog ‖1 - z‖)).sum) /
     (P.natDegree : ℝ)
 
-noncomputable def c82aUbTarget : ℝ := (157420511 : ℝ) / (625000000 : ℝ)
+noncomputable def c82aUbTarget : ℝ := (5037103 : ℝ) / (20000000 : ℝ)
 
 theorem ae_circleMap_ne (a : ℂ) :
     ∀ᵐ θ ∂(volume.restrict (Set.uIoc 0 (2 * π))), circleMap 0 1 θ ≠ a := by

@@ -6,6 +6,7 @@ public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Analysis.Calculus.MeanValue
 public import C82aUB.KernelCore
+import C82aUB.Doche
 
 
 @[expose] public section
