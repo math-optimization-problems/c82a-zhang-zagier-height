@@ -68,6 +68,15 @@ sources:
       numCoeffs_7 = ZZ82D_r7_n43_d24, numCoeffs_8 = ZZ82D_r6_n39_d26,
       numCoeffs_21 = ZZ82D_r5_n36_d20) also appear in c82_upper.json (MIT notice
       reproduced in THIRD_PARTY_NOTICES.md); no code from [Son2026j] is copied.
+  - title: "Improved upper bound for the Zhang-Zagier height"
+    authors:
+      - "D. Wright"
+    id: "https://github.com/d3lefts/d3lefts/tree/6ed5545666ff7e7d61780269662422039dff57b9/research/optimization-constants/2026-12-16/82a"
+    type: "other"
+    location: "https://github.com/d3lefts/d3lefts/tree/6ed5545666ff7e7d61780269662422039dff57b9/research/optimization-constants/2026-12-16/82a"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Catalog label [NW2026-82a] (NIGHTFALL, 16 December 2026). Reports Doche-family upper bound C_82a <= 0.25186164* using 3 degree-112 denominators from [Son2026b] and 37 numerators."
   - title: "Sixteen new numerators on the PR #330 denominators for Doche's limit-point construction"
     authors:
       - "Vidit Patankar"
@@ -112,7 +121,7 @@ sources:
     location: "https://www.preprints.org/manuscript/202612.0859"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Non-Doche preprint (2026-12-08) claiming C_82a <= 0.2508209; not tabulated on teorth/optimizationproblems as of 2026-12-15 and not verified here."
+    note: "Non-Doche preprint (2026-12-08) claiming C_82a <= 0.2508209; not tabulated on teorth/optimizationproblems as of 2026-12-18 and not verified here."
   - title: "Optimization Problems: Constant 82a (Essential minimum of Zhang-Zagier height)"
     contributors:
       - name: "Damek Davis"

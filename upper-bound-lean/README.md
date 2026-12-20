@@ -16,7 +16,7 @@ By uniqueness of normalized primitive irreducible minimal polynomials, picking o
 
 Christophe Doche (2001, *Zhang–Zagier heights of perturbed polynomials*, J. Théor. Nombres Bordeaux 13(1), 103–110, [doi:10.5802/jtnb.307](https://doi.org/10.5802/jtnb.307), `[Doc01b]`) introduced a rational perturbation limit-point construction (using $B^n - A^n$) and proved $C_{82a} \le 0.25444$. Here `C82aUB.Doche` uses the symmetric dyadic family $P_k = B_T^{2^k} + A_T^{2^k}$ ($k \ge 1$) with $T(X) = X - X^2$.
 
-Selected Doche-family upper bounds (catalog as of 2026-12-15; `*` marks limited independent verification on `teorth/optimizationproblems`):
+Selected Doche-family upper bounds (catalog as of 2026-12-18; `*` marks limited independent verification on `teorth/optimizationproblems`):
 
 | Reference | Upper bound | Notes |
 | :--- | :--- | :--- |
@@ -28,10 +28,11 @@ Selected Doche-family upper bounds (catalog as of 2026-12-15; `*` marks limited 
 | Feng (2026, `[Feng2026a82]`) | $< 0.2518728179^*$ | [`kelvinfkr/tao-82a-certificate-20261207@557abb82`](https://github.com/kelvinfkr/tao-82a-certificate-20261207/tree/557abb820a4b74ada2da94d85f8ad134ec40c928) (Arb $\approx 0.251872817850$) |
 | G. Du (`v1`, `[Du2026-82a]`) | $157420511/625000000 = 0.2518728176^*$ | Prior `v1` (catalogued at [`a22a095e`](https://github.com/math-optimization-problems/c82a-zhang-zagier-height/tree/a22a095ec80561eb12a1a899a1e9ac1b4d84938b/upper-bound-lean); commit `477ae67` revised docs and unified duplicate integral-bound constants without changing the proved bound) |
 | Sonny (2026j, `[Son2026j]`) | $20149/80000 = 0.2518625^*$ | [`SonnyChecksIn/zhang-zagier-height-82a@990c674f`](https://github.com/SonnyChecksIn/zhang-zagier-height-82a/tree/990c674f2b195b407675cb365429b201d099e5ec) (Arb $B_{\mathrm{ub}} = 0.2518624488542214$; 3 degree-112 denominators, 27 numerators) |
-| **G. Du (`v2`, unreviewed)** | **$5037103/20000000 = 0.25185515$** | $-7.35 \times 10^{-6}$ vs `[Son2026j]` rational ($-7.299 \times 10^{-6}$ vs Arb); $-1.767 \times 10^{-5}$ vs `v1` |
+| D. Wright (NIGHTFALL, `[NW2026-82a]`) | $0.25186164^*$ | [`d3lefts/d3lefts@6ed55456`](https://github.com/d3lefts/d3lefts/tree/6ed5545666ff7e7d61780269662422039dff57b9/research/optimization-constants/2026-12-16/82a) (3 degree-112 denominators from `[Son2026b]`, 37 numerators) |
+| **G. Du (`v2`, unreviewed)** | **$5037103/20000000 = 0.25185515$** | $-6.49 \times 10^{-6}$ vs `[NW2026-82a]`; $-7.35 \times 10^{-6}$ vs `[Son2026j]` rational ($-7.299 \times 10^{-6}$ vs Arb); $-1.767 \times 10^{-5}$ vs `v1` |
 
 - **Lower-bound context**: The sibling package [`../lower-bound-lean/`](../lower-bound-lean/) proves $C_{82a} \ge 124916313/500000000 = 0.2498326260$ (width $0.002022524$).
-- **Non-Doche preprint**: Adam Shenxiong Li (2026-12-08, [preprints.org/manuscript/202612.0859](https://www.preprints.org/manuscript/202612.0859)) reports a claimed upper bound of $0.2508209$ (not tabulated on `teorth/optimizationproblems` as of 2026-12-15 and not verified here).
+- **Non-Doche preprint**: Adam Shenxiong Li (2026-12-08, [preprints.org/manuscript/202612.0859](https://www.preprints.org/manuscript/202612.0859)) reports a claimed upper bound of $0.2508209$ (not tabulated on `teorth/optimizationproblems` as of 2026-12-18 and not verified here).
 
 ## Polynomial Provenance & Certificate Parameters
 
