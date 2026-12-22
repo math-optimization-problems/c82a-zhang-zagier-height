@@ -172,9 +172,10 @@ automation:
     - method: "agent"
       prompting_notes: >-
         Automated tooling ran offline numerical optimization to compute the
-        K = 4095 Fourier coefficients (stored in a 4,096-entry vector and
-        evaluated across 6 cosets via depth-12 radix-2 FFTs into 24 lookup
-        modules) and auxiliary polynomial weights (search scripts not included),
+        K = 4095 Fourier coefficients (stored in a 4,096-entry vector; for each
+        of 6 cosets, Lean zero-pads the input to 8,192 entries, relates four
+        depth-11 computations to the depth-13 radix-2 FFT, and retains 4,096
+        outputs per coset across 24 lookup modules) and auxiliary polynomial weights (search scripts not included),
         and drafted the Lean 4.36.0 resultant/Northcott proofs, potential-theory
         reduction, 52-bit integer fixed-point FFT and Block-32 soundness proofs,
         tightened trigonometric seed bounds, and 128-shard (24,576-panel) kernel
