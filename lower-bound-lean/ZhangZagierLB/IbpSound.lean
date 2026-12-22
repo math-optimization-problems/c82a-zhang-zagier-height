@@ -210,12 +210,12 @@ private theorem ivl_divNat_mem {v : FpInterval} {x : ℝ} {d : Nat} (hd : 0 < d)
     exact le_trans (div_le_div_of_nonneg_right hv.2 hdR.le) hcl
 
 theorem ibpPanelLo_sound (j : Nat) (y0 y1 d0 d1 : Int)
-    (hf3_0 : |(f3Node j : ℝ) / S_REAL - f3Osc certA 4095 ((j : ℝ) * π / 12288) * (F34_SCALE : ℝ)| ≤ (F3_ERR_SC : ℝ) / S_REAL)
-    (hf3_1 : |(f3Node (j + 1) : ℝ) / S_REAL - f3Osc certA 4095 (((j + 1 : Nat) : ℝ) * π / 12288) * (F34_SCALE : ℝ)| ≤ (F3_ERR_SC : ℝ) / S_REAL)
-    (hf4_0 : |(f4Node j : ℝ) / S_REAL - f4Osc certA 4095 ((j : ℝ) * π / 12288) * (F34_SCALE : ℝ)| ≤ (F4_ERR_SC : ℝ) / S_REAL)
-    (hf4_1 : |(f4Node (j + 1) : ℝ) / S_REAL - f4Osc certA 4095 (((j + 1 : Nat) : ℝ) * π / 12288) * (F34_SCALE : ℝ)| ≤ (F4_ERR_SC : ℝ) / S_REAL) :
-    let x0 : ℝ := (j : ℝ) * π / 12288
-    let x1 : ℝ := ((j + 1 : Nat) : ℝ) * π / 12288
+    (hf3_0 : |(f3Node j : ℝ) / S_REAL - f3Osc certA 4095 ((j : ℝ) * π / 24576) * (F34_SCALE : ℝ)| ≤ (F3_ERR_SC : ℝ) / S_REAL)
+    (hf3_1 : |(f3Node (j + 1) : ℝ) / S_REAL - f3Osc certA 4095 (((j + 1 : Nat) : ℝ) * π / 24576) * (F34_SCALE : ℝ)| ≤ (F3_ERR_SC : ℝ) / S_REAL)
+    (hf4_0 : |(f4Node j : ℝ) / S_REAL - f4Osc certA 4095 ((j : ℝ) * π / 24576) * (F34_SCALE : ℝ)| ≤ (F4_ERR_SC : ℝ) / S_REAL)
+    (hf4_1 : |(f4Node (j + 1) : ℝ) / S_REAL - f4Osc certA 4095 (((j + 1 : Nat) : ℝ) * π / 24576) * (F34_SCALE : ℝ)| ≤ (F4_ERR_SC : ℝ) / S_REAL) :
+    let x0 : ℝ := (j : ℝ) * π / 24576
+    let x1 : ℝ := ((j + 1 : Nat) : ℝ) * π / 24576
     let y0R : ℝ := (y0 : ℝ) / S_REAL; let y1R : ℝ := (y1 : ℝ) / S_REAL
     let d0R : ℝ := (d0 : ℝ) / S_REAL; let d1R : ℝ := (d1 : ℝ) / S_REAL
     (ibpPanelLo j y0 y1 d0 d1 : ℝ) / S_REAL ≤
@@ -224,8 +224,8 @@ theorem ibpPanelLo_sound (j : Nat) (y0 y1 d0 d1 : Int)
       (f2Osc certA 4095 x1 * d1R - f2Osc certA 4095 x0 * d0R) := by
   intro x0 x1 y0R y1R d0R d1R
   have hS := S_REAL_pos
-  have hN : (N_PANELS : ℝ) = 12288 := by unfold N_PANELS; norm_num
-  have hdx : x1 - x0 = π / 12288 := by dsimp only [x0, x1]; push_cast; ring
+  have hN : (N_PANELS : ℝ) = 24576 := by unfold N_PANELS; norm_num
+  have hdx : x1 - x0 = π / 24576 := by dsimp only [x0, x1]; push_cast; ring
   have h01 : x0 < x1 := by rw [← sub_pos, hdx]; positivity
   rw [integral_cosineDensity_mul_hermiteCubic_split certA 4095 h01]
   have hsimp_rhs :
@@ -261,13 +261,13 @@ theorem ibpPanelLo_sound (j : Nat) (y0 y1 d0 d1 : Int)
   have hH2_0_eq : hermiteCubicD2 x0 x1 y0R y1R d0R d1R x0 =
       (2 * (N_PANELS : ℝ) / π ^ 2) * (3 * (N_PANELS : ℝ) * (y1R - y0R) - π * (2 * d0R + d1R)) := by
     unfold hermiteCubicD2; dsimp only; rw [hdx]
-    have hu0 : (x0 - (x0 + x1) / 2) / (π / 12288) = -(1 / 2 : ℝ) := by
+    have hu0 : (x0 - (x0 + x1) / 2) / (π / 24576) = -(1 / 2 : ℝ) := by
       rw [show x0 - (x0 + x1) / 2 = -(x1 - x0) / 2 by ring, hdx]; field_simp [hpi_ne]
     rw [hu0, hN]; field_simp [hpi_ne]; ring
   have hH2_1_eq : hermiteCubicD2 x0 x1 y0R y1R d0R d1R x1 =
       (2 * (N_PANELS : ℝ) / π ^ 2) * (3 * (N_PANELS : ℝ) * (y0R - y1R) + π * (d0R + 2 * d1R)) := by
     unfold hermiteCubicD2; dsimp only; rw [hdx]
-    have hu1 : (x1 - (x0 + x1) / 2) / (π / 12288) = (1 / 2 : ℝ) := by
+    have hu1 : (x1 - (x0 + x1) / 2) / (π / 24576) = (1 / 2 : ℝ) := by
       rw [show x1 - (x0 + x1) / 2 = (x1 - x0) / 2 by ring, hdx]; field_simp [hpi_ne]
     rw [hu1, hN]; field_simp [hpi_ne]; ring
   have hH3_eq : hermiteCubicD3 x0 x1 y0R y1R d0R d1R =

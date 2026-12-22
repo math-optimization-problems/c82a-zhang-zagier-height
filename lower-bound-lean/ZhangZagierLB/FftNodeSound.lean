@@ -298,8 +298,8 @@ theorem l1_f4_bound :
   have htot := le_trans hsub hchkR
   linarith
 
-theorem p1Node_sound (j : Nat) (hj : j ≤ 12288) :
-    |(p1Node j : ℝ) / S_REAL - p1Cos certA 4095 ((j : ℝ) * π / 12288)| ≤ 260000 / S_REAL := by
+theorem p1Node_sound (j : Nat) (hj : j ≤ 24576) :
+    |(p1Node j : ℝ) / S_REAL - p1Cos certA 4095 ((j : ℝ) * π / 24576)| ≤ 260000 / S_REAL := by
   have hS := S_REAL_pos
   have hc_approx : ∀ k, 1 ≤ k → k ≤ 4095 →
       |((DyadicVec.get 12 aVal52Vec (k - 1) : Int) : ℝ) / S_REAL - certA k / (k : ℝ)| ≤ 1 / S_REAL := by
@@ -319,13 +319,13 @@ theorem p1Node_sound (j : Nat) (hj : j ≤ 12288) :
     rw [DyadicVec.mapIdx_get _ 12 0 aShiftVec (k - 1) (by omega), zero_add,
         aShiftVec_tail_zero (k - 1) (by omega) (by omega)]
     simp [intDivFloor]
-  by_cases hj12288 : j = 12288
-  · subst hj12288
-    have hb : ((12288 : Nat) == N_PANELS) = true := rfl
+  by_cases hj24576 : j = 24576
+  · subst hj24576
+    have hb : ((24576 : Nat) == N_PANELS) = true := rfl
     simp only [p1Node, hb, ↓reduceIte, p1AtPi52_eq]
     rw [DyadicVec.sumIdxInt_eq _ 12 0 aVal52Vec]
     simp only [zero_add]
-    have hpi : ((12288 : Nat) : ℝ) * π / 12288 = π := by push_cast; ring
+    have hpi : ((24576 : Nat) : ℝ) * π / 24576 = π := by push_cast; ring
     rw [hpi]
     unfold p1Cos
     have hsum_eq : (((∑ m ∈ Finset.range (2 ^ 12), (if (m + 1) % 2 == 1 then -DyadicVec.get 12 aVal52Vec m else DyadicVec.get 12 aVal52Vec m) : Int) : ℝ) / S_REAL) =
@@ -370,37 +370,37 @@ theorem p1Node_sound (j : Nat) (hj : j ≤ 12288) :
           exact hc_approx k hkm.1 hkm.2
       _ ≤ 260000 / S_REAL := by
           rw [Finset.sum_const, Nat.card_Icc, nsmul_eq_mul]; rw [S_REAL_eq]; norm_num
-  · have hb : (j == N_PANELS) = false := beq_false_of_ne hj12288
+  · have hb : (j == N_PANELS) = false := beq_false_of_ne hj24576
     simp only [p1Node, hb, Bool.false_eq_true, ↓reduceIte]
-    set q := j / 3; set r := j % 3
+    set q := j / 6; set r := j % 6
     have hq : q < 4096 := by omega
-    have hr : r < 3 := Nat.mod_lt j (by omega)
-    have hjeq : 3 * q + r = j := Nat.div_add_mod j 3
+    have hr : r < 6 := Nat.mod_lt j (by omega)
+    have hjeq : 6 * q + r = j := Nat.div_add_mod j 6
     have hlookup : fftP1Lookup j = (DyadicVec.getRev 13 (radix2FftDIF 13 fftTws13 (buildCosetInput r aVal52Vec)) q).1 := by
       unfold fftP1Lookup
-      have hr_cases : r = 0 ∨ r = 1 ∨ r = 2 := by omega
-      rcases hr_cases with hr0 | hr1 | hr2
-      · change (match r with | 0 => DyadicVec.getRev 12 fftP1_r0 q | 1 => DyadicVec.getRev 12 fftP1_r1 q | _ => DyadicVec.getRev 12 fftP1_r2 q) = _
-        rw [hr0]; exact quarter_match_re 0 aVal52Vec _ _ _ _ fftP1_r0_q0_ok fftP1_r0_q1_ok fftP1_r0_q2_ok fftP1_r0_q3_ok q hq
-      · change (match r with | 0 => DyadicVec.getRev 12 fftP1_r0 q | 1 => DyadicVec.getRev 12 fftP1_r1 q | _ => DyadicVec.getRev 12 fftP1_r2 q) = _
-        rw [hr1]; exact quarter_match_re 1 aVal52Vec _ _ _ _ fftP1_r1_q0_ok fftP1_r1_q1_ok fftP1_r1_q2_ok fftP1_r1_q3_ok q hq
-      · change (match r with | 0 => DyadicVec.getRev 12 fftP1_r0 q | 1 => DyadicVec.getRev 12 fftP1_r1 q | _ => DyadicVec.getRev 12 fftP1_r2 q) = _
-        rw [hr2]; exact quarter_match_re 2 aVal52Vec _ _ _ _ fftP1_r2_q0_ok fftP1_r2_q1_ok fftP1_r2_q2_ok fftP1_r2_q3_ok q hq
+      have hr_cases : r = 0 ∨ r = 1 ∨ r = 2 ∨ r = 3 ∨ r = 4 ∨ r = 5 := by omega
+      rcases hr_cases with hr0 | hr1 | hr2 | hr3 | hr4 | hr5
+      · rw [show j % 6 = 0 from hr0]; exact quarter_match_re 0 aVal52Vec _ _ _ _ fftP1_r0_q0_ok fftP1_r0_q1_ok fftP1_r0_q2_ok fftP1_r0_q3_ok q hq |> fun h => by rwa [hr0]
+      · rw [show j % 6 = 1 from hr1]; exact quarter_match_re 1 aVal52Vec _ _ _ _ fftP1_r1_q0_ok fftP1_r1_q1_ok fftP1_r1_q2_ok fftP1_r1_q3_ok q hq |> fun h => by rwa [hr1]
+      · rw [show j % 6 = 2 from hr2]; exact quarter_match_re 2 aVal52Vec _ _ _ _ fftP1_r2_q0_ok fftP1_r2_q1_ok fftP1_r2_q2_ok fftP1_r2_q3_ok q hq |> fun h => by rwa [hr2]
+      · rw [show j % 6 = 3 from hr3]; exact quarter_match_re 3 aVal52Vec _ _ _ _ fftP1_r3_q0_ok fftP1_r3_q1_ok fftP1_r3_q2_ok fftP1_r3_q3_ok q hq |> fun h => by rwa [hr3]
+      · rw [show j % 6 = 4 from hr4]; exact quarter_match_re 4 aVal52Vec _ _ _ _ fftP1_r4_q0_ok fftP1_r4_q1_ok fftP1_r4_q2_ok fftP1_r4_q3_ok q hq |> fun h => by rwa [hr4]
+      · rw [show j % 6 = 5 from hr5]; exact quarter_match_re 5 aVal52Vec _ _ _ _ fftP1_r5_q0_ok fftP1_r5_q1_ok fftP1_r5_q2_ok fftP1_r5_q3_ok q hq |> fun h => by rwa [hr5]
     rw [hlookup]
     have hgen := generic_coset_fft_sound aVal52Vec (fun k => certA k / (k : ℝ)) (7 / 100) l1_p1_bound hc_approx (fun k hk1 hk2 => hc_zero k hk1 (by omega)) r hr q hq
     dsimp only at hgen
     rw [hjeq] at hgen
     have hre_eq : (toC (DyadicVec.getRev 13 (radix2FftDIF 13 fftTws13 (buildCosetInput r aVal52Vec)) q) -
-        ∑ k ∈ Finset.Icc 1 4095, ((certA k / (k : ℝ) : ℝ) : ℂ) * Complex.exp (((k : ℝ) * ((j : ℝ) * π / 12288) : ℝ) * Complex.I)).re =
+        ∑ k ∈ Finset.Icc 1 4095, ((certA k / (k : ℝ) : ℝ) : ℂ) * Complex.exp (((k : ℝ) * ((j : ℝ) * π / 24576) : ℝ) * Complex.I)).re =
         ((DyadicVec.getRev 13 (radix2FftDIF 13 fftTws13 (buildCosetInput r aVal52Vec)) q).1 : ℝ) / S_REAL -
-        p1Cos certA 4095 ((j : ℝ) * π / 12288) := by
+        p1Cos certA 4095 ((j : ℝ) * π / 24576) := by
       rw [Complex.sub_re, toC_re, Complex.re_sum]
       congr 1; unfold p1Cos
       refine Finset.sum_congr rfl fun k _ => ?_
       rw [Complex.exp_mul_I, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero,
           Complex.add_re, Complex.cos_ofReal_re, Complex.mul_I_re, Complex.sin_ofReal_im, neg_zero, add_zero]
-    have hnum : (1 + 1441 / S_REAL) ^ 13 * 13 * (8192 * (2 / S_REAL) + (1441 / S_REAL) * (7 / 100 * (1 + 1441 / S_REAL) + 4095 * (4 / S_REAL))) +
-        7 / 100 * (1441 / S_REAL) + 4095 * (4 / S_REAL) ≤ 260000 / S_REAL := by
+    have hnum : (1 + 109 / S_REAL) ^ 13 * 13 * (8192 * (2 / S_REAL) + (109 / S_REAL) * (7 / 100 * (1 + 109 / S_REAL) + 4095 * (4 / S_REAL))) +
+        7 / 100 * (109 / S_REAL) + 4095 * (4 / S_REAL) ≤ 260000 / S_REAL := by
       rw [S_REAL_eq]; norm_num
     rw [← hre_eq]
     exact le_trans (Complex.abs_re_le_norm _) (le_trans hgen hnum)

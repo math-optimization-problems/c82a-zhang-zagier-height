@@ -142,8 +142,8 @@ private theorem evalNode_true_simp (j : Nat) (zx zy ux uy : Int) (rHi : Nat)
     dsimp only
     rw [evalStrictInt_eq, evalStrictInt_eq]
 
-theorem evalNode_out_sound (j : Nat) (hj1 : 4096 ≤ j) (hj2 : j ≤ 12288) :
-    let t : ℝ := (j : ℝ) * π / 12288
+theorem evalNode_out_sound (j : Nat) (hj1 : 8192 ≤ j) (hj2 : j ≤ 24576) :
+    let t : ℝ := (j : ℝ) * π / 24576
     let n := evalNode true j
     |(n.gv : ℝ) / S_REAL - ((1 - certA 0) * Real.log (2 * Real.sin (t / 2)) + p1Cos certA 4095 t + p2Out certA 4095 t + (E_LO_52 : ℝ) / S_REAL)| ≤ 769000 / S_REAL ∧
     |(n.gd : ℝ) / S_REAL - ((1 - certA 0) * (Real.cos (t / 2) / (2 * Real.sin (t / 2))) + p1CosD1 certA 4095 t + p2OutD1 certA 4095 t)| ≤ 8994000 / S_REAL ∧
@@ -153,11 +153,11 @@ theorem evalNode_out_sound (j : Nat) (hj1 : 4096 ≤ j) (hj2 : j ≤ 12288) :
   have hS := S_REAL_pos
   have ht3 : π / 3 ≤ t := by
     dsimp only [t]
-    have : (4096 : ℝ) ≤ (j : ℝ) := by exact_mod_cast hj1
+    have : (8192 : ℝ) ≤ (j : ℝ) := by exact_mod_cast hj1
     nlinarith [Real.pi_pos]
   have htpi : t ≤ π := by
     dsimp only [t]
-    have : (j : ℝ) ≤ 12288 := by exact_mod_cast hj2
+    have : (j : ℝ) ≤ 24576 := by exact_mod_cast hj2
     nlinarith [Real.pi_pos]
   have hsin_ge : (1 / 2 : ℝ) ≤ Real.sin (t / 2) := by
     have := Real.sin_le_sin_of_le_of_le_pi_div_two (x := π / 6) (y := t / 2)
@@ -167,11 +167,11 @@ theorem evalNode_out_sound (j : Nat) (hj1 : 4096 ≤ j) (hj2 : j ≤ 12288) :
   have hcos_nn : 0 ≤ Real.cos (t / 2) := Real.cos_nonneg_of_mem_Icc ⟨by linarith [Real.pi_pos], by linarith⟩
   have hcos_le : Real.cos (t / 2) ≤ 1 := Real.cos_le_one _
   have hz_err : ‖toC (expHalfStep (2 * j)) - circleMap 0 1 t‖ ≤ 1572 / S_REAL := by
-    have hz_eq : Complex.exp ((((2 * j : Nat) : ℝ) * π / 24576 : ℝ) * Complex.I) = circleMap 0 1 t := by
+    have hz_eq : Complex.exp ((((2 * j : Nat) : ℝ) * π / 49152 : ℝ) * Complex.I) = circleMap 0 1 t := by
       simp only [t, circleMap, zero_add, Complex.ofReal_one, one_mul]; push_cast; ring_nf
     rw [← hz_eq]; exact expHalfStep_sound (2 * j) (by omega)
   have hhh_err : ‖toC (expHalfStep j) - Complex.exp (((t / 2 : ℝ) : ℂ) * Complex.I)‖ ≤ 1572 / S_REAL := by
-    have ht2_eq : ((j : ℝ) * π / 24576 : ℝ) = t / 2 := by dsimp only [t]; ring
+    have ht2_eq : ((j : ℝ) * π / 49152 : ℝ) = t / 2 := by dsimp only [t]; ring
     rw [← ht2_eq]; exact expHalfStep_sound j (by omega)
   have hlog := out_log_sound ht3 htpi hhh_err
   have ha0_eq : certA 0 = (certA0Num : ℝ) / (certDenom : ℝ) := by unfold certA certANum; simp

@@ -197,17 +197,17 @@ theorem evalSub52_sound
     {lvl : Nat} (hlvl : lvl < 4) {zx zy : Int} {st0 : CubicState} {tm u : ℝ}
     (hz_err : ‖toC (zx, zy) - Complex.exp ((tm : ℂ) * Complex.I)‖ ≤ 2000 / S_REAL)
     (hu1 : -(1 / 2 : ℝ) ≤ u) (hu2 : u ≤ 1 / 2)
-    (hnotz : circleMap 0 1 (tm + u * (π / (12288 * (2 : ℝ) ^ lvl))) ∉ symZeroSet certPolys)
+    (hnotz : circleMap 0 1 (tm + u * (π / (24576 * (2 : ℝ) ^ lvl))) ∉ symZeroSet certPolys)
     (hok : evalSub52 zx zy (hBoundsAt lvl).1 (hBoundsAt lvl).2 st0 = true) :
     (target52 : ℝ) / S_REAL ≤ evalCubic st0 u -
       (certPolys.map (fun p => p.1 * Real.log ‖((symPoly p.2).map (Int.castRingHom ℂ)).eval
-        (circleMap 0 1 (tm + u * (π / (12288 * (2 : ℝ) ^ lvl))))‖)).sum := by
+        (circleMap 0 1 (tm + u * (π / (24576 * (2 : ℝ) ^ lvl))))‖)).sum := by
   have hS := S_REAL_pos
   have hslack := depth_rad4_slack lvl hlvl
   dsimp only at hslack
   set hLo := (hBoundsAt lvl).1
   set hHi := (hBoundsAt lvl).2
-  set h : ℝ := π / (12288 * (2 : ℝ) ^ lvl)
+  set h : ℝ := π / (24576 * (2 : ℝ) ^ lvl)
   set hMid := intDivFloor (hLo + hHi) 2
   set radHi := intDivCeil hHi 2
   set h2Hi := fpMulHi hHi hHi; set h3Hi := fpMulHi h2Hi hHi
@@ -223,24 +223,24 @@ theorem evalSub52_sound
     rw [S_REAL_eq] at hpi_lo hpi_hi
     dsimp only [hLo, hHi, h, hMid]
     interval_cases lvl
-    · have h1 : (hBoundsAt 0).1 = 1151405884119 := rfl
-      have h2 : (hBoundsAt 0).2 = 1151405884120 := rfl
-      have h3 : intDivFloor ((hBoundsAt 0).1 + (hBoundsAt 0).2) 2 = 1151405884119 := rfl
+    · have h1 : (hBoundsAt 0).1 = 575702942059 := rfl
+      have h2 : (hBoundsAt 0).2 = 575702942060 := rfl
+      have h3 : intDivFloor ((hBoundsAt 0).1 + (hBoundsAt 0).2) 2 = 575702942059 := rfl
       rw [h3, h1, h2, S_REAL_eq]; norm_num at hpi_lo hpi_hi
       exact ⟨by norm_num; linarith, by norm_num; linarith, by norm_num, by norm_num; linarith, by norm_num; linarith⟩
-    · have h1 : (hBoundsAt 1).1 = 575702942059 := rfl
-      have h2 : (hBoundsAt 1).2 = 575702942060 := rfl
-      have h3 : intDivFloor ((hBoundsAt 1).1 + (hBoundsAt 1).2) 2 = 575702942059 := rfl
+    · have h1 : (hBoundsAt 1).1 = 287851471029 := rfl
+      have h2 : (hBoundsAt 1).2 = 287851471030 := rfl
+      have h3 : intDivFloor ((hBoundsAt 1).1 + (hBoundsAt 1).2) 2 = 287851471029 := rfl
       rw [h3, h1, h2, S_REAL_eq]; norm_num at hpi_lo hpi_hi
       exact ⟨by norm_num; linarith, by norm_num; linarith, by norm_num, by norm_num; linarith, by norm_num; linarith⟩
-    · have h1 : (hBoundsAt 2).1 = 287851471029 := rfl
-      have h2 : (hBoundsAt 2).2 = 287851471030 := rfl
-      have h3 : intDivFloor ((hBoundsAt 2).1 + (hBoundsAt 2).2) 2 = 287851471029 := rfl
+    · have h1 : (hBoundsAt 2).1 = 143925735514 := rfl
+      have h2 : (hBoundsAt 2).2 = 143925735515 := rfl
+      have h3 : intDivFloor ((hBoundsAt 2).1 + (hBoundsAt 2).2) 2 = 143925735514 := rfl
       rw [h3, h1, h2, S_REAL_eq]; norm_num at hpi_lo hpi_hi
       exact ⟨by norm_num; linarith, by norm_num; linarith, by norm_num, by norm_num; linarith, by norm_num; linarith⟩
-    · have h1 : (hBoundsAt 3).1 = 143925735514 := rfl
-      have h2 : (hBoundsAt 3).2 = 143925735515 := rfl
-      have h3 : intDivFloor ((hBoundsAt 3).1 + (hBoundsAt 3).2) 2 = 143925735514 := rfl
+    · have h1 : (hBoundsAt 3).1 = 71962867757 := rfl
+      have h2 : (hBoundsAt 3).2 = 71962867758 := rfl
+      have h3 : intDivFloor ((hBoundsAt 3).1 + (hBoundsAt 3).2) 2 = 71962867757 := rfl
       rw [h3, h1, h2, S_REAL_eq]; norm_num at hpi_lo hpi_hi
       exact ⟨by norm_num; linarith, by norm_num; linarith, by norm_num, by norm_num; linarith, by norm_num; linarith⟩
   have hh_le : h ≤ (hHi : ℝ) / S_REAL := hh_bds.2.1

@@ -18,7 +18,7 @@ private theorem exp_mul_I_taylor22_bound {θ : ℝ} (hθ : |θ| ≤ 8 / 5) :
     ‖Complex.exp ((θ : ℂ) * Complex.I) -
       (((∑ k ∈ Finset.range 11, (-1 : ℝ) ^ k * θ ^ (2 * k) / ((2 * k).factorial : ℝ) : ℝ) : ℂ) +
        ((∑ k ∈ Finset.range 11, (-1 : ℝ) ^ k * θ ^ (2 * k + 1) / ((2 * k + 1).factorial : ℝ) : ℝ) : ℂ) *
-         Complex.I)‖ ≤ 32 / S_REAL := by
+         Complex.I)‖ ≤ 1 / S_REAL := by
   have hnorm : ‖(θ : ℂ) * Complex.I‖ ≤ 8 / 5 := by
     rw [norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Real.norm_eq_abs]; exact hθ
   have hexp := Complex.exp_bound' (x := (θ : ℂ) * Complex.I) (n := 22)
@@ -43,16 +43,18 @@ private theorem exp_mul_I_taylor22_bound {θ : ℝ} (hθ : |θ| ≤ 8 / 5) :
   rw [← hsumEq]
   have hpow : ‖(θ : ℂ) * Complex.I‖ ^ 22 ≤ (8 / 5 : ℝ) ^ 22 :=
     pow_le_pow_left₀ (norm_nonneg _) hnorm 22
-  have hnum : (8 / 5 : ℝ) ^ 22 / ((22 : ℕ).factorial : ℝ) * 2 ≤ 32 / S_REAL := by
+  have hnum : (8 / 5 : ℝ) ^ 22 / ((22 : ℕ).factorial : ℝ) * 2 ≤ 1 / S_REAL := by
     rw [S_REAL_eq]; norm_num [Nat.factorial]
   calc ‖Complex.exp ((θ : ℂ) * Complex.I) - ∑ m ∈ Finset.range 22, ((θ : ℂ) * Complex.I) ^ m / (m.factorial : ℂ)‖
       ≤ ‖(θ : ℂ) * Complex.I‖ ^ 22 / ((22 : ℕ).factorial : ℝ) * 2 := hexp
     _ ≤ (8 / 5 : ℝ) ^ 22 / ((22 : ℕ).factorial : ℝ) * 2 := by
         nlinarith [div_le_div_of_nonneg_right hpow (show (0 : ℝ) ≤ ((22 : ℕ).factorial : ℝ) by positivity)]
-    _ ≤ 32 / S_REAL := hnum
+    _ ≤ 1 / S_REAL := hnum
 
-theorem sinCosSmall52_sound {θ : ℝ} {t : FpInterval} (ht : t.contains θ) (hθ : |θ| ≤ 8 / 5) :
-    (sinCosSmall52 t).1.contains (Real.cos θ) ∧ (sinCosSmall52 t).2.contains (Real.sin θ) := by
+theorem sinCosSmall52_tight_sound {θ : ℝ} {t : FpInterval} (ht : t.contains θ) (hθ : |θ| ≤ 8 / 5) :
+    let cs := sinCosSmall52 t
+    (⟨cs.1.lo + 31, cs.1.hi - 31⟩ : FpInterval).contains (Real.cos θ) ∧
+    (⟨cs.2.lo + 31, cs.2.hi - 31⟩ : FpInterval).contains (Real.sin θ) := by
   have hS := S_REAL_pos
   have ht2 : (t.mul t).contains (θ * θ) := FpInterval.mul_contains ht ht
   have hone : (FpInterval.point SCALE_INT).contains 1 := by
@@ -117,14 +119,14 @@ theorem sinCosSmall52_sound {θ : ℝ} {t : FpInterval} (ht : t.contains θ) (h�
     simpa only [trigHornerLoop, evalStrictIvl_eq, hval] using h10
   have hexpB := exp_mul_I_taylor22_bound hθ
   have hcosErr : |Real.cos θ - ∑ k ∈ Finset.range 11, (-1 : ℝ) ^ k * θ ^ (2 * k) / ((2 * k).factorial : ℝ)| ≤
-      32 / S_REAL := by
+      1 / S_REAL := by
     have h := le_trans (Complex.abs_re_le_norm _) hexpB
     rw [Complex.sub_re, Complex.exp_mul_I, Complex.add_re, Complex.cos_ofReal_re,
       Complex.mul_I_re, Complex.sin_ofReal_im, neg_zero, add_zero,
       Complex.add_re, Complex.ofReal_re, Complex.mul_I_re, Complex.ofReal_im, neg_zero, add_zero] at h
     exact h
   have hsinErr : |Real.sin θ - ∑ k ∈ Finset.range 11, (-1 : ℝ) ^ k * θ ^ (2 * k + 1) / ((2 * k + 1).factorial : ℝ)| ≤
-      32 / S_REAL := by
+      1 / S_REAL := by
     have h := le_trans (Complex.abs_im_le_norm _) hexpB
     rw [Complex.sub_im, Complex.exp_mul_I, Complex.add_im, Complex.cos_ofReal_im,
       Complex.mul_I_im, Complex.sin_ofReal_re, zero_add,
@@ -133,13 +135,25 @@ theorem sinCosSmall52_sound {θ : ℝ} {t : FpInterval} (ht : t.contains θ) (h�
   rcases abs_le.mp hcosErr with ⟨hc1, hc2⟩
   rcases abs_le.mp hsinErr with ⟨hs1, hs2⟩
   unfold sinCosSmall52; simp only [evalStrictIvl_eq]
+  have h31_32 : (31 : ℝ) / S_REAL - 32 / S_REAL = -(1 / S_REAL) := by ring
   constructor
   · refine ⟨?_, ?_⟩ <;> simp only [FpInterval.contains] at hcosHorner ⊢ <;> push_cast
-    · rw [sub_div]; linarith [hcosHorner.1]
-    · rw [add_div]; linarith [hcosHorner.2]
+    · rw [add_div, sub_div]; linarith [hcosHorner.1, h31_32]
+    · rw [sub_div, add_div]; linarith [hcosHorner.2, h31_32]
   · refine ⟨?_, ?_⟩ <;> simp only [FpInterval.contains] at hsinHorner ⊢ <;> push_cast
-    · rw [sub_div]; linarith [hsinHorner.1]
-    · rw [add_div]; linarith [hsinHorner.2]
+    · rw [add_div, sub_div]; linarith [hsinHorner.1, h31_32]
+    · rw [sub_div, add_div]; linarith [hsinHorner.2, h31_32]
+
+theorem sinCosSmall52_sound {θ : ℝ} {t : FpInterval} (ht : t.contains θ) (hθ : |θ| ≤ 8 / 5) :
+    (sinCosSmall52 t).1.contains (Real.cos θ) ∧ (sinCosSmall52 t).2.contains (Real.sin θ) := by
+  have hS := S_REAL_pos
+  rcases sinCosSmall52_tight_sound ht hθ with ⟨hc, hs⟩
+  unfold FpInterval.contains at hc hs ⊢
+  constructor <;> constructor <;> push_cast at hc hs ⊢
+  · rw [add_div] at hc; linarith [hc.1, show (0 : ℝ) ≤ 31 / S_REAL by positivity]
+  · rw [sub_div] at hc; linarith [hc.2, show (0 : ℝ) ≤ 31 / S_REAL by positivity]
+  · rw [add_div] at hs; linarith [hs.1, show (0 : ℝ) ≤ 31 / S_REAL by positivity]
+  · rw [sub_div] at hs; linarith [hs.2, show (0 : ℝ) ≤ 31 / S_REAL by positivity]
 
 
 noncomputable def cubicLog (x : ℝ) : ℝ := x - x ^ 2 / 2 + x ^ 3 / 3

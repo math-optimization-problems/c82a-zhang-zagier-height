@@ -2,16 +2,16 @@
 
 Lean 4.36.0 (`Mathlib v4.36.0`) formalizations of lower and upper bounds on the essential minimum $C_{82a}$ of the Zhang–Zagier height $h(\alpha) + h(1 - \alpha)$ ([`teorth/optimizationproblems` constant `82a`](https://teorth.github.io/optimizationproblems/constants/82a.html)):
 
-$$\frac{124916313}{500000000} = 0.2498326260 \le C_{82a} \le \frac{5037103}{20000000} = 0.25185515$$
+$$\frac{3122908}{12500000} = 0.2498326400 \le C_{82a} \le \frac{5037103}{20000000} = 0.25185515$$
 
-- The two repository bounds give an interval of width $0.002022524$, proved via Lean theorems on primitive irreducible integer polynomials $P \in \mathbb{Z}[X]$ with positive leading coefficient and positive degree. Both bounds are unreviewed.
+- The two repository bounds give an interval of width $0.002022510$, proved via Lean theorems on primitive irreducible integer polynomials $P \in \mathbb{Z}[X]$ with positive leading coefficient and positive degree. Both bounds are unreviewed.
 - See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for upstream polynomial provenance and third-party license attributions.
 
 ## Contents
 
 | Directory | Bound | Main Theorem | Comparator Config |
 | :--- | :--- | :--- | :--- |
-| [`lower-bound-lean/`](lower-bound-lean/) | $C_{82a} \ge 124916313/500000000 = 0.2498326260$ | `ZhangZagierC82a.zhang_zagier_essential_minimum_lower_bound` | `lower-bound-lean/comparator.json` |
+| [`lower-bound-lean/`](lower-bound-lean/) | $C_{82a} \ge 3122908/12500000 = 0.2498326400$ | `ZhangZagierC82a.zhang_zagier_essential_minimum_lower_bound` | `lower-bound-lean/comparator.json` |
 | [`upper-bound-lean/`](upper-bound-lean/) | $C_{82a} \le 5037103/20000000 = 0.25185515$ | `ZhangZagierC82aUB.zhang_zagier_essential_minimum_upper_bound` | `upper-bound-lean/comparator.json` |
 
 ## Building

@@ -2,15 +2,15 @@
 version: "v0.4"
 
 project:
-  name: "Lower Bound C_82a >= 124916313 / 500000000 on the Zhang-Zagier Height Essential Minimum"
+  name: "Lower Bound C_82a >= 3122908 / 12500000 on the Zhang-Zagier Height Essential Minimum"
   description: >-
-    Proves in Lean 4.36.0 that for every H < 124916313 / 500000000 =
-    0.2498326260 only finitely many primitive irreducible integer polynomials P
+    Proves in Lean 4.36.0 that for every H < 3122908 / 12500000 =
+    0.2498326400 only finitely many primitive irreducible integer polynomials P
     with positive leading coefficient and positive degree satisfy
-    zhangZagierHeight P <= H, implying C_82a >= 0.2498326260. Uses a K = 4095
+    zhangZagierHeight P <= H, implying C_82a >= 0.2498326400. Uses a K = 4095
     signed trigonometric measure with four previously known auxiliary
-    polynomials (budget 5102086836664296 / 10^16 < 1), verified with 52-bit
-    fixed-point arithmetic across 12,288 panels (32 shards).
+    polynomials (budget 5102148741942194 / 10^16 < 1), verified with 52-bit
+    fixed-point arithmetic across 24,576 panels (6 cosets, 128 shards).
   authors:
     - "G. Du"
   license: "CC-BY-NC-SA-4.0"
@@ -114,7 +114,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.24638084"
     relationship: "adapts"
     author_endorsement: "not-contacted"
-    note: "Candidate lower bound 999329/4000000 = 0.24983225* ([Son2026a], K = 1600). We adapt the same signed trigonometric measure framework on T union (1 - T) with auxiliary polynomials (no code or certificate parameters copied); reusing the general mathematical development of our v1 formalization, v2 supplies re-optimized K = 4095 Fourier coefficients, weights, updated certificate data, and the additional Lean 4.36.0 proofs for the higher-degree certificate."
+    note: "Candidate lower bound 999329/4000000 = 0.24983225* ([Son2026a], K = 1600). We adapt the same signed trigonometric measure framework on T union (1 - T) with auxiliary polynomials (no code or certificate parameters copied); v3 supplies re-optimized K = 4095 Fourier coefficients, weights, updated certificate data, and 6-coset (24,576-panel) Lean 4.36.0 verification."
   - title: "Lower bound C_82 >= 249832329/1000000000 = 0.249832329 via reoptimized K = 2000 Smyth trigonometric measure"
     authors:
       - "Alexander LaVerdi"
@@ -123,7 +123,7 @@ sources:
     location: "https://github.com/alexanderlvdi/verified-results/tree/fbfaaf3b7cd3bfb419db6e7885b531a00d528b8b/26-zhang-zagier-c82/lb"
     relationship: "adapts"
     author_endorsement: "not-contacted"
-    note: "Candidate lower bound 249832329/1000000000 = 0.249832329* ([LaV2026a], K = 2000). We adapt the same signed trigonometric measure framework on T union (1 - T) (no code or certificate parameters copied); reusing the general mathematical development of our v1 formalization, v2 supplies re-optimized K = 4095 Fourier coefficients, weights, updated certificate data, and the additional Lean 4.36.0 proofs for the higher-degree certificate."
+    note: "Candidate lower bound 249832329/1000000000 = 0.249832329* ([LaV2026a], K = 2000). We adapt the same signed trigonometric measure framework on T union (1 - T) (no code or certificate parameters copied); v3 supplies re-optimized K = 4095 Fourier coefficients, weights, updated certificate data, and 6-coset (24,576-panel) Lean 4.36.0 verification."
   - title: "Certified bounds for the Zhang-Zagier height essential minimum (124916307/500000000 <= C_82a <= 20149/80000)"
     authors:
       - "Sonny"
@@ -134,14 +134,23 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       Catalog label [Son2026j] (commit 990c674f): reports 124916307/500000000 =
-      0.249832614* (K = 4096, N = 196608, four auxiliary polynomials) and upper
-      bound 20149/80000 = 0.2518625*. The present rational lower bound is larger
-      by 6/500000000 = 1.20e-8.
+      0.249832614*. The present rational lower bound is larger by 2.60e-8.
+  - title: "Zhang-Zagier height lower bound 62458159/250000000 = 0.2498326360*"
+    authors:
+      - "Nakul Tiruviluamala"
+    type: "other"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Catalog label [Tir2026-82a]: reports 62458159/250000000 = 0.2498326360*.
+      The present rational lower bound 3122908/12500000 = 0.2498326400 is larger
+      by 4.00e-9.
 
 status:
   scope: >-
     Proves ZhangZagierC82a.zhang_zagier_essential_minimum_lower_bound in
-    Solution.lean (Challenge.lean retains one Comparator placeholder sorry).
+    Solution.lean (Challenge.lean imports only Mathlib and retains one
+    Comparator placeholder sorry).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -162,22 +171,28 @@ automation:
   methods:
     - method: "agent"
       prompting_notes: >-
-        Offline numerical optimization computed the K = 4095 Fourier
-        coefficients (stored in a 4,096-entry vector and evaluated per coset via
-        a zero-padded 8,192-point radix-2 DIF-FFT into twelve 4,096-entry
-        tables) and weights for the
-        four auxiliary polynomials outside Lean (search scripts not included).
-        The development depends on pinned Mathlib v4.36.0 (as recorded in
-        lake-manifest.json); no Lean code is imported from the cited prior
-        Zhang-Zagier developments. AI-assisted Lean 4.36.0 formalization
-        produced the resultant and Northcott proofs, potential-theory reduction,
-        52-bit integer fixed-point DIF-FFT and Block-32 soundness proofs, and
-        32-shard (12,288-panel) kernel check.
+        Automated tooling ran offline numerical optimization to compute the
+        K = 4095 Fourier coefficients (stored in a 4,096-entry vector and
+        evaluated across 6 cosets via depth-12 radix-2 FFTs into 24 lookup
+        modules) and auxiliary polynomial weights (search scripts not included),
+        and drafted the Lean 4.36.0 resultant/Northcott proofs, potential-theory
+        reduction, 52-bit integer fixed-point FFT and Block-32 soundness proofs,
+        tightened trigonometric seed bounds, and 128-shard (24,576-panel) kernel
+        check. G. Du set the target bound and formalization scope, verified the
+        upstream polynomial provenance (Tomar Table 1, Flammang family), reviewed
+        statement fidelity in Challenge.lean against constants/82a.md, audited the
+        sorry-free Solution closure and standard-axiom footprint, and checked the
+        final kernel verification results. No Lean code is imported from the cited
+        prior Zhang-Zagier developments; Mathlib is pinned to v4.36.0 in
+        lake-manifest.json.
 
 related_formalizations:
+  - id: "https://github.com/math-optimization-problems/c82a-zhang-zagier-height/tree/181c0a03f06518bfb7ca4c3dbcb0ea2b1bf76da0/lower-bound-lean"
+    relationship: "supersedes"
+    note: "Prior v2 formalization [Du2026-82a-LB-v2] (PALOMAR-2026-12-19-000251 v1; K = 4095, 3 cosets, 12,288 panels across 32 shards, C_82a >= 124916313/500000000 = 0.249832626). v3 doubles angular resolution to 6 cosets (24,576 panels across 128 shards), tightens the trigonometric seed error bounds, and re-optimizes the K = 4095 coefficients to reach 3122908/12500000 = 0.2498326400 (+1.40e-8)."
   - id: "https://github.com/math-optimization-problems/c82a-zhang-zagier-height/tree/a22a095ec80561eb12a1a899a1e9ac1b4d84938b/lower-bound-lean"
     relationship: "supersedes"
-    note: "Prior v1 formalization [Du2026-82a-LB] (catalogued at a22a095ec805; commit 477ae67 contains subsequent documentation revisions with the same proof; K = 2000, 6,144 panels, C_82a >= 99933/400000 = 0.2498325*)."
+    note: "Prior v1 formalization [Du2026-82a-LB] (K = 2000, 6,144 panels, C_82a >= 99933/400000 = 0.2498325*)."
   - id: "doi:10.5281/zenodo.24638084"
     relationship: "other"
     note: "Candidate lower bound [Son2026a] with accompanying Lean verification."
@@ -189,8 +204,8 @@ fidelity:
   divergences: >-
     The Lean theorem proves finiteness of normalized primitive irreducible
     integer polynomials P in Z[X] with positive leading coefficient, positive
-    degree, and zhangZagierHeight P <= H for every H < 124916313 / 500000000 =
-    0.2498326260. The identification with the usual Weil height h(alpha) +
+    degree, and zhangZagierHeight P <= H for every H < 3122908 / 12500000 =
+    0.2498326400. The identification with the usual Weil height h(alpha) +
     h(1 - alpha) and the passage to the essential minimum C_82a are explained
     in README.md using the standard minimal-polynomial height formula
     (Bombieri-Gubler, Ch. 1) and lie outside the Lean theorem.

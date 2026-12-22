@@ -12,16 +12,16 @@ public import ZhangZagierLB.BlockCertLit
 namespace ZhangZagierC82a
 
 
-def N_PANELS : Nat := 12288
-def N_IN : Nat := 4096
+def N_PANELS : Nat := 24576
+def N_IN : Nat := 8192
 
-def subRot0 : Int × Int := (4503599618171358, 287851470834)
-def subRot1 : Int × Int := (4503599625070711, 143925735490)
-def subRot2 : Int × Int := (4503599626795550, 71962867754)
+def subRot0 : Int × Int := (4503599625070711, 143925735490)
+def subRot1 : Int × Int := (4503599626795550, 71962867754)
+def subRot2 : Int × Int := (4503599627226759, 35981433878)
 
-theorem subRot0_eq : subRot0 = scMidPiFrac 1 49152 := by rfl
-theorem subRot1_eq : subRot1 = scMidPiFrac 1 98304 := by rfl
-theorem subRot2_eq : subRot2 = scMidPiFrac 1 196608 := by rfl
+theorem subRot0_eq : subRot0 = scMidPiFrac 1 98304 := by rfl
+theorem subRot1_eq : subRot1 = scMidPiFrac 1 196608 := by rfl
+theorem subRot2_eq : subRot2 = scMidPiFrac 1 393216 := by rfl
 
 def subRot (depth : Nat) : Int × Int :=
   match depth with
@@ -29,12 +29,12 @@ def subRot (depth : Nat) : Int × Int :=
   | 1 => subRot1
   | _ => subRot2
 
-def p1AtPi52 : Int := (-84797927121797)
-def f4AtPiScaled : Int := (-161657319722814455826)
-def f2At0Sum : Int := (-114046365372050)
-def f2AtPiSum : Int := 158987451222718
-def f2AtP3Sum : Int := (-67581437555285)
-def f1AtP3Raw : Int := 125313348129744
+def p1AtPi52 : Int := (-84857113641130)
+def f4AtPiScaled : Int := (-161764397191213033430)
+def f2At0Sum : Int := (-114119626757060)
+def f2AtPiSum : Int := 159096366133846
+def f2AtP3Sum : Int := (-67625945771612)
+def f1AtP3Raw : Int := 125386734917182
 
 theorem p1AtPi52_eq :
     p1AtPi52 = DyadicVec.sumIdxInt (fun m v => if (m + 1) % 2 == 1 then -v else v) 12 0 aVal52Vec := by rfl
@@ -64,18 +64,18 @@ def d1Node (j : Nat) : Int := if j == N_PANELS then 0 else -fftD1Lookup j
 def f3Node (j : Nat) : Int := if j == N_PANELS then 0 else -2 * fftF3Lookup j
 def f4Node (j : Nat) : Int := if j == N_PANELS then f4AtPiScaled else 2 * fftF4Lookup j
 
-def a0Lo52 : Int := 390656913412902
-def a0Hi52 : Int := 390656913412903
-def oneMinusA0Lo52 : Int := 4112942713957593
-def oneMinusA0Hi52 : Int := 4112942713957594
-def hLo52 : Int := 1151405884119
-def hHi52 : Int := 1151405884120
-def hMid52 : Int := 1151405884119
+def a0Lo52 : Int := 390912447655759
+def a0Hi52 : Int := 390912447655760
+def oneMinusA0Lo52 : Int := 4112687179714736
+def oneMinusA0Hi52 : Int := 4112687179714737
+def hLo52 : Int := 575702942059
+def hHi52 : Int := 575702942060
+def hMid52 : Int := 575702942059
 def piIvl : FpInterval := ⟨piLo52, piHi52⟩
 def pi2Ivl : FpInterval := ⟨44448746703040239, 44448746703040246⟩
 def pi3Ivl : FpInterval := ⟨139639856103544752, 139639856103544785⟩
-def facH2Ivl : FpInterval := ⟨11214275663373187879, 11214275663373189646⟩
-def facH3Ivl : FpInterval := ⟨131590280357387290196910, 131590280357387321294618⟩
+def facH2Ivl : FpInterval := ⟨22428551326746375758, 22428551326746379291⟩
+def facH3Ivl : FpInterval := ⟨526361121429549160787643, 526361121429549285178470⟩
 
 theorem a0Ivl_eq : a0Lo52 = intDivFloor (certA0Num * SCALE_INT) certDenom ∧
     a0Hi52 = intDivCeil (certA0Num * SCALE_INT) certDenom ∧
@@ -92,12 +92,12 @@ theorem hPiConsts_eq :
                 intDivCeil (6 * Int.ofNat N_PANELS * Int.ofNat N_PANELS * SCALE_INT * SCALE_INT) pi3Ivl.lo.toNat⟩ := by
   exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-def F3_ERR_SC : Int := 1000000000
-def F4_ERR_SC : Int := 1000000000
-def E_LO_52 : Int := 844484710
+def F3_ERR_SC : Int := 62000000
+def F4_ERR_SC : Int := 59000000
+def E_LO_52 : Int := 6658852381
 def AV_THRESH : Int := 9007199254740
-def REM_IN_52 : Int := 32254173
-def REM_OUT_52 : Int := 32630520
+def REM_IN_52 : Int := 7429191
+def REM_OUT_52 : Int := 7693498
 
 
 def pow2SquaresStrictAux : Nat → Int → Int → List (Int × Int) → List (Int × Int)

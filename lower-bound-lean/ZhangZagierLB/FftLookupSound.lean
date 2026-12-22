@@ -136,12 +136,12 @@ theorem generic_coset_fft_sound (cVec : DyadicVec Int 12) (b : ℕ → ℝ) (L1 
     (hL1 : ∑ k ∈ Finset.Icc 1 4095, |b k| ≤ L1)
     (hc_approx : ∀ k, 1 ≤ k → k ≤ 4095 → |((DyadicVec.get 12 cVec (k - 1) : Int) : ℝ) / S_REAL - b k| ≤ 1 / S_REAL)
     (hc_zero : ∀ k, 4096 ≤ k → k < 4096 → DyadicVec.get 12 cVec (k - 1) = 0)
-    (r : Nat) (hr : r < 3) (q : Nat) (_hq : q < 4096) :
-    let t : ℝ := ((3 * q + r : Nat) : ℝ) * π / 12288
+    (r : Nat) (hr : r < 6) (q : Nat) (_hq : q < 4096) :
+    let t : ℝ := ((6 * q + r : Nat) : ℝ) * π / 24576
     ‖toC (DyadicVec.getRev 13 (radix2FftDIF 13 fftTws13 (buildCosetInput r cVec)) q) -
       ∑ k ∈ Finset.Icc 1 4095, (b k : ℂ) * Complex.exp (((k : ℝ) * t : ℝ) * Complex.I)‖ ≤
-      (1 + 1441 / S_REAL) ^ 13 * 13 * (8192 * (2 / S_REAL) + (1441 / S_REAL) * (L1 * (1 + 1441 / S_REAL) + 4095 * (4 / S_REAL))) +
-      L1 * (1441 / S_REAL) + 4095 * (4 / S_REAL) := by
+      (1 + 109 / S_REAL) ^ 13 * 13 * (8192 * (2 / S_REAL) + (109 / S_REAL) * (L1 * (1 + 109 / S_REAL) + 4095 * (4 / S_REAL))) +
+      L1 * (109 / S_REAL) + 4095 * (4 / S_REAL) := by
   intro t
   have hS := S_REAL_pos
   set ζ : ℂ := Complex.exp (((π / 4096 : ℝ) : ℂ) * Complex.I)
@@ -150,7 +150,7 @@ theorem generic_coset_fft_sound (cVec : DyadicVec Int 12) (b : ℕ → ℝ) (L1 
     right; dsimp only [ζ]; rw [exp_nat_mul_I]
     have hpi : (((2 ^ (13 - 1) : Nat) : ℝ) * (π / 4096) : ℝ) = π := by push_cast; ring
     rw [hpi, Complex.exp_mul_I]; simp
-  have hfft := radix2FftDIF_sound 13 ζ fftTws13 (buildCosetInput r cVec) (1441 / S_REAL)
+  have hfft := radix2FftDIF_sound 13 ζ fftTws13 (buildCosetInput r cVec) (109 / S_REAL)
     (by positivity) hζ_norm hζ_prim fftTws13_sound q
   have hget_hi : ∀ k, 4096 ≤ k → k < 8192 → DyadicVec.get 13 (buildCosetInput r cVec) k = (0, 0) := by
     intro k hk1 hk2
@@ -161,8 +161,8 @@ theorem generic_coset_fft_sound (cVec : DyadicVec Int 12) (b : ℕ → ℝ) (L1 
     intro k hk; unfold buildCosetInput; exact DyadicVec.get_pair_left 12 _ _ hk
   have hleft_err : ∀ k, 1 ≤ k → k ≤ 4095 →
       ‖toC (DyadicVec.get 12 (buildCosetLeft r cVec) k) -
-        (b k : ℂ) * Complex.exp ((((2 * r * k : Nat) : ℝ) * π / 24576 : ℝ) * Complex.I)‖ ≤
-        |b k| * (1441 / S_REAL) + 4 / S_REAL := by
+        (b k : ℂ) * Complex.exp ((((2 * r * k : Nat) : ℝ) * π / 49152 : ℝ) * Complex.I)‖ ≤
+        |b k| * (109 / S_REAL) + 4 / S_REAL := by
     intro k hk1 hk2
     have hk4096 : k < 4096 := by omega
     have hsh_get : DyadicVec.get 12 (shiftRight1Vec cVec 12 0) k = DyadicVec.get 12 cVec (k - 1) := by
@@ -173,12 +173,12 @@ theorem generic_coset_fft_sound (cVec : DyadicVec Int 12) (b : ℕ → ℝ) (L1 
     by_cases hr0 : r = 0
     · subst hr0
       simp only [beq_self_eq_true, ↓reduceIte, embedRealVec_get 12 _ k hk4096, hsh_get]
-      have hexp0 : Complex.exp ((((2 * 0 * k : Nat) : ℝ) * π / 24576 : ℝ) * Complex.I) = 1 := by simp
+      have hexp0 : Complex.exp ((((2 * 0 * k : Nat) : ℝ) * π / 49152 : ℝ) * Complex.I) = 1 := by simp
       rw [hexp0, mul_one]
       have hdiff : toC (ck, 0) - (b k : ℂ) = (((ck : ℝ) / S_REAL - b k : ℝ) : ℂ) := by
         apply Complex.ext <;> simp [toC]
       rw [hdiff, Complex.norm_real, Real.norm_eq_abs]
-      have hnn : 0 ≤ |b k| * (1441 / S_REAL) := by positivity
+      have hnn : 0 ≤ |b k| * (109 / S_REAL) := by positivity
       have h14 : 1 / S_REAL ≤ 4 / S_REAL := by rw [S_REAL_eq]; norm_num
       linarith
     · have hrf : (r == 0) = false := beq_false_of_ne hr0
@@ -186,9 +186,9 @@ theorem generic_coset_fft_sound (cVec : DyadicVec Int 12) (b : ℕ → ℝ) (L1 
       have hcm := cosetModVec_sound r (by omega)
       rw [scaleByModVec_get 12 _ _ k hk4096, hsh_get]
       set mp := DyadicVec.get 12 (cosetModVec r) k
-      set wT : ℂ := Complex.exp ((((2 * r * k : Nat) : ℝ) * π / 24576 : ℝ) * Complex.I)
+      set wT : ℂ := Complex.exp ((((2 * r * k : Nat) : ℝ) * π / 49152 : ℝ) * Complex.I)
       have hwT_norm : ‖wT‖ = 1 := Complex.norm_exp_ofReal_mul_I _
-      have hmp_err : ‖toC mp - wT‖ ≤ 1441 / S_REAL := hcm k hk4096
+      have hmp_err : ‖toC mp - wT‖ ≤ 109 / S_REAL := hcm k hk4096
       by_cases hck0 : ck = 0
       · have hzb : (ck == 0) = true := by simp [hck0]
         rw [hzb]; simp only [↓reduceIte]
@@ -196,7 +196,7 @@ theorem generic_coset_fft_sound (cVec : DyadicVec Int 12) (b : ℕ → ℝ) (L1 
           rw [hck0] at hck_err; simpa using hck_err
         have h0 : toC (0, 0) = 0 := by apply Complex.ext <;> simp [toC]
         rw [h0, zero_sub, norm_neg, norm_mul, Complex.norm_real, Real.norm_eq_abs, hwT_norm, mul_one]
-        have hnn : 0 ≤ |b k| * (1441 / S_REAL) := by positivity
+        have hnn : 0 ≤ |b k| * (109 / S_REAL) := by positivity
         have h14 : 1 / S_REAL ≤ 4 / S_REAL := by rw [S_REAL_eq]; norm_num
         linarith
       · have hzb : (ck == 0) = false := beq_false_of_ne hck0
@@ -225,7 +225,7 @@ theorem generic_coset_fft_sound (cVec : DyadicVec Int 12) (b : ℕ → ℝ) (L1 
                     Complex.ofReal_re, Complex.ofReal_im, toC_re, toC_im, zero_mul, sub_zero, add_zero]
                   exact add_le_add (hmf ck mp.1) (hmf ck mp.2)
             _ = 2 / S_REAL := by ring
-        have hmp_norm : ‖toC mp‖ ≤ 1 + 1441 / S_REAL := by
+        have hmp_norm : ‖toC mp‖ ≤ 1 + 109 / S_REAL := by
           have := norm_add_le (toC mp - wT) wT
           rw [sub_add_cancel, hwT_norm] at this; linarith
         have htri : toC (fpMulLo ck mp.1, fpMulLo ck mp.2) - (b k : ℂ) * wT =
@@ -233,13 +233,13 @@ theorem generic_coset_fft_sound (cVec : DyadicVec Int 12) (b : ℕ → ℝ) (L1 
             ((((ck : ℝ) / S_REAL - b k : ℝ) : ℂ) * toC mp) +
             (b k : ℂ) * (toC mp - wT) := by push_cast; ring
         rw [htri]
-        have h1 : ‖((((ck : ℝ) / S_REAL - b k : ℝ) : ℂ) * toC mp)‖ ≤ (1 / S_REAL) * (1 + 1441 / S_REAL) := by
+        have h1 : ‖((((ck : ℝ) / S_REAL - b k : ℝ) : ℂ) * toC mp)‖ ≤ (1 / S_REAL) * (1 + 109 / S_REAL) := by
           rw [norm_mul, Complex.norm_real, Real.norm_eq_abs]
           exact mul_le_mul hck_err hmp_norm (norm_nonneg _) (by positivity)
-        have h2 : ‖(b k : ℂ) * (toC mp - wT)‖ ≤ |b k| * (1441 / S_REAL) := by
+        have h2 : ‖(b k : ℂ) * (toC mp - wT)‖ ≤ |b k| * (109 / S_REAL) := by
           rw [norm_mul, Complex.norm_real, Real.norm_eq_abs]
           exact mul_le_mul_of_nonneg_left hmp_err (abs_nonneg _)
-        have h12 : (1 / S_REAL) * (1 + 1441 / S_REAL) ≤ 2 / S_REAL := by rw [S_REAL_eq]; norm_num
+        have h12 : (1 / S_REAL) * (1 + 109 / S_REAL) ≤ 2 / S_REAL := by rw [S_REAL_eq]; norm_num
         have h24 : 2 / S_REAL + 2 / S_REAL = 4 / S_REAL := by ring
         have ha := norm_add_le
           ((toC (fpMulLo ck mp.1, fpMulLo ck mp.2) - (((ck : ℝ) / S_REAL : ℝ) : ℂ) * toC mp) +
@@ -275,7 +275,7 @@ theorem generic_coset_fft_sound (cVec : DyadicVec Int 12) (b : ℕ → ℝ) (L1 
     rw [h0]; simp [toC]
   have hdft_sub : ‖exactDFT 13 ζ (buildCosetInput r cVec) q -
       ∑ k ∈ Finset.Icc 1 4095, (b k : ℂ) * Complex.exp (((k : ℝ) * t : ℝ) * Complex.I)‖ ≤
-      L1 * (1441 / S_REAL) + 4095 * (4 / S_REAL) := by
+      L1 * (109 / S_REAL) + 4095 * (4 / S_REAL) := by
     unfold exactDFT
     rw [hsplit_dft, ← Finset.sum_sub_distrib]
     calc
@@ -283,13 +283,13 @@ theorem generic_coset_fft_sound (cVec : DyadicVec Int 12) (b : ℕ → ℝ) (L1 
           (b k : ℂ) * Complex.exp (((k : ℝ) * t : ℝ) * Complex.I))‖
         ≤ ∑ k ∈ Finset.Icc 1 4095, ‖toC (DyadicVec.get 13 (buildCosetInput r cVec) k) * ζ ^ (k * q) -
             (b k : ℂ) * Complex.exp (((k : ℝ) * t : ℝ) * Complex.I)‖ := norm_sum_le _ _
-      _ ≤ ∑ k ∈ Finset.Icc 1 4095, (|b k| * (1441 / S_REAL) + 4 / S_REAL) := by
+      _ ≤ ∑ k ∈ Finset.Icc 1 4095, (|b k| * (109 / S_REAL) + 4 / S_REAL) := by
           refine Finset.sum_le_sum (fun k hk => ?_)
           have hkm := Finset.mem_Icc.mp hk
           rw [hget_lo k (by omega)]
           have hexp_eq : Complex.exp (((k : ℝ) * t : ℝ) * Complex.I) =
-              Complex.exp ((((2 * r * k : Nat) : ℝ) * π / 24576 : ℝ) * Complex.I) * ζ ^ (k * q) := by
-            have hang : (k : ℝ) * t = ((2 * r * k : Nat) : ℝ) * π / 24576 + ((k * q : Nat) : ℝ) * (π / 4096) := by
+              Complex.exp ((((2 * r * k : Nat) : ℝ) * π / 49152 : ℝ) * Complex.I) * ζ ^ (k * q) := by
+            have hang : (k : ℝ) * t = ((2 * r * k : Nat) : ℝ) * π / 49152 + ((k * q : Nat) : ℝ) * (π / 4096) := by
               dsimp only [t]; push_cast; ring
             rw [hang, Complex.ofReal_add, add_mul, Complex.exp_add]
             have hzq : ζ ^ (k * q) = Complex.exp ((((k * q : Nat) : ℝ) * (π / 4096) : ℝ) * Complex.I) := by
@@ -297,12 +297,12 @@ theorem generic_coset_fft_sound (cVec : DyadicVec Int 12) (b : ℕ → ℝ) (L1 
             rw [hzq]
           rw [hexp_eq, ← mul_assoc, ← sub_mul, norm_mul, norm_pow, hζ_norm, one_pow, mul_one]
           exact hleft_err k hkm.1 hkm.2
-      _ ≤ L1 * (1441 / S_REAL) + 4095 * (4 / S_REAL) := by
+      _ ≤ L1 * (109 / S_REAL) + 4095 * (4 / S_REAL) := by
           rw [Finset.sum_add_distrib, ← Finset.sum_mul, Finset.sum_const, Nat.card_Icc, nsmul_eq_mul]
           norm_num
           exact mul_le_mul_of_nonneg_right hL1 (by positivity)
   have hBin_le : ∑ k ∈ Finset.range (2 ^ 13), ‖toC (DyadicVec.get 13 (buildCosetInput r cVec) k)‖ ≤
-      L1 * (1 + 1441 / S_REAL) + 4095 * (4 / S_REAL) := by
+      L1 * (1 + 109 / S_REAL) + 4095 * (4 / S_REAL) := by
     have hsplit' : ∑ k ∈ Finset.range (2 ^ 13), ‖toC (DyadicVec.get 13 (buildCosetInput r cVec) k)‖ =
         ∑ k ∈ Finset.Icc 1 4095, ‖toC (DyadicVec.get 13 (buildCosetInput r cVec) k)‖ := by
       symm
@@ -313,29 +313,29 @@ theorem generic_coset_fft_sound (cVec : DyadicVec Int 12) (b : ℕ → ℝ) (L1 
     rw [hsplit']
     calc
       ∑ k ∈ Finset.Icc 1 4095, ‖toC (DyadicVec.get 13 (buildCosetInput r cVec) k)‖
-        ≤ ∑ k ∈ Finset.Icc 1 4095, (|b k| * (1 + 1441 / S_REAL) + 4 / S_REAL) := by
+        ≤ ∑ k ∈ Finset.Icc 1 4095, (|b k| * (1 + 109 / S_REAL) + 4 / S_REAL) := by
           refine Finset.sum_le_sum (fun k hk => ?_)
           have hkm := Finset.mem_Icc.mp hk
           rw [hget_lo k (by omega)]
           have he := hleft_err k hkm.1 hkm.2
           have htri := norm_add_le
             (toC (DyadicVec.get 12 (buildCosetLeft r cVec) k) -
-              (b k : ℂ) * Complex.exp ((((2 * r * k : Nat) : ℝ) * π / 24576 : ℝ) * Complex.I))
-            ((b k : ℂ) * Complex.exp ((((2 * r * k : Nat) : ℝ) * π / 24576 : ℝ) * Complex.I))
+              (b k : ℂ) * Complex.exp ((((2 * r * k : Nat) : ℝ) * π / 49152 : ℝ) * Complex.I))
+            ((b k : ℂ) * Complex.exp ((((2 * r * k : Nat) : ℝ) * π / 49152 : ℝ) * Complex.I))
           rw [sub_add_cancel, norm_mul, Complex.norm_real, Real.norm_eq_abs,
               Complex.norm_exp_ofReal_mul_I, mul_one] at htri
           linarith
-      _ ≤ L1 * (1 + 1441 / S_REAL) + 4095 * (4 / S_REAL) := by
+      _ ≤ L1 * (1 + 109 / S_REAL) + 4095 * (4 / S_REAL) := by
           rw [Finset.sum_add_distrib, ← Finset.sum_mul, Finset.sum_const, Nat.card_Icc, nsmul_eq_mul]
           norm_num
           exact mul_le_mul_of_nonneg_right hL1 (by positivity)
   have hfft_le : ‖toC (DyadicVec.getRev 13 (radix2FftDIF 13 fftTws13 (buildCosetInput r cVec)) q) -
       exactDFT 13 ζ (buildCosetInput r cVec) q‖ ≤
-      (1 + 1441 / S_REAL) ^ 13 * 13 * (8192 * (2 / S_REAL) + (1441 / S_REAL) * (L1 * (1 + 1441 / S_REAL) + 4095 * (4 / S_REAL))) := by
-    have hmul := mul_le_mul_of_nonneg_left hBin_le (show (0 : ℝ) ≤ 1441 / S_REAL by positivity)
-    have hfac : 0 ≤ (1 + 1441 / S_REAL) ^ 13 * (13 : ℝ) := by positivity
-    have h2 : (1 + 1441 / S_REAL) ^ 13 * ((13 : Nat) : ℝ) * ((2 : ℝ) ^ 13 * (2 / S_REAL) + (1441 / S_REAL) * ∑ k ∈ Finset.range (2 ^ 13), ‖toC (DyadicVec.get 13 (buildCosetInput r cVec) k)‖) ≤
-        (1 + 1441 / S_REAL) ^ 13 * 13 * (8192 * (2 / S_REAL) + (1441 / S_REAL) * (L1 * (1 + 1441 / S_REAL) + 4095 * (4 / S_REAL))) := by
+      (1 + 109 / S_REAL) ^ 13 * 13 * (8192 * (2 / S_REAL) + (109 / S_REAL) * (L1 * (1 + 109 / S_REAL) + 4095 * (4 / S_REAL))) := by
+    have hmul := mul_le_mul_of_nonneg_left hBin_le (show (0 : ℝ) ≤ 109 / S_REAL by positivity)
+    have hfac : 0 ≤ (1 + 109 / S_REAL) ^ 13 * (13 : ℝ) := by positivity
+    have h2 : (1 + 109 / S_REAL) ^ 13 * ((13 : Nat) : ℝ) * ((2 : ℝ) ^ 13 * (2 / S_REAL) + (109 / S_REAL) * ∑ k ∈ Finset.range (2 ^ 13), ‖toC (DyadicVec.get 13 (buildCosetInput r cVec) k)‖) ≤
+        (1 + 109 / S_REAL) ^ 13 * 13 * (8192 * (2 / S_REAL) + (109 / S_REAL) * (L1 * (1 + 109 / S_REAL) + 4095 * (4 / S_REAL))) := by
       norm_num
       exact mul_le_mul_of_nonneg_left (by linarith) hfac
     exact le_trans hfft h2

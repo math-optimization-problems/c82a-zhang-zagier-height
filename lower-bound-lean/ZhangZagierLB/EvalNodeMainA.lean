@@ -377,8 +377,8 @@ private theorem in_p2d_sound {t : ℝ} (ht0 : 0 ≤ t) (ht3 : t ≤ π / 3)
     rw [Complex.sub_re, toC_re, hprod_eq]
   rw [← hre]; refine le_trans (Complex.abs_re_le_norm _) ?_; rw [hdecomp]; linarith only [ha, hb, hcm, ht2, ht3, htot]
 
-theorem evalNode_in_sound (j : Nat) (hj : j ≤ 4096) :
-    let t : ℝ := (j : ℝ) * π / 12288
+theorem evalNode_in_sound (j : Nat) (hj : j ≤ 8192) :
+    let t : ℝ := (j : ℝ) * π / 24576
     let n := evalNode false j
     |(n.gv : ℝ) / S_REAL - (p1Cos certA 4095 t + p2In certA 4095 t + (E_LO_52 : ℝ) / S_REAL)| ≤ 523000 / S_REAL ∧
     |(n.gd : ℝ) / S_REAL - (p1CosD1 certA 4095 t + p2InD1 certA 4095 t)| ≤ 5630000 / S_REAL ∧
@@ -389,11 +389,11 @@ theorem evalNode_in_sound (j : Nat) (hj : j ≤ 4096) :
   have ht0 : 0 ≤ t := by dsimp only [t]; positivity
   have ht3 : t ≤ π / 3 := by
     dsimp only [t]
-    have hjR : (j : ℝ) ≤ 4096 := by exact_mod_cast hj
+    have hjR : (j : ℝ) ≤ 8192 := by exact_mod_cast hj
     nlinarith [Real.pi_pos]
   set z : ℂ := circleMap 0 1 t
   set u : ℂ := 1 - z
-  have hz_eq : Complex.exp ((((2 * j : Nat) : ℝ) * π / 24576 : ℝ) * Complex.I) = z := by
+  have hz_eq : Complex.exp ((((2 * j : Nat) : ℝ) * π / 49152 : ℝ) * Complex.I) = z := by
     simp only [z, t, circleMap, zero_add, Complex.ofReal_one, one_mul]; push_cast; ring_nf
   have hz_err : ‖toC (expHalfStep (2 * j)) - z‖ ≤ 1572 / S_REAL := by
     rw [← hz_eq]; exact expHalfStep_sound (2 * j) (by omega)

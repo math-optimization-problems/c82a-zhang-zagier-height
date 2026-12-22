@@ -30,32 +30,32 @@ private theorem checkOnePanelAux_eq_true (checkP : Nat → Int → Int → Int �
     exact ⟨rfl, hok⟩
 
 private theorem panel_rem_budget (isOut : Bool) {j : Nat} {t : ℝ} {n0 n1 : NodeVals}
-    (hj : if isOut then 4096 ≤ j ∧ j < 12288 else j < 4096)
-    (ht : t ∈ Set.Icc ((j : ℝ) * π / 12288) (((j + 1 : Nat) : ℝ) * π / 12288))
-    (hh_ub : π / 12288 ≤ 1 / 3900)
-    (hpert : |hermiteCubic ((j : ℝ) * π / 12288) (((j + 1 : Nat) : ℝ) * π / 12288)
+    (hj : if isOut then 8192 ≤ j ∧ j < 24576 else j < 8192)
+    (ht : t ∈ Set.Icc ((j : ℝ) * π / 24576) (((j + 1 : Nat) : ℝ) * π / 24576))
+    (hh_ub : π / 24576 ≤ 1 / 7800)
+    (hpert : |hermiteCubic ((j : ℝ) * π / 24576) (((j + 1 : Nat) : ℝ) * π / 24576)
         ((n0.gv : ℝ) / S_REAL) ((n1.gv : ℝ) / S_REAL) ((n0.gd : ℝ) / S_REAL) ((n1.gd : ℝ) / S_REAL) t -
-        hermiteCubic ((j : ℝ) * π / 12288) (((j + 1 : Nat) : ℝ) * π / 12288)
-        (panelG isOut ((j : ℝ) * π / 12288)) (panelG isOut (((j + 1 : Nat) : ℝ) * π / 12288))
-        (panelGD1 isOut ((j : ℝ) * π / 12288)) (panelGD1 isOut (((j + 1 : Nat) : ℝ) * π / 12288)) t| ≤
-      (if isOut then 769000 else 523000) / S_REAL + (π / 12288 / 4) * ((if isOut then 8994000 else 5630000) / S_REAL)) :
-    hermiteCubic ((j : ℝ) * π / 12288) (((j + 1 : Nat) : ℝ) * π / 12288)
+        hermiteCubic ((j : ℝ) * π / 24576) (((j + 1 : Nat) : ℝ) * π / 24576)
+        (panelG isOut ((j : ℝ) * π / 24576)) (panelG isOut (((j + 1 : Nat) : ℝ) * π / 24576))
+        (panelGD1 isOut ((j : ℝ) * π / 24576)) (panelGD1 isOut (((j + 1 : Nat) : ℝ) * π / 24576)) t| ≤
+      (if isOut then 769000 else 523000) / S_REAL + (π / 24576 / 4) * ((if isOut then 8994000 else 5630000) / S_REAL)) :
+    hermiteCubic ((j : ℝ) * π / 24576) (((j + 1 : Nat) : ℝ) * π / 24576)
       ((n0.gv : ℝ) / S_REAL) ((n1.gv : ℝ) / S_REAL) ((n0.gd : ℝ) / S_REAL) ((n1.gd : ℝ) / S_REAL) t -
       panelG isOut t + 20 / S_REAL ≤ ((if isOut then REM_OUT_52 else REM_IN_52 : Int) : ℝ) / S_REAL := by
   have hS := S_REAL_pos
-  set x0 : ℝ := (j : ℝ) * π / 12288
-  set x1 : ℝ := ((j + 1 : Nat) : ℝ) * π / 12288
-  set h : ℝ := π / 12288
+  set x0 : ℝ := (j : ℝ) * π / 24576
+  set x1 : ℝ := ((j + 1 : Nat) : ℝ) * π / 24576
+  set h : ℝ := π / 24576
   have hdx : x1 - x0 = h := by dsimp only [x0, x1, h]; push_cast; ring
   have h01 : x0 < x1 := by rw [← sub_pos, hdx]; dsimp only [h]; positivity
   have hpi_hi : π ≤ (piHi52 : ℝ) / S_REAL := pi_mem_52.2.le
-  have h4 : h ^ 4 ≤ ((piHi52 : ℝ) / S_REAL / 12288) ^ 4 :=
+  have h4 : h ^ 4 ≤ ((piHi52 : ℝ) / S_REAL / 24576) ^ 4 :=
     pow_le_pow_left₀ (by positivity) (div_le_div_of_nonneg_right hpi_hi (by norm_num)) 4
   cases isOut with
   | false =>
     simp only [Bool.false_eq_true, ↓reduceIte] at hj hpert ⊢
     have hx0_nn : 0 ≤ x0 := by dsimp only [x0]; positivity
-    have hj1 : ((j + 1 : Nat) : ℝ) ≤ 4096 := by exact_mod_cast (show j + 1 ≤ 4096 by omega)
+    have hj1 : ((j + 1 : Nat) : ℝ) ≤ 8192 := by exact_mod_cast (show j + 1 ≤ 8192 by omega)
     have hx1_le : x1 ≤ π / 3 := by dsimp only [x1]; nlinarith [Real.pi_pos]
     have hp1e := p1Cos_hermite_err certA 4095 h01 ht.1 ht.2
     have hp2e := p2In_hermite_err certA 4095 hx0_nn h01 hx1_le ht.1 ht.2
@@ -75,22 +75,22 @@ private theorem panel_rem_budget (isOut : Bool) {j : Nat} {t : ℝ} {n0 n1 : Nod
           (p2In certA 4095 t - hermiteCubic x0 x1 (p2In certA 4095 x0) (p2In certA 4095 x1) (p2InD1 certA 4095 x0) (p2InD1 certA 4095 x1) t) by ring]
       rw [hdx, m4_cert_bounds.1] at hp1e hp2e
       exact le_trans (abs_add_le _ _) (by linarith only [hp1e, hp2e])
-    have hnum : 2 * ((m4P1Int : ℝ) / (certDenom : ℝ)) * ((piHi52 : ℝ) / S_REAL / 12288) ^ 4 / 384 +
-        (523000 / S_REAL + (1 / 3900 / 4) * (5630000 / S_REAL)) + 20 / S_REAL ≤ (REM_IN_52 : ℝ) / S_REAL := by
+    have hnum : 2 * ((m4P1Int : ℝ) / (certDenom : ℝ)) * ((piHi52 : ℝ) / S_REAL / 24576) ^ 4 / 384 +
+        (523000 / S_REAL + (1 / 7800 / 4) * (5630000 / S_REAL)) + 20 / S_REAL ≤ (REM_IN_52 : ℝ) / S_REAL := by
       unfold m4P1Int certDenom piHi52 REM_IN_52; rw [S_REAL_eq]; norm_num
     have hm4_nn : 0 ≤ 2 * ((m4P1Int : ℝ) / (certDenom : ℝ)) / 384 := by unfold m4P1Int certDenom; positivity
     have h4mul : 2 * ((m4P1Int : ℝ) / (certDenom : ℝ)) * h ^ 4 / 384 ≤
-        2 * ((m4P1Int : ℝ) / (certDenom : ℝ)) * ((piHi52 : ℝ) / S_REAL / 12288) ^ 4 / 384 := by
+        2 * ((m4P1Int : ℝ) / (certDenom : ℝ)) * ((piHi52 : ℝ) / S_REAL / 24576) ^ 4 / 384 := by
       have hm := mul_le_mul_of_nonneg_left h4 hm4_nn
       linarith only [hm]
     have h1' := (abs_le.mp hpert).2
-    have h2' : h / 4 * (5630000 / S_REAL) ≤ (1 / 3900 / 4) * (5630000 / S_REAL) :=
+    have h2' : h / 4 * (5630000 / S_REAL) ≤ (1 / 7800 / 4) * (5630000 / S_REAL) :=
       mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right hh_ub (by norm_num)) (by positivity)
     linarith only [h1', h2', (abs_le.mp hherm_err).1, h4mul, hnum]
   | true =>
     simp only [↓reduceIte] at hj hpert ⊢
-    have hj0 : (4096 : ℝ) ≤ (j : ℝ) := by exact_mod_cast hj.1
-    have hj1 : ((j + 1 : Nat) : ℝ) ≤ 12288 := by exact_mod_cast (show j + 1 ≤ 12288 by omega)
+    have hj0 : (8192 : ℝ) ≤ (j : ℝ) := by exact_mod_cast hj.1
+    have hj1 : ((j + 1 : Nat) : ℝ) ≤ 24576 := by exact_mod_cast (show j + 1 ≤ 24576 by omega)
     have hx0_ge : π / 3 ≤ x0 := by dsimp only [x0]; nlinarith [Real.pi_pos]
     have hx1_le : x1 ≤ π := by dsimp only [x1]; nlinarith [Real.pi_pos]
     have hp1e := p1Cos_hermite_err certA 4095 h01 ht.1 ht.2
@@ -131,25 +131,25 @@ private theorem panel_rem_budget (isOut : Bool) {j : Nat} {t : ℝ} {n0 n1 : Nod
           (Real.cos (x0 / 2) / (2 * Real.sin (x0 / 2))) (Real.cos (x1 / 2) / (2 * Real.sin (x1 / 2))) t))
           (p1Cos certA 4095 t - hermiteCubic x0 x1 (p1Cos certA 4095 x0) (p1Cos certA 4095 x1) (p1CosD1 certA 4095 x0) (p1CosD1 certA 4095 x1) t)
       linarith only [ha, hb, hlog_mul, hp1e, hp2e]
-    have hnum : (5 + (m4P1Int : ℝ) / (certDenom : ℝ) + (m4P2OutInt : ℝ) / (certDenom : ℝ)) * ((piHi52 : ℝ) / S_REAL / 12288) ^ 4 / 384 +
-        (769000 / S_REAL + (1 / 3900 / 4) * (8994000 / S_REAL)) + 20 / S_REAL ≤ (REM_OUT_52 : ℝ) / S_REAL := by
+    have hnum : (5 + (m4P1Int : ℝ) / (certDenom : ℝ) + (m4P2OutInt : ℝ) / (certDenom : ℝ)) * ((piHi52 : ℝ) / S_REAL / 24576) ^ 4 / 384 +
+        (769000 / S_REAL + (1 / 7800 / 4) * (8994000 / S_REAL)) + 20 / S_REAL ≤ (REM_OUT_52 : ℝ) / S_REAL := by
       unfold m4P1Int m4P2OutInt certDenom piHi52 REM_OUT_52; rw [S_REAL_eq]; norm_num
     have hm4_nn : 0 ≤ (5 + (m4P1Int : ℝ) / (certDenom : ℝ) + (m4P2OutInt : ℝ) / (certDenom : ℝ)) / 384 := by
       unfold m4P1Int m4P2OutInt certDenom; positivity
     have h4mul : (5 + (m4P1Int : ℝ) / (certDenom : ℝ) + (m4P2OutInt : ℝ) / (certDenom : ℝ)) * h ^ 4 / 384 ≤
-        (5 + (m4P1Int : ℝ) / (certDenom : ℝ) + (m4P2OutInt : ℝ) / (certDenom : ℝ)) * ((piHi52 : ℝ) / S_REAL / 12288) ^ 4 / 384 := by
+        (5 + (m4P1Int : ℝ) / (certDenom : ℝ) + (m4P2OutInt : ℝ) / (certDenom : ℝ)) * ((piHi52 : ℝ) / S_REAL / 24576) ^ 4 / 384 := by
       have hm := mul_le_mul_of_nonneg_left h4 hm4_nn
       linarith only [hm]
     have h1' := (abs_le.mp hpert).2
-    have h2' : h / 4 * (8994000 / S_REAL) ≤ (1 / 3900 / 4) * (8994000 / S_REAL) :=
+    have h2' : h / 4 * (8994000 / S_REAL) ≤ (1 / 7800 / 4) * (8994000 / S_REAL) :=
       mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right hh_ub (by norm_num)) (by positivity)
     linarith only [h1', h2', (abs_le.mp hherm_err).1, h4mul, hnum]
 
 theorem checkOnePanel_sound {isOut : Bool} {j : Nat} {res : Int}
-    (hj : if isOut then 4096 ≤ j ∧ j < 12288 else j < 4096)
+    (hj : if isOut then 8192 ≤ j ∧ j < 24576 else j < 8192)
     (hok : checkOnePanel isOut j (evalNode isOut j) (evalNode isOut (j + 1)) = (true, res)) :
-    let x0 : ℝ := (j : ℝ) * π / 12288
-    let x1 : ℝ := ((j + 1 : Nat) : ℝ) * π / 12288
+    let x0 : ℝ := (j : ℝ) * π / 24576
+    let x1 : ℝ := ((j + 1 : Nat) : ℝ) * π / 24576
     let n0 := evalNode isOut j; let n1 := evalNode isOut (j + 1)
     (∀ t ∈ Set.Icc x0 x1, circleMap 0 1 t ∉ symZeroSet certPolys →
       (target52 : ℝ) / S_REAL ≤ panelG isOut t -
@@ -160,12 +160,12 @@ theorem checkOnePanel_sound {isOut : Bool} {j : Nat} {res : Int}
       (f2Osc certA 4095 x1 * ((n1.ud : ℝ) / S_REAL) - f2Osc certA 4095 x0 * ((n0.ud : ℝ) / S_REAL))) := by
   intro x0 x1 n0 n1
   have hS := S_REAL_pos
-  have hj12288 : j < 12288 := by cases isOut <;> simp at hj <;> omega
-  have hdx : x1 - x0 = π / 12288 := by dsimp only [x0, x1]; push_cast; ring
+  have hj24576 : j < 24576 := by cases isOut <;> simp at hj <;> omega
+  have hdx : x1 - x0 = π / 24576 := by dsimp only [x0, x1]; push_cast; ring
   have h01 : x0 < x1 := by rw [← sub_pos, hdx]; positivity
   set tm : ℝ := (x0 + x1) / 2
-  set h : ℝ := π / 12288
-  have htm_eq : (((2 * j + 1 : Nat) : ℝ) * π / 24576 : ℝ) = tm := by dsimp only [tm, x0, x1]; push_cast; ring
+  set h : ℝ := π / 24576
+  have htm_eq : (((2 * j + 1 : Nat) : ℝ) * π / 49152 : ℝ) = tm := by dsimp only [tm, x0, x1]; push_cast; ring
   rcases checkOnePanelAux_eq_true checkPanel52 isOut j n0 n1 res hok with ⟨hfail, hibp⟩
   have hB0_1 : hLo52 = (hBoundsAt (3 - 3)).1 := rfl
   have hB0_2 : hHi52 = (hBoundsAt (3 - 3)).2 := rfl
@@ -179,14 +179,14 @@ theorem checkOnePanel_sound {isOut : Bool} {j : Nat} {res : Int}
       dsimp only [u, tm]; rw [le_div_iff₀ (by dsimp only [h]; positivity), ← hdx]; linarith only [ht1]
     have hu2 : u ≤ 1 / 2 := by
       dsimp only [u, tm]; rw [div_le_iff₀ (by dsimp only [h]; positivity), ← hdx]; linarith only [ht2]
-    have ht_eq : tm + u * (π / 12288) = t := by
-      dsimp only [u, h]; field_simp [(by positivity : (0 : ℝ) < π / 12288).ne']; ring
+    have ht_eq : tm + u * (π / 24576) = t := by
+      dsimp only [u, h]; field_simp [(by positivity : (0 : ℝ) < π / 24576).ne']; ring
     have hzm_err : ‖toC (expHalfStep (2 * j + 1)) - Complex.exp ((tm : ℂ) * Complex.I)‖ ≤ (1572 + 131 * ((3 - 3 : Nat) : ℝ)) / S_REAL := by
       simp only [Nat.sub_self, Nat.cast_zero, mul_zero, add_zero]
       rw [← htm_eq]; exact expHalfStep_sound (2 * j + 1) (by omega)
     have hchk := checkPanel52_sound 3 le_rfl hzm_err hfail u hu1 hu2 (by rwa [Nat.sub_self, pow_zero, mul_one, ht_eq])
     simp only [Nat.sub_self, pow_zero, mul_one, ht_eq] at hchk
-    have hh_bds : (hMid52 : ℝ) / S_REAL ≤ h ∧ h - (hMid52 : ℝ) / S_REAL ≤ 1 / S_REAL ∧ h ≤ 1 / 3900 := by
+    have hh_bds : (hMid52 : ℝ) / S_REAL ≤ h ∧ h - (hMid52 : ℝ) / S_REAL ≤ 1 / S_REAL ∧ h ≤ 1 / 7800 := by
       have hpi := pi_mem_52
       have hlo := hpi.1.le; have hhi := hpi.2.le
       unfold piLo52 at hlo; unfold piHi52 at hhi; unfold hMid52

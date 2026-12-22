@@ -251,7 +251,7 @@ theorem depth_rad4_slack (lvl : Nat) (hlvl : lvl < 4) :
     let rad4Hi := fpMulHi rad2Hi rad2Hi
     let h2Mid := fpMulLo hMid hMid
     let h3Mid := fpMulLo h2Mid hMid
-    let h : ℝ := π / (12288 * (2 : ℝ) ^ lvl)
+    let h : ℝ := π / (24576 * (2 : ℝ) ^ lvl)
     let slack (ps : PolySpec) : Prop :=
       (ps.m4 : ℝ) * (h / 2) ^ 4 / 24 +
         ((∑ k ∈ Finset.range ps.coeffs.length, ((ps.coeffs.getD k 0).natAbs : ℝ) * (k : ℝ) ^ 2) + (ps.ev2 : ℝ) / S_REAL) *
@@ -302,73 +302,73 @@ theorem depth_rad4_slack (lvl : Nat) (hlvl : lvl < 4) :
       List.getD_cons_zero, List.getD_cons_succ]; norm_num
   have hS_pos : (0 : ℝ) < S_REAL := S_REAL_pos
   interval_cases lvl
-  · have h2m : fpMulLo (intDivFloor ((hBoundsAt 0).1 + (hBoundsAt 0).2) 2) (intDivFloor ((hBoundsAt 0).1 + (hBoundsAt 0).2) 2) = 294372417 := by rfl
-    have h3m : fpMulLo 294372417 (intDivFloor ((hBoundsAt 0).1 + (hBoundsAt 0).2) 2) = 75260 := by rfl
+  · have h2m : fpMulLo (intDivFloor ((hBoundsAt 0).1 + (hBoundsAt 0).2) 2) (intDivFloor ((hBoundsAt 0).1 + (hBoundsAt 0).2) 2) = 73593104 := by rfl
+    have h3m : fpMulLo 73593104 (intDivFloor ((hBoundsAt 0).1 + (hBoundsAt 0).2) 2) = 9407 := by rfl
     have hr4 : fpMulHi (fpMulHi (intDivCeil (hBoundsAt 0).2 2) (intDivCeil (hBoundsAt 0).2 2))
-        (fpMulHi (intDivCeil (hBoundsAt 0).2 2) (intDivCeil (hBoundsAt 0).2 2)) = 2 := by rfl
+        (fpMulHi (intDivCeil (hBoundsAt 0).2 2) (intDivCeil (hBoundsAt 0).2 2)) = 1 := by rfl
     dsimp only; rw [h2m, h3m, hr4, hm2_1, hm2_2, hm2_3, hm2_4]
-    have hh_lo : (14148475504056880 : ℝ) / 4503599627370496 / 12288 ≤ π / (12288 * (2 : ℝ) ^ 0) := by norm_num; linarith
-    have hh_hi : π / (12288 * (2 : ℝ) ^ 0) ≤ (14148475504056881 : ℝ) / 4503599627370496 / 12288 := by norm_num; linarith
-    have hh_nn : 0 ≤ π / (12288 * (2 : ℝ) ^ 0) := by positivity
-    have h2le : (294372417 : ℝ) / S_REAL ≤ (π / (12288 * (2 : ℝ) ^ 0)) ^ 2 := by
-      have : ((14148475504056880 : ℝ) / 4503599627370496 / 12288) ^ 2 ≤ (π / (12288 * (2 : ℝ) ^ 0)) ^ 2 := pow_le_pow_left₀ (by norm_num) hh_lo 2
+    have hh_lo : (14148475504056880 : ℝ) / 4503599627370496 / 24576 ≤ π / (24576 * (2 : ℝ) ^ 0) := by norm_num; linarith
+    have hh_hi : π / (24576 * (2 : ℝ) ^ 0) ≤ (14148475504056881 : ℝ) / 4503599627370496 / 24576 := by norm_num; linarith
+    have hh_nn : 0 ≤ π / (24576 * (2 : ℝ) ^ 0) := by positivity
+    have h2le : (73593104 : ℝ) / S_REAL ≤ (π / (24576 * (2 : ℝ) ^ 0)) ^ 2 := by
+      have : ((14148475504056880 : ℝ) / 4503599627370496 / 24576) ^ 2 ≤ (π / (24576 * (2 : ℝ) ^ 0)) ^ 2 := pow_le_pow_left₀ (by norm_num) hh_lo 2
       rw [S_REAL_eq]; norm_num at this ⊢; linarith
-    have h3le : (75260 : ℝ) / S_REAL ≤ (π / (12288 * (2 : ℝ) ^ 0)) ^ 3 := by
-      have : ((14148475504056880 : ℝ) / 4503599627370496 / 12288) ^ 3 ≤ (π / (12288 * (2 : ℝ) ^ 0)) ^ 3 := pow_le_pow_left₀ (by norm_num) hh_lo 3
+    have h3le : (9407 : ℝ) / S_REAL ≤ (π / (24576 * (2 : ℝ) ^ 0)) ^ 3 := by
+      have : ((14148475504056880 : ℝ) / 4503599627370496 / 24576) ^ 3 ≤ (π / (24576 * (2 : ℝ) ^ 0)) ^ 3 := pow_le_pow_left₀ (by norm_num) hh_lo 3
       rw [S_REAL_eq]; norm_num at this ⊢; linarith
     refine ⟨?_, ?_, ?_, ?_⟩ <;>
       (refine hslack_gen _ _ _ _ _ _ _ _ _ hh_nn h2le h3le (by positivity) (by positivity)
         _ _ hh_lo hh_hi (by norm_num) ?_ (by positivity);
        simp only [rM3_1, rM4_1, rM3_2, rM4_2, rM3_3, rM4_3, rM3_4, rM4_4, S_REAL_eq]; norm_num)
-  · have h2m : fpMulLo (intDivFloor ((hBoundsAt 1).1 + (hBoundsAt 1).2) 2) (intDivFloor ((hBoundsAt 1).1 + (hBoundsAt 1).2) 2) = 73593104 := by rfl
-    have h3m : fpMulLo 73593104 (intDivFloor ((hBoundsAt 1).1 + (hBoundsAt 1).2) 2) = 9407 := by rfl
+  · have h2m : fpMulLo (intDivFloor ((hBoundsAt 1).1 + (hBoundsAt 1).2) 2) (intDivFloor ((hBoundsAt 1).1 + (hBoundsAt 1).2) 2) = 18398276 := by rfl
+    have h3m : fpMulLo 18398276 (intDivFloor ((hBoundsAt 1).1 + (hBoundsAt 1).2) 2) = 1175 := by rfl
     have hr4 : fpMulHi (fpMulHi (intDivCeil (hBoundsAt 1).2 2) (intDivCeil (hBoundsAt 1).2 2))
         (fpMulHi (intDivCeil (hBoundsAt 1).2 2) (intDivCeil (hBoundsAt 1).2 2)) = 1 := by rfl
     dsimp only; rw [h2m, h3m, hr4, hm2_1, hm2_2, hm2_3, hm2_4]
-    have hh_lo : (14148475504056880 : ℝ) / 4503599627370496 / 24576 ≤ π / (12288 * (2 : ℝ) ^ 1) := by norm_num; linarith
-    have hh_hi : π / (12288 * (2 : ℝ) ^ 1) ≤ (14148475504056881 : ℝ) / 4503599627370496 / 24576 := by norm_num; linarith
-    have hh_nn : 0 ≤ π / (12288 * (2 : ℝ) ^ 1) := by positivity
-    have h2le : (73593104 : ℝ) / S_REAL ≤ (π / (12288 * (2 : ℝ) ^ 1)) ^ 2 := by
-      have : ((14148475504056880 : ℝ) / 4503599627370496 / 24576) ^ 2 ≤ (π / (12288 * (2 : ℝ) ^ 1)) ^ 2 := pow_le_pow_left₀ (by norm_num) hh_lo 2
+    have hh_lo : (14148475504056880 : ℝ) / 4503599627370496 / 49152 ≤ π / (24576 * (2 : ℝ) ^ 1) := by norm_num; linarith
+    have hh_hi : π / (24576 * (2 : ℝ) ^ 1) ≤ (14148475504056881 : ℝ) / 4503599627370496 / 49152 := by norm_num; linarith
+    have hh_nn : 0 ≤ π / (24576 * (2 : ℝ) ^ 1) := by positivity
+    have h2le : (18398276 : ℝ) / S_REAL ≤ (π / (24576 * (2 : ℝ) ^ 1)) ^ 2 := by
+      have : ((14148475504056880 : ℝ) / 4503599627370496 / 49152) ^ 2 ≤ (π / (24576 * (2 : ℝ) ^ 1)) ^ 2 := pow_le_pow_left₀ (by norm_num) hh_lo 2
       rw [S_REAL_eq]; norm_num at this ⊢; linarith
-    have h3le : (9407 : ℝ) / S_REAL ≤ (π / (12288 * (2 : ℝ) ^ 1)) ^ 3 := by
-      have : ((14148475504056880 : ℝ) / 4503599627370496 / 24576) ^ 3 ≤ (π / (12288 * (2 : ℝ) ^ 1)) ^ 3 := pow_le_pow_left₀ (by norm_num) hh_lo 3
+    have h3le : (1175 : ℝ) / S_REAL ≤ (π / (24576 * (2 : ℝ) ^ 1)) ^ 3 := by
+      have : ((14148475504056880 : ℝ) / 4503599627370496 / 49152) ^ 3 ≤ (π / (24576 * (2 : ℝ) ^ 1)) ^ 3 := pow_le_pow_left₀ (by norm_num) hh_lo 3
       rw [S_REAL_eq]; norm_num at this ⊢; linarith
     refine ⟨?_, ?_, ?_, ?_⟩ <;>
       (refine hslack_gen _ _ _ _ _ _ _ _ _ hh_nn h2le h3le (by positivity) (by positivity)
         _ _ hh_lo hh_hi (by norm_num) ?_ (by positivity);
        simp only [rM3_1, rM4_1, rM3_2, rM4_2, rM3_3, rM4_3, rM3_4, rM4_4, S_REAL_eq]; norm_num)
-  · have h2m : fpMulLo (intDivFloor ((hBoundsAt 2).1 + (hBoundsAt 2).2) 2) (intDivFloor ((hBoundsAt 2).1 + (hBoundsAt 2).2) 2) = 18398276 := by rfl
-    have h3m : fpMulLo 18398276 (intDivFloor ((hBoundsAt 2).1 + (hBoundsAt 2).2) 2) = 1175 := by rfl
+  · have h2m : fpMulLo (intDivFloor ((hBoundsAt 2).1 + (hBoundsAt 2).2) 2) (intDivFloor ((hBoundsAt 2).1 + (hBoundsAt 2).2) 2) = 4599569 := by rfl
+    have h3m : fpMulLo 4599569 (intDivFloor ((hBoundsAt 2).1 + (hBoundsAt 2).2) 2) = 146 := by rfl
     have hr4 : fpMulHi (fpMulHi (intDivCeil (hBoundsAt 2).2 2) (intDivCeil (hBoundsAt 2).2 2))
         (fpMulHi (intDivCeil (hBoundsAt 2).2 2) (intDivCeil (hBoundsAt 2).2 2)) = 1 := by rfl
     dsimp only; rw [h2m, h3m, hr4, hm2_1, hm2_2, hm2_3, hm2_4]
-    have hh_lo : (14148475504056880 : ℝ) / 4503599627370496 / 49152 ≤ π / (12288 * (2 : ℝ) ^ 2) := by norm_num; linarith
-    have hh_hi : π / (12288 * (2 : ℝ) ^ 2) ≤ (14148475504056881 : ℝ) / 4503599627370496 / 49152 := by norm_num; linarith
-    have hh_nn : 0 ≤ π / (12288 * (2 : ℝ) ^ 2) := by positivity
-    have h2le : (18398276 : ℝ) / S_REAL ≤ (π / (12288 * (2 : ℝ) ^ 2)) ^ 2 := by
-      have : ((14148475504056880 : ℝ) / 4503599627370496 / 49152) ^ 2 ≤ (π / (12288 * (2 : ℝ) ^ 2)) ^ 2 := pow_le_pow_left₀ (by norm_num) hh_lo 2
+    have hh_lo : (14148475504056880 : ℝ) / 4503599627370496 / 98304 ≤ π / (24576 * (2 : ℝ) ^ 2) := by norm_num; linarith
+    have hh_hi : π / (24576 * (2 : ℝ) ^ 2) ≤ (14148475504056881 : ℝ) / 4503599627370496 / 98304 := by norm_num; linarith
+    have hh_nn : 0 ≤ π / (24576 * (2 : ℝ) ^ 2) := by positivity
+    have h2le : (4599569 : ℝ) / S_REAL ≤ (π / (24576 * (2 : ℝ) ^ 2)) ^ 2 := by
+      have : ((14148475504056880 : ℝ) / 4503599627370496 / 98304) ^ 2 ≤ (π / (24576 * (2 : ℝ) ^ 2)) ^ 2 := pow_le_pow_left₀ (by norm_num) hh_lo 2
       rw [S_REAL_eq]; norm_num at this ⊢; linarith
-    have h3le : (1175 : ℝ) / S_REAL ≤ (π / (12288 * (2 : ℝ) ^ 2)) ^ 3 := by
-      have : ((14148475504056880 : ℝ) / 4503599627370496 / 49152) ^ 3 ≤ (π / (12288 * (2 : ℝ) ^ 2)) ^ 3 := pow_le_pow_left₀ (by norm_num) hh_lo 3
+    have h3le : (146 : ℝ) / S_REAL ≤ (π / (24576 * (2 : ℝ) ^ 2)) ^ 3 := by
+      have : ((14148475504056880 : ℝ) / 4503599627370496 / 98304) ^ 3 ≤ (π / (24576 * (2 : ℝ) ^ 2)) ^ 3 := pow_le_pow_left₀ (by norm_num) hh_lo 3
       rw [S_REAL_eq]; norm_num at this ⊢; linarith
     refine ⟨?_, ?_, ?_, ?_⟩ <;>
       (refine hslack_gen _ _ _ _ _ _ _ _ _ hh_nn h2le h3le (by positivity) (by positivity)
         _ _ hh_lo hh_hi (by norm_num) ?_ (by positivity);
        simp only [rM3_1, rM4_1, rM3_2, rM4_2, rM3_3, rM4_3, rM3_4, rM4_4, S_REAL_eq]; norm_num)
-  · have h2m : fpMulLo (intDivFloor ((hBoundsAt 3).1 + (hBoundsAt 3).2) 2) (intDivFloor ((hBoundsAt 3).1 + (hBoundsAt 3).2) 2) = 4599569 := by rfl
-    have h3m : fpMulLo 4599569 (intDivFloor ((hBoundsAt 3).1 + (hBoundsAt 3).2) 2) = 146 := by rfl
+  · have h2m : fpMulLo (intDivFloor ((hBoundsAt 3).1 + (hBoundsAt 3).2) 2) (intDivFloor ((hBoundsAt 3).1 + (hBoundsAt 3).2) 2) = 1149892 := by rfl
+    have h3m : fpMulLo 1149892 (intDivFloor ((hBoundsAt 3).1 + (hBoundsAt 3).2) 2) = 18 := by rfl
     have hr4 : fpMulHi (fpMulHi (intDivCeil (hBoundsAt 3).2 2) (intDivCeil (hBoundsAt 3).2 2))
         (fpMulHi (intDivCeil (hBoundsAt 3).2 2) (intDivCeil (hBoundsAt 3).2 2)) = 1 := by rfl
     dsimp only; rw [h2m, h3m, hr4, hm2_1, hm2_2, hm2_3, hm2_4]
-    have hh_lo : (14148475504056880 : ℝ) / 4503599627370496 / 98304 ≤ π / (12288 * (2 : ℝ) ^ 3) := by norm_num; linarith
-    have hh_hi : π / (12288 * (2 : ℝ) ^ 3) ≤ (14148475504056881 : ℝ) / 4503599627370496 / 98304 := by norm_num; linarith
-    have hh_nn : 0 ≤ π / (12288 * (2 : ℝ) ^ 3) := by positivity
-    have h2le : (4599569 : ℝ) / S_REAL ≤ (π / (12288 * (2 : ℝ) ^ 3)) ^ 2 := by
-      have : ((14148475504056880 : ℝ) / 4503599627370496 / 98304) ^ 2 ≤ (π / (12288 * (2 : ℝ) ^ 3)) ^ 2 := pow_le_pow_left₀ (by norm_num) hh_lo 2
+    have hh_lo : (14148475504056880 : ℝ) / 4503599627370496 / 196608 ≤ π / (24576 * (2 : ℝ) ^ 3) := by norm_num; linarith
+    have hh_hi : π / (24576 * (2 : ℝ) ^ 3) ≤ (14148475504056881 : ℝ) / 4503599627370496 / 196608 := by norm_num; linarith
+    have hh_nn : 0 ≤ π / (24576 * (2 : ℝ) ^ 3) := by positivity
+    have h2le : (1149892 : ℝ) / S_REAL ≤ (π / (24576 * (2 : ℝ) ^ 3)) ^ 2 := by
+      have : ((14148475504056880 : ℝ) / 4503599627370496 / 196608) ^ 2 ≤ (π / (24576 * (2 : ℝ) ^ 3)) ^ 2 := pow_le_pow_left₀ (by norm_num) hh_lo 2
       rw [S_REAL_eq]; norm_num at this ⊢; linarith
-    have h3le : (146 : ℝ) / S_REAL ≤ (π / (12288 * (2 : ℝ) ^ 3)) ^ 3 := by
-      have : ((14148475504056880 : ℝ) / 4503599627370496 / 98304) ^ 3 ≤ (π / (12288 * (2 : ℝ) ^ 3)) ^ 3 := pow_le_pow_left₀ (by norm_num) hh_lo 3
+    have h3le : (18 : ℝ) / S_REAL ≤ (π / (24576 * (2 : ℝ) ^ 3)) ^ 3 := by
+      have : ((14148475504056880 : ℝ) / 4503599627370496 / 196608) ^ 3 ≤ (π / (24576 * (2 : ℝ) ^ 3)) ^ 3 := pow_le_pow_left₀ (by norm_num) hh_lo 3
       rw [S_REAL_eq]; norm_num at this ⊢; linarith
     refine ⟨?_, ?_, ?_, ?_⟩ <;>
       (refine hslack_gen _ _ _ _ _ _ _ _ _ hh_nn h2le h3le (by positivity) (by positivity)

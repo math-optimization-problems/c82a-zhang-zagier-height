@@ -3,11 +3,10 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Data.Real.Basic
 public import ZhangZagierLB.FixedPoint
-import ZhangZagierLB.PanelCore
-import ZhangZagierLB.Shard27
-import ZhangZagierLB.Shard28
-import ZhangZagierLB.Shard25
-import ZhangZagierLB.Shard2
+import ZhangZagierLB.Shard6
+import ZhangZagierLB.Shard8
+import ZhangZagierLB.Shard7
+import ZhangZagierLB.Shard9
 
 
 @[expose] public section

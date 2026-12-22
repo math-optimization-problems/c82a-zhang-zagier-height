@@ -18,21 +18,17 @@ noncomputable def certA (k : ℕ) : ℝ := (certANum k : ℝ) / (certDenom : ℝ
 def scWidthOk (num den : Nat) : Bool :=
   let t : FpInterval := ⟨intDivFloor (Int.ofNat num * piLo52) den, intDivCeil (Int.ofNat num * piHi52) den⟩
   let cs := sinCosSmall52 t
-  decide (cs.1.hi - cs.1.lo ≤ 124 ∧ cs.2.hi - cs.2.lo ≤ 124)
+  decide (cs.1.hi - cs.1.lo ≤ 70 ∧ cs.2.hi - cs.2.lo ≤ 70)
 
 theorem allSeedsWidth_ok :
     List.all
-      [(2048, 24576), (1024, 24576), (512, 24576), (256, 24576), (128, 24576), (64, 24576),
-       (32, 24576), (16, 24576), (8, 24576), (4, 24576), (2, 24576), (1, 24576),
-       (1024, 4096), (512, 4096), (256, 4096), (128, 4096), (64, 4096), (32, 4096),
-       (16, 4096), (8, 4096), (4, 4096), (2, 4096), (1, 4096),
-       (1, 6), (1, 3), (1, 49152), (1, 98304), (1, 196608)]
+      [(4096, 49152), (2048, 49152), (1024, 49152), (512, 49152), (256, 49152), (128, 49152), (64, 49152), (32, 49152), (16, 49152), (8, 49152), (4, 49152), (2, 49152), (1, 49152), (1024, 4096), (512, 4096), (256, 4096), (128, 4096), (64, 4096), (32, 4096), (16, 4096), (8, 4096), (4, 4096), (2, 4096), (1, 4096), (2048, 24576), (1024, 24576), (512, 24576), (256, 24576), (128, 24576), (64, 24576), (32, 24576), (16, 24576), (8, 24576), (4, 24576), (2, 24576), (1, 24576), (4096, 24576), (6144, 24576), (3072, 24576), (1536, 24576), (768, 24576), (384, 24576), (192, 24576), (96, 24576), (48, 24576), (24, 24576), (12, 24576), (6, 24576), (3, 24576), (8192, 24576), (10240, 24576), (5120, 24576), (2560, 24576), (1280, 24576), (640, 24576), (320, 24576), (160, 24576), (80, 24576), (40, 24576), (20, 24576), (10, 24576), (5, 24576), (1, 6), (1, 3), (1, 98304), (1, 196608), (1, 393216)]
       (fun p => scWidthOk p.1 p.2) = true := by rfl
 
 theorem scMidPiFrac_sound {num den : Nat} (hden : 0 < den)
     (hθ : (num : ℝ) / (den : ℝ) * π ≤ 8 / 5) (hw : scWidthOk num den = true) :
     ‖toC (scMidPiFrac num den) - Complex.exp ((((num : ℝ) / (den : ℝ) * π : ℝ) : ℂ) * Complex.I)‖ ≤
-      92 / S_REAL := by
+      7 / S_REAL := by
   have hS := S_REAL_pos
   have hdenR : (0 : ℝ) < (den : ℝ) := Nat.cast_pos.mpr hden
   set θ : ℝ := (num : ℝ) / (den : ℝ) * π
@@ -63,31 +59,35 @@ theorem scMidPiFrac_sound {num den : Nat} (hden : 0 < den)
       have h3 : θ ≤ ((num : ℝ) / (den : ℝ)) * ((piHi52 : ℝ) / S_REAL) := by
         dsimp only [θ]; exact mul_le_mul_of_nonneg_left hpi.le (by positivity)
       linarith
-  have hcs := sinCosSmall52_sound htI (by rw [abs_of_nonneg hθ_nn]; exact hθ)
-  have hw' : (sinCosSmall52 tI).1.hi - (sinCosSmall52 tI).1.lo ≤ 124 ∧
-             (sinCosSmall52 tI).2.hi - (sinCosSmall52 tI).2.lo ≤ 124 := by
+  have hcs := sinCosSmall52_tight_sound htI (by rw [abs_of_nonneg hθ_nn]; exact hθ)
+  dsimp only at hcs
+  have hw' : (sinCosSmall52 tI).1.hi - (sinCosSmall52 tI).1.lo ≤ 70 ∧
+             (sinCosSmall52 tI).2.hi - (sinCosSmall52 tI).2.lo ≤ 70 := by
     unfold scWidthOk at hw; exact of_decide_eq_true hw
-  have hmid : ∀ (v : FpInterval) (x : ℝ), v.contains x → v.hi - v.lo ≤ 124 →
-      |(intDivFloor (v.lo + v.hi) 2 : ℝ) / S_REAL - x| ≤ 64 / S_REAL := by
+  have hmid : ∀ (v : FpInterval) (x : ℝ), (⟨v.lo + 31, v.hi - 31⟩ : FpInterval).contains x → v.hi - v.lo ≤ 70 →
+      |(intDivFloor (v.lo + v.hi) 2 : ℝ) / S_REAL - x| ≤ 9 / 2 / S_REAL := by
     intro v x hv hvw
     have hfl := intDivFloor_bounds (v.lo + v.hi) (by omega : 0 < 2)
     have h1 : ((intDivFloor (v.lo + v.hi) 2 : Int) : ℝ) * 2 ≤ (v.lo : ℝ) + (v.hi : ℝ) := by
       exact_mod_cast hfl.1
-    have h2 : (v.lo : ℝ) + (v.hi : ℝ) < (((intDivFloor (v.lo + v.hi) 2 : Int) : ℝ) + 1) * 2 := by
-      exact_mod_cast hfl.2
-    have hvwR : (v.hi : ℝ) - (v.lo : ℝ) ≤ 124 := by exact_mod_cast hvw
+    have h2 : (v.lo : ℝ) + (v.hi : ℝ) ≤ ((intDivFloor (v.lo + v.hi) 2 : Int) : ℝ) * 2 + 1 := by
+      have h2i : v.lo + v.hi ≤ intDivFloor (v.lo + v.hi) 2 * 2 + 1 := by omega
+      exact_mod_cast h2i
+    have hvwR : (v.hi : ℝ) - (v.lo : ℝ) ≤ 70 := by exact_mod_cast hvw
     unfold FpInterval.contains at hv
     rw [abs_le]
-    have hlo' : (v.lo : ℝ) ≤ x * S_REAL := (div_le_iff₀ hS).mp hv.1
-    have hhi' : x * S_REAL ≤ (v.hi : ℝ) := (le_div_iff₀ hS).mp hv.2
+    have hlo' : (v.lo : ℝ) + 31 ≤ x * S_REAL := by
+      have := (div_le_iff₀ hS).mp hv.1; push_cast at this; linarith
+    have hhi' : x * S_REAL ≤ (v.hi : ℝ) - 31 := by
+      have := (le_div_iff₀ hS).mp hv.2; push_cast at this; linarith
     constructor
     · rw [le_sub_iff_add_le]
-      have h_mul : -(64 : ℝ) + x * S_REAL ≤ (intDivFloor (v.lo + v.hi) 2 : ℝ) := by linarith
+      have h_mul : -(9 / 2 : ℝ) + x * S_REAL ≤ (intDivFloor (v.lo + v.hi) 2 : ℝ) := by linarith
       have h_div := (div_le_div_iff_of_pos_right hS).mpr h_mul
       rw [add_div, neg_div, mul_div_cancel_right₀ x hS.ne'] at h_div
       linarith
     · rw [sub_le_iff_le_add]
-      have h_mul : (intDivFloor (v.lo + v.hi) 2 : ℝ) ≤ (64 : ℝ) + x * S_REAL := by linarith
+      have h_mul : (intDivFloor (v.lo + v.hi) 2 : ℝ) ≤ (9 / 2 : ℝ) + x * S_REAL := by linarith
       have h_div := (div_le_div_iff_of_pos_right hS).mpr h_mul
       rw [add_div, mul_div_cancel_right₀ x hS.ne'] at h_div
       linarith
@@ -97,19 +97,19 @@ theorem scMidPiFrac_sound {num den : Nat} (hden : 0 < den)
     rw [Complex.exp_mul_I, Complex.add_re, Complex.cos_ofReal_re, Complex.mul_I_re, Complex.sin_ofReal_im, neg_zero, add_zero]
   have hexp_im : (Complex.exp ((θ : ℂ) * Complex.I)).im = Real.sin θ := by
     rw [Complex.exp_mul_I, Complex.add_im, Complex.cos_ofReal_im, Complex.mul_I_im, Complex.sin_ofReal_re, zero_add]
-  have hsq : ‖toC (scMidPiFrac num den) - Complex.exp ((θ : ℂ) * Complex.I)‖ ^ 2 ≤ (92 / S_REAL) ^ 2 := by
+  have hsq : ‖toC (scMidPiFrac num den) - Complex.exp ((θ : ℂ) * Complex.I)‖ ^ 2 ≤ (7 / S_REAL) ^ 2 := by
     rw [Complex.sq_norm, Complex.normSq_apply]
-    have hre' : |(toC (scMidPiFrac num den) - Complex.exp ((θ : ℂ) * Complex.I)).re| ≤ 64 / S_REAL := by
+    have hre' : |(toC (scMidPiFrac num den) - Complex.exp ((θ : ℂ) * Complex.I)).re| ≤ 9 / 2 / S_REAL := by
       simpa [Complex.sub_re, toC_re, hexp_re, scMidPiFrac, tI] using hre
-    have him' : |(toC (scMidPiFrac num den) - Complex.exp ((θ : ℂ) * Complex.I)).im| ≤ 64 / S_REAL := by
+    have him' : |(toC (scMidPiFrac num den) - Complex.exp ((θ : ℂ) * Complex.I)).im| ≤ 9 / 2 / S_REAL := by
       simpa [Complex.sub_im, toC_im, hexp_im, scMidPiFrac, tI] using him
-    have h1 : (toC (scMidPiFrac num den) - Complex.exp ((θ : ℂ) * Complex.I)).re ^ 2 ≤ (64 / S_REAL) ^ 2 := by
+    have h1 : (toC (scMidPiFrac num den) - Complex.exp ((θ : ℂ) * Complex.I)).re ^ 2 ≤ (9 / 2 / S_REAL) ^ 2 := by
       rw [← sq_abs]; exact sq_le_sq' (by linarith [abs_nonneg (toC (scMidPiFrac num den) - Complex.exp ((θ : ℂ) * Complex.I)).re]) hre'
-    have h2 : (toC (scMidPiFrac num den) - Complex.exp ((θ : ℂ) * Complex.I)).im ^ 2 ≤ (64 / S_REAL) ^ 2 := by
+    have h2 : (toC (scMidPiFrac num den) - Complex.exp ((θ : ℂ) * Complex.I)).im ^ 2 ≤ (9 / 2 / S_REAL) ^ 2 := by
       rw [← sq_abs]; exact sq_le_sq' (by linarith [abs_nonneg (toC (scMidPiFrac num den) - Complex.exp ((θ : ℂ) * Complex.I)).im]) him'
-    have hnum : (64 / S_REAL) ^ 2 + (64 / S_REAL) ^ 2 ≤ (92 / S_REAL) ^ 2 := by rw [S_REAL_eq]; norm_num
+    have hnum : (9 / 2 / S_REAL) ^ 2 + (9 / 2 / S_REAL) ^ 2 ≤ (7 / S_REAL) ^ 2 := by rw [S_REAL_eq]; norm_num
     nlinarith
-  nlinarith [norm_nonneg (toC (scMidPiFrac num den) - Complex.exp ((θ : ℂ) * Complex.I)), show (0 : ℝ) ≤ 92 / S_REAL by positivity]
+  nlinarith [norm_nonneg (toC (scMidPiFrac num den) - Complex.exp ((θ : ℂ) * Complex.I)), show (0 : ℝ) ≤ 7 / S_REAL by positivity]
 
 
 theorem powVecFromSquares_sound :

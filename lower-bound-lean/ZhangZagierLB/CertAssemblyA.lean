@@ -10,11 +10,11 @@ open Real Complex MeasureTheory
 
 
 theorem evalNode_in_0_ud_ok : decide ((evalNode false 0).ud == 0) = true := by decide +kernel
-theorem evalNode_out_12288_ud_ok : decide ((evalNode true 12288).ud == 0) = true := by decide +kernel
-theorem evalNode_4096_uv_diff_ok :
-    decide (((evalNode false 4096).uv - (evalNode true 4096).uv).natAbs ≤ 1000) = true := by decide +kernel
-theorem evalNode_4096_ud_diff_ok :
-    decide ((evalNode false 4096).ud - (evalNode true 4096).ud == 2667069) = true := by decide +kernel
+theorem evalNode_out_24576_ud_ok : decide ((evalNode true 24576).ud == 0) = true := by decide +kernel
+theorem evalNode_8192_uv_diff_ok :
+    decide (((evalNode false 8192).uv - (evalNode true 8192).uv).natAbs ≤ 1000) = true := by decide +kernel
+theorem evalNode_8192_ud_diff_ok :
+    decide ((evalNode false 8192).ud - (evalNode true 8192).ud == -26738929992) = true := by decide +kernel
 
 private theorem ceilDivNat_mul_ge' (a : Nat) {b : Nat} (hb : 0 < b) :
     a ≤ ceilDivNat a b * b := by
@@ -25,14 +25,14 @@ private theorem ceilDivNat_mul_ge' (a : Nat) {b : Nat} (hb : 0 < b) :
   omega
 
 theorem sumA2OverK_bound :
-    ∑ k ∈ Finset.Icc 1 4095, certA k ^ 2 / (k : ℝ) ≤ (6128436567912 : ℝ) / S_REAL := by
+    ∑ k ∈ Finset.Icc 1 4095, certA k ^ 2 / (k : ℝ) ≤ (6135456327651 : ℝ) / S_REAL := by
   have hS := S_REAL_pos
   have hchk := of_decide_eq_true sumA2OverK_ok
   rw [DyadicVec.sumIdxNat_eq _ 12 0 aShiftVec] at hchk
   simp only [zero_add] at hchk
   have hchkR : (∑ m ∈ Finset.range (2 ^ 12),
       ((ceilDivNat ((DyadicVec.get 12 aShiftVec m).natAbs * (DyadicVec.get 12 aShiftVec m).natAbs * SCALE_NAT)
-        (certDenom * certDenom * (m + 1)) : Nat) : ℝ)) ≤ 6128436567912 := by
+        (certDenom * certDenom * (m + 1)) : Nat) : ℝ)) ≤ 6135456327651 := by
     have h := Nat.cast_le (α := ℝ).mpr hchk
     unfold sumA2OverKHi52 at h
     simpa only [Nat.cast_sum, Nat.cast_ofNat] using h
@@ -75,7 +75,7 @@ theorem sumA2OverK_bound :
   rw [le_div_iff₀ hS]; exact le_trans hsub hchkR
 
 theorem normDSq_sqrt_bound :
-    Real.sqrt (certA 0 ^ 2 + 2 * ∑ k ∈ Finset.Icc 1 4095, certA k ^ 2) ≤ 16019 / 100000 := by
+    Real.sqrt (certA 0 ^ 2 + 2 * ∑ k ∈ Finset.Icc 1 4095, certA k ^ 2) ≤ 16027 / 100000 := by
   have hchk := of_decide_eq_true normDSq_ok
   rw [DyadicVec.sumIdxNat_eq _ 12 0 aShiftVec] at hchk
   have hchkR : (certA0Num.natAbs : ℝ) ^ 2 +

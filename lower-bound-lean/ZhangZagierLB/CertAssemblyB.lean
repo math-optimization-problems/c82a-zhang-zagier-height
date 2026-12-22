@@ -13,34 +13,34 @@ noncomputable def pwUAll (t : ℝ) : ℝ :=
   if t < π / 3 then pwHermiteU false t else pwHermiteU true t
 
 private theorem pwUAll_approx (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) π) :
-    |unitCirclePot certA 4095 (1 - circleMap 0 1 t) - pwUAll t| ≤ 369 / 100000000000 := by
+    |unitCirclePot certA 4095 (1 - circleMap 0 1 t) - pwUAll t| ≤ 90 / 100000000000 := by
   have hS := S_REAL_pos
   have hpi := Real.pi_pos
   have hpi_hi : π ≤ (piHi52 : ℝ) / S_REAL := pi_mem_52.2.le
-  set h : ℝ := π / 12288
-  have hh_ub : h ≤ 1 / 3900 := by
+  set h : ℝ := π / 24576
+  have hh_ub : h ≤ 1 / 7800 := by
     dsimp only [h]; unfold piHi52 at hpi_hi; rw [S_REAL_eq] at hpi_hi; linarith
-  have h4 : h ^ 4 ≤ ((piHi52 : ℝ) / S_REAL / 12288) ^ 4 :=
+  have h4 : h ^ 4 ≤ ((piHi52 : ℝ) / S_REAL / 24576) ^ 4 :=
     pow_le_pow_left₀ (by positivity) (div_le_div_of_nonneg_right hpi_hi (by norm_num)) 4
   unfold pwUAll
   split_ifs with ht3
-  · set j : Nat := Nat.floor (t * 12288 / π)
-    have hlt4096 : t * 12288 / π < 4096 := by rw [div_lt_iff₀ hpi]; linarith
-    have hj_lt : j < 4096 := (Nat.floor_lt (by have := ht.1; positivity)).mpr hlt4096
-    have hmin : min 12287 (Nat.floor (t * 12288 / π)) = j := by dsimp only [j]; omega
-    set x0 : ℝ := (j : ℝ) * π / 12288
-    set x1 : ℝ := ((j + 1 : Nat) : ℝ) * π / 12288
+  · set j : Nat := Nat.floor (t * 24576 / π)
+    have hlt8192 : t * 24576 / π < 8192 := by rw [div_lt_iff₀ hpi]; linarith
+    have hj_lt : j < 8192 := (Nat.floor_lt (by have := ht.1; positivity)).mpr hlt8192
+    have hmin : min 24575 (Nat.floor (t * 24576 / π)) = j := by dsimp only [j]; omega
+    set x0 : ℝ := (j : ℝ) * π / 24576
+    set x1 : ℝ := ((j + 1 : Nat) : ℝ) * π / 24576
     have hdx : x1 - x0 = h := by dsimp only [x0, x1, h]; push_cast; ring
     have h01 : x0 < x1 := by rw [← sub_pos, hdx]; dsimp only [h]; positivity
     have hx0_le : x0 ≤ t := by
-      have := Nat.floor_le (show 0 ≤ t * 12288 / π by have := ht.1; positivity)
+      have := Nat.floor_le (show 0 ≤ t * 24576 / π by have := ht.1; positivity)
       dsimp only [x0, j]; rw [le_div_iff₀ hpi] at this; linarith
     have ht_le_x1 : t ≤ x1 := by
-      have := (Nat.lt_floor_add_one (t * 12288 / π)).le
+      have := (Nat.lt_floor_add_one (t * 24576 / π)).le
       dsimp only [x1, j]; push_cast; rw [div_le_iff₀ hpi] at this; linarith
     have hx0_nn : 0 ≤ x0 := by dsimp only [x0]; positivity
     have hx1_le : x1 ≤ π / 3 := by
-      dsimp only [x1]; have : ((j + 1 : Nat) : ℝ) ≤ 4096 := by exact_mod_cast (show j + 1 ≤ 4096 by omega)
+      dsimp only [x1]; have : ((j + 1 : Nat) : ℝ) ≤ 8192 := by exact_mod_cast (show j + 1 ≤ 8192 by omega)
       nlinarith
     have hpw : pwHermiteU false t =
         hermiteCubic x0 x1 (((evalNode false j).uv : ℝ) / S_REAL) (((evalNode false (j + 1)).uv : ℝ) / S_REAL)
@@ -67,12 +67,12 @@ private theorem pwUAll_approx (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) π) :
     rw [htri]
     have hm4_nn : 0 ≤ (m4P1Int : ℝ) / (certDenom : ℝ) / 384 := by unfold m4P1Int certDenom; positivity
     have h4m : ((m4P1Int : ℝ) / (certDenom : ℝ)) * h ^ 4 / 384 ≤
-        ((m4P1Int : ℝ) / (certDenom : ℝ)) * ((piHi52 : ℝ) / S_REAL / 12288) ^ 4 / 384 := by
+        ((m4P1Int : ℝ) / (certDenom : ℝ)) * ((piHi52 : ℝ) / S_REAL / 24576) ^ 4 / 384 := by
       have := mul_le_mul_of_nonneg_left h4 hm4_nn; linarith
-    have hhd : h / 4 * (5350000 / S_REAL) ≤ (1 / 3900 / 4) * (5350000 / S_REAL) :=
+    have hhd : h / 4 * (5350000 / S_REAL) ≤ (1 / 7800 / 4) * (5350000 / S_REAL) :=
       mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right hh_ub (by norm_num)) (by positivity)
-    have hnum : ((m4P1Int : ℝ) / (certDenom : ℝ)) * ((piHi52 : ℝ) / S_REAL / 12288) ^ 4 / 384 +
-        (263000 / S_REAL + (1 / 3900 / 4) * (5350000 / S_REAL)) ≤ 369 / 100000000000 := by
+    have hnum : ((m4P1Int : ℝ) / (certDenom : ℝ)) * ((piHi52 : ℝ) / S_REAL / 24576) ^ 4 / 384 +
+        (263000 / S_REAL + (1 / 7800 / 4) * (5350000 / S_REAL)) ≤ 90 / 100000000000 := by
       unfold m4P1Int certDenom piHi52; rw [S_REAL_eq]; norm_num
     have hab := abs_sub
       (-(p2In certA 4095 t - hermiteCubic x0 x1 (p2In certA 4095 x0) (p2In certA 4095 x1) (p2InD1 certA 4095 x0) (p2InD1 certA 4095 x1) t))
@@ -82,33 +82,33 @@ private theorem pwUAll_approx (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) π) :
     rw [abs_neg] at hab
     linarith
   · push Not at ht3
-    set j : Nat := min 12287 (Nat.floor (t * 12288 / π))
-    have hge4096 : (4096 : ℝ) ≤ t * 12288 / π := by rw [le_div_iff₀ hpi]; linarith
-    have hj_ge : 4096 ≤ j := by
-      have hfl : 4096 ≤ Nat.floor (t * 12288 / π) := Nat.le_floor hge4096
+    set j : Nat := min 24575 (Nat.floor (t * 24576 / π))
+    have hge8192 : (8192 : ℝ) ≤ t * 24576 / π := by rw [le_div_iff₀ hpi]; linarith
+    have hj_ge : 8192 ≤ j := by
+      have hfl : 8192 ≤ Nat.floor (t * 24576 / π) := Nat.le_floor hge8192
       dsimp only [j]; omega
-    have hj_lt : j < 12288 := by dsimp only [j]; omega
-    set x0 : ℝ := (j : ℝ) * π / 12288
-    set x1 : ℝ := ((j + 1 : Nat) : ℝ) * π / 12288
+    have hj_lt : j < 24576 := by dsimp only [j]; omega
+    set x0 : ℝ := (j : ℝ) * π / 24576
+    set x1 : ℝ := ((j + 1 : Nat) : ℝ) * π / 24576
     have hdx : x1 - x0 = h := by dsimp only [x0, x1, h]; push_cast; ring
     have h01 : x0 < x1 := by rw [← sub_pos, hdx]; dsimp only [h]; positivity
     have hx0_le : x0 ≤ t := by
-      have hle_fl : (j : ℝ) ≤ (Nat.floor (t * 12288 / π) : ℝ) := by exact_mod_cast min_le_right 12287 _
-      have hfl := Nat.floor_le (show 0 ≤ t * 12288 / π by have := ht.1; positivity)
-      have : (j : ℝ) ≤ t * 12288 / π := le_trans hle_fl hfl
+      have hle_fl : (j : ℝ) ≤ (Nat.floor (t * 24576 / π) : ℝ) := by exact_mod_cast min_le_right 24575 _
+      have hfl := Nat.floor_le (show 0 ≤ t * 24576 / π by have := ht.1; positivity)
+      have : (j : ℝ) ≤ t * 24576 / π := le_trans hle_fl hfl
       dsimp only [x0]; rw [le_div_iff₀ hpi] at this; linarith
     have ht_le_x1 : t ≤ x1 := by
-      by_cases hfl12287 : Nat.floor (t * 12288 / π) ≤ 12287
-      · have hj_eq : j = Nat.floor (t * 12288 / π) := by dsimp only [j]; omega
-        have := (Nat.lt_floor_add_one (t * 12288 / π)).le
+      by_cases hfl24575 : Nat.floor (t * 24576 / π) ≤ 24575
+      · have hj_eq : j = Nat.floor (t * 24576 / π) := by dsimp only [j]; omega
+        have := (Nat.lt_floor_add_one (t * 24576 / π)).le
         dsimp only [x1]; rw [hj_eq]; push_cast; rw [div_le_iff₀ hpi] at this; linarith
-      · have hj_eq : j = 12287 := by dsimp only [j]; omega
+      · have hj_eq : j = 24575 := by dsimp only [j]; omega
         dsimp only [x1]; rw [hj_eq]; push_cast; linarith [ht.2]
     have hx0_ge : π / 3 ≤ x0 := by
-      dsimp only [x0]; have : (4096 : ℝ) ≤ (j : ℝ) := by exact_mod_cast hj_ge
+      dsimp only [x0]; have : (8192 : ℝ) ≤ (j : ℝ) := by exact_mod_cast hj_ge
       nlinarith
     have hx1_le : x1 ≤ π := by
-      dsimp only [x1]; have : ((j + 1 : Nat) : ℝ) ≤ 12288 := by exact_mod_cast (show j + 1 ≤ 12288 by omega)
+      dsimp only [x1]; have : ((j + 1 : Nat) : ℝ) ≤ 24576 := by exact_mod_cast (show j + 1 ≤ 24576 by omega)
       nlinarith
     have hpw : pwHermiteU true t =
         hermiteCubic x0 x1 (((evalNode true j).uv : ℝ) / S_REAL) (((evalNode true (j + 1)).uv : ℝ) / S_REAL)
@@ -171,12 +171,12 @@ private theorem pwUAll_approx (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) π) :
     rw [htri]
     have hm4_nn : 0 ≤ (certA 0 * 5 + (m4P2OutInt : ℝ) / (certDenom : ℝ)) / 384 := by unfold m4P2OutInt certDenom; positivity
     have h4m : (certA 0 * 5 + (m4P2OutInt : ℝ) / (certDenom : ℝ)) * h ^ 4 / 384 ≤
-        (certA 0 * 5 + (m4P2OutInt : ℝ) / (certDenom : ℝ)) * ((piHi52 : ℝ) / S_REAL / 12288) ^ 4 / 384 := by
+        (certA 0 * 5 + (m4P2OutInt : ℝ) / (certDenom : ℝ)) * ((piHi52 : ℝ) / S_REAL / 24576) ^ 4 / 384 := by
       have := mul_le_mul_of_nonneg_left h4 hm4_nn; linarith
-    have hhd : h / 4 * (8714000 / S_REAL) ≤ (1 / 3900 / 4) * (8714000 / S_REAL) :=
+    have hhd : h / 4 * (8714000 / S_REAL) ≤ (1 / 7800 / 4) * (8714000 / S_REAL) :=
       mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right hh_ub (by norm_num)) (by positivity)
-    have hnum : (certA 0 * 5 + (m4P2OutInt : ℝ) / (certDenom : ℝ)) * ((piHi52 : ℝ) / S_REAL / 12288) ^ 4 / 384 +
-        (509000 / S_REAL + (1 / 3900 / 4) * (8714000 / S_REAL)) ≤ 369 / 100000000000 := by
+    have hnum : (certA 0 * 5 + (m4P2OutInt : ℝ) / (certDenom : ℝ)) * ((piHi52 : ℝ) / S_REAL / 24576) ^ 4 / 384 +
+        (509000 / S_REAL + (1 / 7800 / 4) * (8714000 / S_REAL)) ≤ 90 / 100000000000 := by
       have ha0 : certA 0 = (certA0Num : ℝ) / (certDenom : ℝ) := by unfold certA certANum; simp
       rw [ha0]; unfold certA0Num m4P2OutInt certDenom piHi52; rw [S_REAL_eq]; norm_num
     exact le_trans (abs_sub _ _) (by linarith)
@@ -189,9 +189,9 @@ theorem selfEnergy_ge_E_LO : (E_LO_52 : ℝ) / S_REAL ≤ selfEnergy certA 4095 
   have hOut := allOut_ok
   unfold RangeOk at hIn hOut
   dsimp only at hIn hOut
-  have h0_eq : ((0 : Nat) : ℝ) * π / 12288 = 0 := by norm_num
-  have hp3_eq : ((4096 : Nat) : ℝ) * π / 12288 = π / 3 := by push_cast; ring
-  have hpi_eq : ((12288 : Nat) : ℝ) * π / 12288 = π := by push_cast; ring
+  have h0_eq : ((0 : Nat) : ℝ) * π / 24576 = 0 := by norm_num
+  have hp3_eq : ((8192 : Nat) : ℝ) * π / 24576 = π / 3 := by push_cast; ring
+  have hpi_eq : ((24576 : Nat) : ℝ) * π / 24576 = π := by push_cast; ring
   rw [h0_eq, hp3_eq] at hIn
   rw [hp3_eq, hpi_eq] at hOut
   have hIn_congr : ∀ᵐ t ∂volume, t ∈ Set.uIoc (0 : ℝ) (π / 3) →
@@ -220,16 +220,16 @@ theorem selfEnergy_ge_E_LO : (E_LO_52 : ℝ) / S_REAL ≤ selfEnergy certA 4095 
   have hf1_pi : f1Osc certA 4095 π = 0 := by
     unfold f1Osc; rw [Finset.sum_eq_zero (fun k _ => by rw [Real.sin_nat_mul_pi, mul_zero]), mul_zero]
   have hud_0 : (evalNode false 0).ud = 0 := beq_iff_eq.mp (of_decide_eq_true evalNode_in_0_ud_ok)
-  have hud_pi : (evalNode true 12288).ud = 0 := beq_iff_eq.mp (of_decide_eq_true evalNode_out_12288_ud_ok)
-  have huv_diff : |((evalNode false 4096).uv : ℝ) / S_REAL - ((evalNode true 4096).uv : ℝ) / S_REAL| ≤ 1000 / S_REAL := by
-    have hle := of_decide_eq_true evalNode_4096_uv_diff_ok
-    have hR : (((evalNode false 4096).uv - (evalNode true 4096).uv).natAbs : ℝ) ≤ 1000 := by exact_mod_cast hle
+  have hud_pi : (evalNode true 24576).ud = 0 := beq_iff_eq.mp (of_decide_eq_true evalNode_out_24576_ud_ok)
+  have huv_diff : |((evalNode false 8192).uv : ℝ) / S_REAL - ((evalNode true 8192).uv : ℝ) / S_REAL| ≤ 1000 / S_REAL := by
+    have hle := of_decide_eq_true evalNode_8192_uv_diff_ok
+    have hR : (((evalNode false 8192).uv - (evalNode true 8192).uv).natAbs : ℝ) ≤ 1000 := by exact_mod_cast hle
     rw [← sub_div, abs_div, abs_of_pos hS, ← Int.cast_sub, ← Int.cast_abs, ← Nat.cast_natAbs]
     exact div_le_div_of_nonneg_right hR hS.le
-  have hud_diff : ((evalNode false 4096).ud : ℝ) / S_REAL - ((evalNode true 4096).ud : ℝ) / S_REAL =
-      (2667069 : ℝ) / S_REAL := by
-    have heq := beq_iff_eq.mp (of_decide_eq_true evalNode_4096_ud_diff_ok)
-    have hR : (((evalNode false 4096).ud - (evalNode true 4096).ud : Int) : ℝ) = (2667069 : ℝ) := by
+  have hud_diff : ((evalNode false 8192).ud : ℝ) / S_REAL - ((evalNode true 8192).ud : ℝ) / S_REAL =
+      (-26738929992 : ℝ) / S_REAL := by
+    have heq := beq_iff_eq.mp (of_decide_eq_true evalNode_8192_ud_diff_ok)
+    have hR : (((evalNode false 8192).ud - (evalNode true 8192).ud : Int) : ℝ) = (-26738929992 : ℝ) := by
       exact_mod_cast heq
     rw [← sub_div, ← Int.cast_sub, hR]
   have hf1_p3_bd : |f1Osc certA 4095 (π / 3)| ≤ 1 / 10 := by
@@ -246,27 +246,27 @@ theorem selfEnergy_ge_E_LO : (E_LO_52 : ℝ) / S_REAL ≤ selfEnergy certA 4095 
     have hnum : 4095 * 2 / S_REAL + (f1AtP3Raw : ℝ) / S_REAL * 2 ≤ 1 / 10 := by
       unfold f1AtP3Raw; rw [S_REAL_eq]; norm_num
     linarith
-  have hf1_term : |f1Osc certA 4095 (π / 3) * (((evalNode false 4096).uv : ℝ) / S_REAL - ((evalNode true 4096).uv : ℝ) / S_REAL)| ≤ 100 / S_REAL := by
+  have hf1_term : |f1Osc certA 4095 (π / 3) * (((evalNode false 8192).uv : ℝ) / S_REAL - ((evalNode true 8192).uv : ℝ) / S_REAL)| ≤ 100 / S_REAL := by
     rw [abs_mul]
     have h := mul_le_mul hf1_p3_bd huv_diff (abs_nonneg _) (by norm_num)
     linarith [show (1 / 10 : ℝ) * (1000 / S_REAL) = 100 / S_REAL by ring]
-  have hf2_term : ((-(f2AtP3Sum : ℝ)) - 4095) / S_REAL * ((2667069 : ℝ) / S_REAL) ≤
-      -(f2Osc certA 4095 (π / 3) * (((evalNode false 4096).ud : ℝ) / S_REAL - ((evalNode true 4096).ud : ℝ) / S_REAL)) := by
-    have hf2 := (abs_le.mp f2AtP3Sum_sound).1
+  have hf2_term : ((-(f2AtP3Sum : ℝ)) + 4095) / S_REAL * ((-26738929992 : ℝ) / S_REAL) ≤
+      -(f2Osc certA 4095 (π / 3) * (((evalNode false 8192).ud : ℝ) / S_REAL - ((evalNode true 8192).ud : ℝ) / S_REAL)) := by
+    have hf2 := (abs_le.mp f2AtP3Sum_sound).2
     rw [hud_diff]
-    have hge : ((-(f2AtP3Sum : ℝ)) - 4095) / S_REAL ≤ -f2Osc certA 4095 (π / 3) := by rw [sub_div, neg_div]; linarith
-    have hmul := mul_le_mul_of_nonneg_right hge (show (0 : ℝ) ≤ (2667069 : ℝ) / S_REAL by positivity)
-    linarith [show -(f2Osc certA 4095 (π / 3) * ((2667069 : ℝ) / S_REAL)) =
-      (-f2Osc certA 4095 (π / 3)) * ((2667069 : ℝ) / S_REAL) by ring]
-  have hint_pw_lb : (19253519887961 : ℝ) / S_REAL - 100 / S_REAL +
-      ((-(f2AtP3Sum : ℝ)) - 4095) / S_REAL * ((2667069 : ℝ) / S_REAL) ≤
+    have hle : -f2Osc certA 4095 (π / 3) ≤ ((-(f2AtP3Sum : ℝ)) + 4095) / S_REAL := by rw [add_div, neg_div]; linarith
+    have hmul := mul_le_mul_of_nonpos_right hle (show ((-26738929992 : ℝ) / S_REAL) ≤ 0 by rw [S_REAL_eq]; norm_num)
+    linarith [show -(f2Osc certA 4095 (π / 3) * ((-26738929992 : ℝ) / S_REAL)) =
+      (-f2Osc certA 4095 (π / 3)) * ((-26738929992 : ℝ) / S_REAL) by ring]
+  have hint_pw_lb : (19279139685569 : ℝ) / S_REAL - 100 / S_REAL +
+      ((-(f2AtP3Sum : ℝ)) + 4095) / S_REAL * ((-26738929992 : ℝ) / S_REAL) ≤
       ∫ t in (0 : ℝ)..π, cosineDensity certA 4095 t * pwUAll t := by
     have h1 := hIn.2.1; have h2 := hOut.2.1
     rw [hint_in_eq, hf1_0, hud_0] at h1
     rw [hint_out_eq, hf1_pi, hud_pi] at h2
     simp only [zero_mul, Int.cast_zero, zero_div, mul_zero, sub_zero, zero_sub] at h1 h2
-    have hcomb : (((-2626294024574 : Int) : ℝ) / S_REAL) + (((21879813912535 : Int) : ℝ) / S_REAL) =
-        (19253519887961 : ℝ) / S_REAL := by push_cast; ring
+    have hcomb : (((-2632381464243 : Int) : ℝ) / S_REAL) + (((21911521149812 : Int) : ℝ) / S_REAL) =
+        (19279139685569 : ℝ) / S_REAL := by push_cast; ring
     have hf1_lb := (abs_le.mp hf1_term).1
     rw [mul_sub] at hf1_lb
     have hf2_t := hf2_term
@@ -280,9 +280,9 @@ theorem selfEnergy_ge_E_LO : (E_LO_52 : ℝ) / S_REAL ≤ selfEnergy certA 4095 
         (fun t => cosineDensity certA 4095 t * unitCirclePot certA 4095 (1 - circleMap 0 1 t) - cosineDensity certA 4095 t * pwUAll t) := by
       ext t; ring
     rw [hfun]; exact hi_u.sub hi_all
-  have hcs := abs_integral_cosineDensity_mul_err_le certA 4095 (by norm_num : (0 : ℝ) ≤ 369 / 100000000000) hi_err pwUAll_approx
+  have hcs := abs_integral_cosineDensity_mul_err_le certA 4095 (by norm_num : (0 : ℝ) ≤ 90 / 100000000000) hi_err pwUAll_approx
   have hcs_ub : |∫ t in (0 : ℝ)..π, cosineDensity certA 4095 t * (unitCirclePot certA 4095 (1 - circleMap 0 1 t) - pwUAll t)| ≤
-      ((piHi52 : ℝ) / S_REAL) * (16019 / 100000) * (369 / 100000000000) := by
+      ((piHi52 : ℝ) / S_REAL) * (16027 / 100000) * (90 / 100000000000) := by
     refine le_trans hcs ?_
     have h1 := mul_le_mul hpi_hi normDSq_sqrt_bound (Real.sqrt_nonneg _) (by unfold piHi52; rw [S_REAL_eq]; norm_num)
     exact mul_le_mul_of_nonneg_right h1 (by norm_num)
@@ -291,9 +291,9 @@ theorem selfEnergy_ge_E_LO : (E_LO_52 : ℝ) / S_REAL ≤ selfEnergy certA 4095 
       ∫ t in (0 : ℝ)..π, cosineDensity certA 4095 t * (unitCirclePot certA 4095 (1 - circleMap 0 1 t) - pwUAll t) := by
     rw [← intervalIntegral.integral_sub hi_u hi_all]
     exact intervalIntegral.integral_congr (fun t _ => by ring)
-  set intULb : ℝ := (19253519887961 : ℝ) / S_REAL - 100 / S_REAL +
-      ((-(f2AtP3Sum : ℝ)) - 4095) / S_REAL * ((2667069 : ℝ) / S_REAL) -
-      ((piHi52 : ℝ) / S_REAL) * (16019 / 100000) * (369 / 100000000000)
+  set intULb : ℝ := (19279139685569 : ℝ) / S_REAL - 100 / S_REAL +
+      ((-(f2AtP3Sum : ℝ)) + 4095) / S_REAL * ((-26738929992 : ℝ) / S_REAL) -
+      ((piHi52 : ℝ) / S_REAL) * (16027 / 100000) * (90 / 100000000000)
   have hint_u_ge : intULb ≤ ∫ t in (0 : ℝ)..π, cosineDensity certA 4095 t * unitCirclePot certA 4095 (1 - circleMap 0 1 t) := by
     have hneg := (abs_le.mp hcs_ub).1
     dsimp only [intULb]; linarith
@@ -313,7 +313,7 @@ theorem selfEnergy_ge_E_LO : (E_LO_52 : ℝ) / S_REAL ≤ selfEnergy certA 4095 
   rw [le_div_iff₀ ha0_pos]
   have hsum_bd := sumA2OverK_bound
   have hnum : (E_LO_52 : ℝ) / S_REAL * (2 * ((certA0Num : ℝ) / (certDenom : ℝ))) ≤
-      -((6128436567912 : ℝ) / S_REAL) + intULb / ((piHi52 : ℝ) / S_REAL) := by
+      -((6135456327651 : ℝ) / S_REAL) + intULb / ((piHi52 : ℝ) / S_REAL) := by
     dsimp only [intULb]; unfold E_LO_52 certA0Num certDenom f2AtP3Sum piHi52; rw [S_REAL_eq]; norm_num
   rw [ha0_eq]; linarith
 
@@ -324,9 +324,9 @@ theorem circle_auxPotential_ge_target :
   have htarget : c82aTarget ≤ (target52 : ℝ) / S_REAL := by
     unfold c82aTarget target52; rw [S_REAL_eq]; norm_num
   have hE := selfEnergy_ge_E_LO
-  have h0_eq : ((0 : Nat) : ℝ) * π / 12288 = 0 := by norm_num
-  have hp3_eq : ((4096 : Nat) : ℝ) * π / 12288 = π / 3 := by push_cast; ring
-  have hpi_eq : ((12288 : Nat) : ℝ) * π / 12288 = π := by push_cast; ring
+  have h0_eq : ((0 : Nat) : ℝ) * π / 24576 = 0 := by norm_num
+  have hp3_eq : ((8192 : Nat) : ℝ) * π / 24576 = π / 3 := by push_cast; ring
+  have hpi_eq : ((24576 : Nat) : ℝ) * π / 24576 = π := by push_cast; ring
   rcases le_total t (π / 3) with hle | hge
   · have hF := auxPotential_eq_panelG_sub (isOut := false) (t := t)
       (by simp only [Bool.false_eq_true, ↓reduceIte]; exact ⟨ht.1, hle⟩)

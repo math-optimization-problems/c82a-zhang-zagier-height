@@ -115,7 +115,7 @@ private theorem checkBlocksAsc_weighted :
 
 private theorem blkL1_global_bounds :
     (∑ b ∈ Finset.range 128, ((b + 1 : Nat) : ℝ) * blkValL1 b) ≤ 1 / 10 ∧
-    (∑ b ∈ Finset.range 128, ((b + 1 : Nat) : ℝ) * blkDerL1 b) ≤ 8 ∧
+    (∑ b ∈ Finset.range 128, ((b + 1 : Nat) : ℝ) * blkDerL1 b) ≤ 11 ∧
     (∑ b ∈ Finset.range 128, blkValL1 b) ≤ 106 / 100 ∧
     (∑ b ∈ Finset.range 128, blkDerL1 b) ≤ 106 / 100 := by
   have hS := S_REAL_pos
@@ -132,11 +132,11 @@ private theorem blkL1_global_bounds :
     have h3 : ((blockWeightedL1 0 blocksAsc).1 : ℝ) / S_REAL ≤ 1 / 10 :=
       le_trans (div_le_div_of_nonneg_right h1 hS.le) h2
     rwa [hwv] at h3
-  have hd_w : (∑ b ∈ Finset.range 128, ((b + 1 : Nat) : ℝ) * blkDerL1 b) ≤ 8 := by
-    have h1 : ((blockWeightedL1 0 blocksAsc).2 : ℝ) ≤ ((8 * SCALE_NAT : Nat) : ℝ) := by exact_mod_cast hok.2
-    have h2 : ((8 * SCALE_NAT : Nat) : ℝ) / S_REAL = 8 := by
+  have hd_w : (∑ b ∈ Finset.range 128, ((b + 1 : Nat) : ℝ) * blkDerL1 b) ≤ 11 := by
+    have h1 : ((blockWeightedL1 0 blocksAsc).2 : ℝ) ≤ ((11 * SCALE_NAT : Nat) : ℝ) := by exact_mod_cast hok.2
+    have h2 : ((11 * SCALE_NAT : Nat) : ℝ) / S_REAL = 11 := by
       push_cast; have hSn : (SCALE_NAT : ℝ) = S_REAL := rfl; rw [hSn, mul_div_cancel_right₀ _ hS.ne']
-    have h3 : ((blockWeightedL1 0 blocksAsc).2 : ℝ) / S_REAL ≤ 8 :=
+    have h3 : ((blockWeightedL1 0 blocksAsc).2 : ℝ) / S_REAL ≤ 11 :=
       h2 ▸ div_le_div_of_nonneg_right h1 hS.le
     rwa [hwd] at h3
   have hv_sum : (∑ b ∈ Finset.range 128, blkValL1 b) ≤ 106 / 100 := by
@@ -376,7 +376,7 @@ private theorem evalBlocksRec_sound {p32x p32y spx spy : Nat} {pows : List (Nat 
       have hstep_chan : ∀ (f : Nat → Int) (L : Nat → ℝ) (tx ty bx by_ : Nat) (mc' : Nat × Nat),
           cmulShift tx ty p32x p32y = mc' →
           (∀ n, L n = ∑ j ∈ Finset.range 32, |((f (32 * n + j) : Int) : ℝ)| / S_REAL) →
-          (∑ n ∈ Finset.range 128, ((n + 1 : Nat) : ℝ) * L n) ≤ 8 →
+          (∑ n ∈ Finset.range 128, ((n + 1 : Nat) : ℝ) * L n) ≤ 11 →
           (∑ n ∈ Finset.range 128, L n) ≤ 106 / 100 →
           ‖toCU tx ty - ∑ m ∈ Finset.range (32 * k), (((f (32 * (b + 1) + m) : Int) : ℂ) / S_REAL) * u ^ m‖ ≤
             (1 + δ) ^ k * ((k : ℝ) * (4 / S_REAL) + (∑ j ∈ Finset.range k, ((j + 1 : Nat) : ℝ) * L (b + 1 + j)) * δ) →
@@ -424,14 +424,14 @@ private theorem evalBlocksRec_sound {p32x p32y spx spy : Nat} {pows : List (Nat 
                 norm_mul, norm_div, Complex.norm_intCast, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hS, norm_pow]
               exact mul_le_of_le_one_right (by positivity) (pow_le_one₀ (norm_nonneg u) hu1)
           exact le_trans (hpart (k + 1)) (blkSum_le_global L hLnn hLs hbk128)
-        have hsum_w_le : ∑ j ∈ Finset.range (k + 1), ((j + 1 : Nat) : ℝ) * L (b + j) ≤ 8 := by
+        have hsum_w_le : ∑ j ∈ Finset.range (k + 1), ((j + 1 : Nat) : ℝ) * L (b + j) ≤ 11 := by
           have h1 : ∑ j ∈ Finset.range (k + 1), ((j + 1 : Nat) : ℝ) * L (b + j) ≤
               ∑ j ∈ Finset.range (k + 1), ((b + j + 1 : Nat) : ℝ) * L (b + j) := by
             refine Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_right ?_ (hLnn _)
             exact_mod_cast (show j + 1 ≤ b + j + 1 by omega)
           exact le_trans h1 (blkSum_le_global (fun n => ((n + 1 : Nat) : ℝ) * L n)
             (fun n => mul_nonneg (Nat.cast_nonneg _) (hLnn n)) hLw hbk128)
-        have hsum_prev_le : ∑ j ∈ Finset.range k, ((j + 1 : Nat) : ℝ) * L (b + 1 + j) ≤ 8 := by
+        have hsum_prev_le : ∑ j ∈ Finset.range k, ((j + 1 : Nat) : ℝ) * L (b + 1 + j) ≤ 11 := by
           have h1 : ∑ j ∈ Finset.range k, ((j + 1 : Nat) : ℝ) * L (b + 1 + j) ≤
               ∑ j ∈ Finset.range k, ((b + 1 + j + 1 : Nat) : ℝ) * L (b + 1 + j) := by
             refine Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_right ?_ (hLnn _)
@@ -445,11 +445,11 @@ private theorem evalBlocksRec_sound {p32x p32y spx spy : Nat} {pows : List (Nat 
         have htx_tiny : ‖toCU tx ty - Ptail‖ ≤ 1 / 100 := by
           have hkR : (k : ℝ) ≤ 128 := by exact_mod_cast (show k ≤ 128 by omega)
           have hinner : (k : ℝ) * (4 / S_REAL) + (∑ j ∈ Finset.range k, ((j + 1 : Nat) : ℝ) * L (b + 1 + j)) * δ ≤
-              128 * (4 / S_REAL) + 8 * (32 * (3203 / S_REAL)) := by
+              128 * (4 / S_REAL) + 11 * (32 * (3203 / S_REAL)) := by
             have h1 : (k : ℝ) * (4 / S_REAL) ≤ 128 * (4 / S_REAL) := mul_le_mul_of_nonneg_right hkR (by positivity)
             have h2 := mul_le_mul hsum_prev_le hδ_cap hδ_nn (by norm_num)
             linarith only [h1, h2]
-          have hnum : (1001 / 1000 : ℝ) * (128 * (4 / S_REAL) + 8 * (32 * (3203 / S_REAL))) ≤ 1 / 100 := by
+          have hnum : (1001 / 1000 : ℝ) * (128 * (4 / S_REAL) + 11 * (32 * (3203 / S_REAL))) ≤ 1 / 100 := by
             rw [S_REAL_eq]; norm_num
           have hnn_in : 0 ≤ (k : ℝ) * (4 / S_REAL) + (∑ j ∈ Finset.range k, ((j + 1 : Nat) : ℝ) * L (b + 1 + j)) * δ :=
             add_nonneg (by positivity) (mul_nonneg (Finset.sum_nonneg fun _ _ => mul_nonneg (Nat.cast_nonneg _) (hLnn _)) hδ_nn)
@@ -515,11 +515,11 @@ private theorem evalBlocksRec_sound {p32x p32y spx spy : Nat} {pows : List (Nat 
           rw [sub_add_cancel] at htri
           have hk1R : ((k + 1 : Nat) : ℝ) ≤ 128 := by exact_mod_cast (show k + 1 ≤ 128 by omega)
           have hinner : ((k + 1 : Nat) : ℝ) * (4 / S_REAL) + (∑ j ∈ Finset.range (k + 1), ((j + 1 : Nat) : ℝ) * L (b + j)) * δ ≤
-              128 * (4 / S_REAL) + 8 * (32 * (3203 / S_REAL)) := by
+              128 * (4 / S_REAL) + 11 * (32 * (3203 / S_REAL)) := by
             have h1 : ((k + 1 : Nat) : ℝ) * (4 / S_REAL) ≤ 128 * (4 / S_REAL) := mul_le_mul_of_nonneg_right hk1R (by positivity)
             have h2 := mul_le_mul hsum_w_le hδ_cap hδ_nn (by norm_num)
             linarith only [h1, h2]
-          have hnum : (1001 / 1000 : ℝ) * (128 * (4 / S_REAL) + 8 * (32 * (3203 / S_REAL))) ≤ 1 / 100 := by
+          have hnum : (1001 / 1000 : ℝ) * (128 * (4 / S_REAL) + 11 * (32 * (3203 / S_REAL))) ≤ 1 / 100 := by
             rw [S_REAL_eq]; norm_num
           have hnn_in : 0 ≤ ((k + 1 : Nat) : ℝ) * (4 / S_REAL) + (∑ j ∈ Finset.range (k + 1), ((j + 1 : Nat) : ℝ) * L (b + j)) * δ :=
             add_nonneg (by positivity) (mul_nonneg (Finset.sum_nonneg fun _ _ => mul_nonneg (Nat.cast_nonneg _) (hLnn _)) hδ_nn)
@@ -538,7 +538,7 @@ theorem evalBlock32Pair_sound {d : Nat} (hd5 : 5 ≤ d) (hd12 : d ≤ 12)
     ‖toC res.1 - ∑ m ∈ Finset.range (2 ^ d), (((DyadicVec.get 12 aVal52Lit m : Int) : ℂ) / S_REAL) * u ^ m‖ ≤
       10 * e0 + 4000 / S_REAL ∧
     ‖toC res.2 - ∑ m ∈ Finset.range (2 ^ d), (((DyadicVec.get 12 aDer52Lit m : Int) : ℂ) / S_REAL) * u ^ m‖ ≤
-      300 * e0 + 4000 / S_REAL := by
+      360 * e0 + 4000 / S_REAL := by
   intro res
   have hS := S_REAL_pos
   have hpow_k : 1 <<< (d - 5) = 2 ^ (d - 5) := by simp [Nat.shiftLeft_eq]
@@ -594,7 +594,7 @@ theorem evalBlock32Pair_sound {d : Nat} (hd5 : 5 ≤ d) (hd12 : d ≤ 12)
   have hvw_le : ∑ j ∈ Finset.range (2 ^ (d - 5)), ((j + 1 : Nat) : ℝ) * blkValL1 (0 + j) ≤ 1 / 10 := by
     simpa using blkSum_le_global (fun n => ((n + 1 : Nat) : ℝ) * blkValL1 n)
       (fun n => mul_nonneg (Nat.cast_nonneg _) (by unfold blkValL1; positivity)) hg_vw (b := 0) (k := 2 ^ (d - 5)) (by omega)
-  have hdw_le : ∑ j ∈ Finset.range (2 ^ (d - 5)), ((j + 1 : Nat) : ℝ) * blkDerL1 (0 + j) ≤ 8 := by
+  have hdw_le : ∑ j ∈ Finset.range (2 ^ (d - 5)), ((j + 1 : Nat) : ℝ) * blkDerL1 (0 + j) ≤ 11 := by
     simpa using blkSum_le_global (fun n => ((n + 1 : Nat) : ℝ) * blkDerL1 n)
       (fun n => mul_nonneg (Nat.cast_nonneg _) (by unfold blkDerL1; positivity)) hg_dw (b := 0) (k := 2 ^ (d - 5)) (by omega)
   rw [hres_eq]
@@ -628,12 +628,12 @@ theorem evalBlock32Pair_sound {d : Nat} (hd5 : 5 ≤ d) (hd12 : d ≤ 12)
       add_nonneg (by positivity) (mul_nonneg (Finset.sum_nonneg fun _ _ => mul_nonneg (Nat.cast_nonneg _) (by unfold blkDerL1; positivity)) hδ_nn)
     have hinner : ((2 ^ (d - 5) : Nat) : ℝ) * (4 / S_REAL) +
         (∑ j ∈ Finset.range (2 ^ (d - 5)), ((j + 1 : Nat) : ℝ) * blkDerL1 (0 + j)) * δ ≤
-        128 * (4 / S_REAL) + 8 * δ :=
+        128 * (4 / S_REAL) + 11 * δ :=
       add_le_add (mul_le_mul_of_nonneg_right hkR (by positivity)) (mul_le_mul_of_nonneg_right hdw_le hδ_nn)
     have hmul := le_trans hrec.2 (mul_le_mul hpow_ub hinner hnn_in (by norm_num))
     dsimp only [δ] at hmul
-    linarith only [hmul, he0, show (1001 / 1000 : ℝ) * (128 * (4 / S_REAL) + 8 * (32 * (e0 + 3 / S_REAL))) =
-      (256256 / 1000) * e0 + (1281280 / 1000) / S_REAL by ring,
-      div_le_div_of_nonneg_right (show (1281280 / 1000 : ℝ) ≤ 4000 by norm_num) hS.le]
+    linarith only [hmul, he0, show (1001 / 1000 : ℝ) * (128 * (4 / S_REAL) + 11 * (32 * (e0 + 3 / S_REAL))) =
+      (352352 / 1000) * e0 + (1569568 / 1000) / S_REAL by ring,
+      div_le_div_of_nonneg_right (show (1569568 / 1000 : ℝ) ≤ 4000 by norm_num) hS.le]
 
 end ZhangZagierC82a

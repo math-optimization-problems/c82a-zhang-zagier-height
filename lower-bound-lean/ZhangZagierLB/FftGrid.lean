@@ -12,7 +12,7 @@ def scMidPiFrac (num den : Nat) : Int × Int :=
   let cs := sinCosSmall52 t
   (intDivFloor (cs.1.lo + cs.1.hi) 2, intDivFloor (cs.2.lo + cs.2.hi) 2)
 
-def halfStepSq12 : List (Int × Int) :=
+def halfStepSq13 : List (Int × Int) :=
   [
     (4350143191342986, 1165617355080100),
     (4465070708241485, 587837710644314),
@@ -25,13 +25,12 @@ def halfStepSq12 : List (Int × Int) :=
     (4503597272391361, 4605622733700),
     (4503599038625673, 2302811667891),
     (4503599480184288, 1151405871576),
-    (4503599590573944, 575702940492) ]
+    (4503599590573944, 575702940492),
+    (4503599618171358, 287851470834) ]
 
-theorem halfStepSq12_eq :
-    halfStepSq12 =
-    [ scMidPiFrac 2048 24576, scMidPiFrac 1024 24576, scMidPiFrac 512 24576, scMidPiFrac 256 24576,
-      scMidPiFrac 128 24576, scMidPiFrac 64 24576, scMidPiFrac 32 24576, scMidPiFrac 16 24576,
-      scMidPiFrac 8 24576, scMidPiFrac 4 24576, scMidPiFrac 2 24576, scMidPiFrac 1 24576 ] := by rfl
+theorem halfStepSq13_eq :
+    halfStepSq13 =
+    [ scMidPiFrac 4096 49152, scMidPiFrac 2048 49152, scMidPiFrac 1024 49152, scMidPiFrac 512 49152, scMidPiFrac 256 49152, scMidPiFrac 128 49152, scMidPiFrac 64 49152, scMidPiFrac 32 49152, scMidPiFrac 16 49152, scMidPiFrac 8 49152, scMidPiFrac 4 49152, scMidPiFrac 2 49152, scMidPiFrac 1 49152 ] := by rfl
 
 def sectorP6 : Int × Int := (3900231685776981, 2251799813685247)
 def sectorP3 : Int × Int := (2251799813685248, 3900231685776981)
@@ -48,27 +47,43 @@ def sectorRot (q : Nat) : Int × Int :=
   | 4 => (-sectorP3.1, sectorP3.2)
   | _ => (-sectorP6.1, sectorP6.2)
 
-def halfStepVec : DyadicVec (Int × Int) 12 :=
-  powVecFromSquares 12 halfStepSq12 SCALE_INT 0
+def halfStepVec : DyadicVec (Int × Int) 13 :=
+  powVecFromSquares 13 halfStepSq13 SCALE_INT 0
 
 def expHalfStep (m : Nat) : Int × Int :=
-  if m == 24576 then (-SCALE_INT, 0)
+  if m == 49152 then (-SCALE_INT, 0)
   else
-    let q := m / 4096
-    let r := m % 4096
-    let h := DyadicVec.get 12 halfStepVec r
+    let q := m / 8192
+    let r := m % 8192
+    let h := DyadicVec.get 13 halfStepVec r
     if q == 0 then h
     else
       let w := sectorRot q
       fpComplexMul w.1 w.2 h.1 h.2
 
-def cosetSq1 : List (Int × Int) := sectorP6 :: halfStepSq12.take 11
-def cosetSq2 : List (Int × Int) := sectorP3 :: sectorP6 :: halfStepSq12.take 10
+def cosetSq1 : List (Int × Int) :=
+  [ (4350143191342986, 1165617355080100), (4465070708241485, 587837710644314), (4493957074865699, 294549508429737), (4501188343728567, 147353649204056), (4502996766109879, 73686688456182), (4503448909533374, 36844577271757), (4503561947753591, 18422442768271), (4503590207456418, 9211240650745), (4503597272391361, 4605622733700), (4503599038625673, 2302811667891), (4503599480184288, 1151405871576), (4503599590573944, 575702940492) ]
+theorem cosetSq1_eq : cosetSq1 = [ scMidPiFrac 2048 24576, scMidPiFrac 1024 24576, scMidPiFrac 512 24576, scMidPiFrac 256 24576, scMidPiFrac 128 24576, scMidPiFrac 64 24576, scMidPiFrac 32 24576, scMidPiFrac 16 24576, scMidPiFrac 8 24576, scMidPiFrac 4 24576, scMidPiFrac 2 24576, scMidPiFrac 1 24576 ] := by rfl
+def cosetSq2 : List (Int × Int) :=
+  [ (3900231685776981, 2251799813685247), (4350143191342986, 1165617355080100), (4465070708241485, 587837710644314), (4493957074865699, 294549508429737), (4501188343728567, 147353649204056), (4502996766109879, 73686688456182), (4503448909533374, 36844577271757), (4503561947753591, 18422442768271), (4503590207456418, 9211240650745), (4503597272391361, 4605622733700), (4503599038625673, 2302811667891), (4503599480184288, 1151405871576) ]
+theorem cosetSq2_eq : cosetSq2 = [ scMidPiFrac 4096 24576, scMidPiFrac 2048 24576, scMidPiFrac 1024 24576, scMidPiFrac 512 24576, scMidPiFrac 256 24576, scMidPiFrac 128 24576, scMidPiFrac 64 24576, scMidPiFrac 32 24576, scMidPiFrac 16 24576, scMidPiFrac 8 24576, scMidPiFrac 4 24576, scMidPiFrac 2 24576 ] := by rfl
+def cosetSq3 : List (Int × Int) :=
+  [ (3184525836262886, 3184525836262886), (4160783518353059, 1723452963400281), (4417064223354456, 878608701535426), (4481913564205715, 441429956664131), (4498174844384959, 220981159816896), (4502243227362950, 110523867631002), (4503260514601325, 55266095250831), (4503514848380233, 27633567819521), (4503578432573056, 13816848934482), (4503594328668019, 6908432595346), (4503598302694682, 3454217313686), (4503599296201530, 1727108783845) ]
+theorem cosetSq3_eq : cosetSq3 = [ scMidPiFrac 6144 24576, scMidPiFrac 3072 24576, scMidPiFrac 1536 24576, scMidPiFrac 768 24576, scMidPiFrac 384 24576, scMidPiFrac 192 24576, scMidPiFrac 96 24576, scMidPiFrac 48 24576, scMidPiFrac 24 24576, scMidPiFrac 12 24576, scMidPiFrac 6 24576, scMidPiFrac 3 24576 ] := by rfl
+def cosetSq4 : List (Int × Int) :=
+  [ (2251799813685248, 3900231685776981), (3900231685776981, 2251799813685247), (4350143191342986, 1165617355080100), (4465070708241485, 587837710644314), (4493957074865699, 294549508429737), (4501188343728567, 147353649204056), (4502996766109879, 73686688456182), (4503448909533374, 36844577271757), (4503561947753591, 18422442768271), (4503590207456418, 9211240650745), (4503597272391361, 4605622733700), (4503599038625673, 2302811667891) ]
+theorem cosetSq4_eq : cosetSq4 = [ scMidPiFrac 8192 24576, scMidPiFrac 4096 24576, scMidPiFrac 2048 24576, scMidPiFrac 1024 24576, scMidPiFrac 512 24576, scMidPiFrac 256 24576, scMidPiFrac 128 24576, scMidPiFrac 64 24576, scMidPiFrac 32 24576, scMidPiFrac 16 24576, scMidPiFrac 8 24576, scMidPiFrac 4 24576 ] := by rfl
+def cosetSq5 : List (Int × Int) :=
+  [ (1165617355080100, 4350143191342986), (3572945807708745, 2741617744841205), (4264594178340053, 1447634656161490), (4443446542725046, 733615993280210), (4488536164369677, 368038999016704), (4499832185812374, 184173568078317), (4502657668472368, 92106048653973), (4503364131488854, 46055432592730), (4503540753015261, 23028017335486), (4503584908757636, 11514046297818), (4503595947715778, 5757027852674), (4503598707456722, 2878514514308) ]
+theorem cosetSq5_eq : cosetSq5 = [ scMidPiFrac 10240 24576, scMidPiFrac 5120 24576, scMidPiFrac 2560 24576, scMidPiFrac 1280 24576, scMidPiFrac 640 24576, scMidPiFrac 320 24576, scMidPiFrac 160 24576, scMidPiFrac 80 24576, scMidPiFrac 40 24576, scMidPiFrac 20 24576, scMidPiFrac 10 24576, scMidPiFrac 5 24576 ] := by rfl
 
 def cosetModVec (r : Nat) : DyadicVec (Int × Int) 12 :=
   match r with
   | 1 => powVecFromSquares 12 cosetSq1 SCALE_INT 0
   | 2 => powVecFromSquares 12 cosetSq2 SCALE_INT 0
+  | 3 => powVecFromSquares 12 cosetSq3 SCALE_INT 0
+  | 4 => powVecFromSquares 12 cosetSq4 SCALE_INT 0
+  | 5 => powVecFromSquares 12 cosetSq5 SCALE_INT 0
   | _ => powVecFromSquares 12 [] SCALE_INT 0
 
 def zetaSq12 : List (Int × Int) :=
@@ -88,9 +103,7 @@ def zetaSq12 : List (Int × Int) :=
 
 theorem zetaSq12_eq :
     zetaSq12 =
-    [ (0, SCALE_INT), scMidPiFrac 1024 4096, scMidPiFrac 512 4096, scMidPiFrac 256 4096,
-      scMidPiFrac 128 4096, scMidPiFrac 64 4096, scMidPiFrac 32 4096, scMidPiFrac 16 4096,
-      scMidPiFrac 8 4096, scMidPiFrac 4 4096, scMidPiFrac 2 4096, scMidPiFrac 1 4096 ] := by rfl
+    [ (0, SCALE_INT), scMidPiFrac 1024 4096, scMidPiFrac 512 4096, scMidPiFrac 256 4096, scMidPiFrac 128 4096, scMidPiFrac 64 4096, scMidPiFrac 32 4096, scMidPiFrac 16 4096, scMidPiFrac 8 4096, scMidPiFrac 4 4096, scMidPiFrac 2 4096, scMidPiFrac 1 4096 ] := by rfl
 
 def fftTw0 : DyadicVec (Int × Int) 12 := powVecFromSquares 12 (zetaSq12.take 12) SCALE_INT 0
 def fftTw1 : DyadicVec (Int × Int) 11 := powVecFromSquares 11 (zetaSq12.take 11) SCALE_INT 0

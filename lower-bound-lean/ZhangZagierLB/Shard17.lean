@@ -1,19 +1,15 @@
 module
 
 public import ZhangZagierLB.PanelCore
-import ZhangZagierLB.Shard12
 
 @[expose] public section
 
 namespace ZhangZagierC82a
 
-
-theorem chunk_in_1024_ok : checkRange false 1024 64 = (true, 23047181923) := by decide +kernel
-theorem chunk_in_2496_ok : checkRange false 2496 64 = (true, (-102287024738)) := by decide +kernel
-theorem chunk_in_3648_ok : checkRange false 3648 64 = (true, (-81790009928)) := by decide +kernel
-theorem chunk_out_4544_ok : checkRange true 4544 64 = (true, (-50671986191)) := by decide +kernel
-theorem chunk_out_5568_ok : checkRange true 5568 64 = (true, 74000806884) := by decide +kernel
-theorem chunk_out_6912_ok : checkRange true 6912 64 = (true, 160204812059) := by decide +kernel
-theorem chunk_out_8384_ok : checkRange true 8384 64 = (true, 212659034453) := by decide +kernel
+theorem chunk_out_8256_8_ok : checkRange true 8256 8 = (true, (-4201701640)) := by decide +kernel
+theorem chunk_out_8320_8_ok : checkRange true 8320 8 = (true, (-4186792725)) := by decide +kernel
+theorem chunk_out_8384_8_ok : checkRange true 8384 8 = (true, (-4169428232)) := by decide +kernel
+theorem chunk_out_8448_8_ok : checkRange true 8448 8 = (true, (-4147587685)) := by decide +kernel
+theorem chunk_out_8512_8_ok : checkRange true 8512 8 = (true, (-4119355196)) := by decide +kernel
 
 end ZhangZagierC82a

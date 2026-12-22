@@ -220,7 +220,7 @@ theorem estrin_p2_sound {u : ℂ} (hu1 : ‖u‖ ≤ 1) {ux uy : Int} {e0 : ℝ}
         have := mul_le_mul_of_nonneg_right h2d_le (show (0 : ℝ) ≤ 1 / S_REAL by positivity)
         linarith [show (4096 : ℝ) * (1 / S_REAL) = 4096 / S_REAL by ring]
       linarith
-    have hdv_err : ‖toC dv - Dhead‖ ≤ 300 * e0 + 8096 / S_REAL := by
+    have hdv_err : ‖toC dv - Dhead‖ ≤ 360 * e0 + 8096 / S_REAL := by
       have htri := norm_add_le (toC dv - ∑ m ∈ Finset.range (2 ^ d), (((DyadicVec.get 12 aDer52Lit m : Int) : ℂ) / S_REAL) * u ^ m)
         ((∑ m ∈ Finset.range (2 ^ d), (((DyadicVec.get 12 aDer52Lit m : Int) : ℂ) / S_REAL) * u ^ m) - Dhead)
       rw [sub_add_sub_cancel] at htri

@@ -94,11 +94,11 @@ theorem auxPotential_eq_panelG_sub {isOut : Bool} {t : ℝ}
     rw [hpos1, hpos2, hinv1, hp1, hp2]; ring
 
 theorem panel_node_gd_bound (isOut : Bool) (k : Nat)
-    (hk : if isOut then 4096 ≤ k ∧ k ≤ 12288 else k ≤ 4096) :
-    |panelGD1 isOut ((k : ℝ) * π / 12288)| ≤ 7 / 2 ∧
-    |((evalNode isOut k).gd : ℝ) / S_REAL - panelGD1 isOut ((k : ℝ) * π / 12288)| ≤ (if isOut then 8994000 else 5630000) / S_REAL ∧
-    |((evalNode isOut k).gv : ℝ) / S_REAL - panelG isOut ((k : ℝ) * π / 12288)| ≤ (if isOut then 769000 else 523000) / S_REAL := by
-  have hp1_bd : |p1CosD1 certA 4095 ((k : ℝ) * π / 12288)| ≤ 105 / 100 := by
+    (hk : if isOut then 8192 ≤ k ∧ k ≤ 24576 else k ≤ 8192) :
+    |panelGD1 isOut ((k : ℝ) * π / 24576)| ≤ 7 / 2 ∧
+    |((evalNode isOut k).gd : ℝ) / S_REAL - panelGD1 isOut ((k : ℝ) * π / 24576)| ≤ (if isOut then 8994000 else 5630000) / S_REAL ∧
+    |((evalNode isOut k).gv : ℝ) / S_REAL - panelG isOut ((k : ℝ) * π / 24576)| ≤ (if isOut then 769000 else 523000) / S_REAL := by
+  have hp1_bd : |p1CosD1 certA 4095 ((k : ℝ) * π / 24576)| ≤ 105 / 100 := by
     unfold p1CosD1
     refine le_trans (Finset.abs_sum_le_sum_abs _ _) (le_trans (Finset.sum_le_sum fun m _ => ?_) l1_d1_bound)
     rw [abs_mul, abs_neg]; exact mul_le_of_le_one_right (abs_nonneg _) (Real.abs_sin_le_one _)
@@ -106,14 +106,14 @@ theorem panel_node_gd_bound (isOut : Bool) (k : Nat)
   | false =>
     simp only [Bool.false_eq_true, ↓reduceIte] at hk ⊢
     have hev := evalNode_in_sound k hk; dsimp only at hev
-    have hp2_bd : |p2InD1 certA 4095 ((k : ℝ) * π / 12288)| ≤ 105 / 100 := by
+    have hp2_bd : |p2InD1 certA 4095 ((k : ℝ) * π / 24576)| ≤ 105 / 100 := by
       unfold p2InD1
       refine le_trans (Complex.abs_re_le_norm _) (le_trans (norm_sum_le _ _) (le_trans (Finset.sum_le_sum fun m _ => ?_) l1_d1_bound))
       rw [norm_mul, norm_mul, norm_mul, Complex.norm_real, Real.norm_eq_abs, norm_neg, Complex.norm_I, one_mul,
-          show ‖circleMap (0 : ℂ) 1 ((k : ℝ) * π / 12288)‖ = 1 by rw [norm_circleMap_zero]; norm_num, mul_one, norm_pow]
-      have ht0 : 0 ≤ (k : ℝ) * π / 12288 := by positivity
-      have hkR : (k : ℝ) ≤ 4096 := by exact_mod_cast hk
-      have ht3 : (k : ℝ) * π / 12288 ≤ π / 3 := by nlinarith [Real.pi_pos]
+          show ‖circleMap (0 : ℂ) 1 ((k : ℝ) * π / 24576)‖ = 1 by rw [norm_circleMap_zero]; norm_num, mul_one, norm_pow]
+      have ht0 : 0 ≤ (k : ℝ) * π / 24576 := by positivity
+      have hkR : (k : ℝ) ≤ 8192 := by exact_mod_cast hk
+      have ht3 : (k : ℝ) * π / 24576 ≤ π / 3 := by nlinarith [Real.pi_pos]
       exact mul_le_of_le_one_right (abs_nonneg _) (pow_le_one₀ (norm_nonneg _) (norm_one_sub_circleMap_le_one ht0 ht3))
     refine ⟨?_, hev.2.1, hev.1⟩
     unfold panelGD1; simp only [Bool.false_eq_true, ↓reduceIte]
@@ -121,44 +121,44 @@ theorem panel_node_gd_bound (isOut : Bool) (k : Nat)
   | true =>
     simp only [↓reduceIte] at hk ⊢
     have hev := evalNode_out_sound k hk.1 hk.2; dsimp only at hev
-    have hk1R : (4096 : ℝ) ≤ (k : ℝ) := by exact_mod_cast hk.1
-    have hk2R : (k : ℝ) ≤ 12288 := by exact_mod_cast hk.2
-    have ht3 : π / 3 ≤ (k : ℝ) * π / 12288 := by nlinarith [Real.pi_pos]
-    have htpi : (k : ℝ) * π / 12288 ≤ π := by nlinarith [Real.pi_pos]
-    have hp2_bd : |p2OutD1 certA 4095 ((k : ℝ) * π / 12288)| ≤ 105 / 100 := by
+    have hk1R : (8192 : ℝ) ≤ (k : ℝ) := by exact_mod_cast hk.1
+    have hk2R : (k : ℝ) ≤ 24576 := by exact_mod_cast hk.2
+    have ht3 : π / 3 ≤ (k : ℝ) * π / 24576 := by nlinarith [Real.pi_pos]
+    have htpi : (k : ℝ) * π / 24576 ≤ π := by nlinarith [Real.pi_pos]
+    have hp2_bd : |p2OutD1 certA 4095 ((k : ℝ) * π / 24576)| ≤ 105 / 100 := by
       unfold p2OutD1
       refine le_trans (Complex.abs_re_le_norm _) (le_trans (norm_sum_le _ _) (le_trans (Finset.sum_le_sum fun m _ => ?_) l1_d1_bound))
       rw [norm_mul, norm_mul, norm_mul, Complex.norm_real, Real.norm_eq_abs, Complex.norm_I, one_mul,
-          show ‖circleMap (0 : ℂ) 1 ((k : ℝ) * π / 12288)‖ = 1 by rw [norm_circleMap_zero]; norm_num, mul_one, norm_pow, norm_inv]
+          show ‖circleMap (0 : ℂ) 1 ((k : ℝ) * π / 24576)‖ = 1 by rw [norm_circleMap_zero]; norm_num, mul_one, norm_pow, norm_inv]
       exact mul_le_of_le_one_right (abs_nonneg _) (pow_le_one₀ (by positivity) (inv_le_one_of_one_le₀ (one_le_norm_one_sub_circleMap ht3 htpi)))
-    have hcot_bd : |(1 - certA 0) * (Real.cos ((k : ℝ) * π / 12288 / 2) / (2 * Real.sin ((k : ℝ) * π / 12288 / 2)))| ≤ 1 := by
-      have hsin_ge : (1 / 2 : ℝ) ≤ Real.sin ((k : ℝ) * π / 12288 / 2) := by
-        have := Real.sin_le_sin_of_le_of_le_pi_div_two (x := π / 6) (y := (k : ℝ) * π / 12288 / 2)
+    have hcot_bd : |(1 - certA 0) * (Real.cos ((k : ℝ) * π / 24576 / 2) / (2 * Real.sin ((k : ℝ) * π / 24576 / 2)))| ≤ 1 := by
+      have hsin_ge : (1 / 2 : ℝ) ≤ Real.sin ((k : ℝ) * π / 24576 / 2) := by
+        have := Real.sin_le_sin_of_le_of_le_pi_div_two (x := π / 6) (y := (k : ℝ) * π / 24576 / 2)
           (by linarith [Real.pi_pos]) (by linarith) (by linarith)
         rwa [Real.sin_pi_div_six] at this
-      have hcos_nn : 0 ≤ Real.cos ((k : ℝ) * π / 12288 / 2) := Real.cos_nonneg_of_mem_Icc ⟨by linarith [Real.pi_pos], by linarith⟩
-      have hcos_le : Real.cos ((k : ℝ) * π / 12288 / 2) ≤ 1 := Real.cos_le_one _
+      have hcos_nn : 0 ≤ Real.cos ((k : ℝ) * π / 24576 / 2) := Real.cos_nonneg_of_mem_Icc ⟨by linarith [Real.pi_pos], by linarith⟩
+      have hcos_le : Real.cos ((k : ℝ) * π / 24576 / 2) ≤ 1 := Real.cos_le_one _
       have ha0 : 0 ≤ 1 - certA 0 ∧ 1 - certA 0 ≤ 1 := by unfold certA certANum certA0Num certDenom; norm_num
-      have hdiv_le : Real.cos ((k : ℝ) * π / 12288 / 2) / (2 * Real.sin ((k : ℝ) * π / 12288 / 2)) ≤ 1 := by
+      have hdiv_le : Real.cos ((k : ℝ) * π / 24576 / 2) / (2 * Real.sin ((k : ℝ) * π / 24576 / 2)) ≤ 1 := by
         rw [div_le_iff₀ (by linarith)]; linarith
       rw [abs_mul, abs_of_nonneg ha0.1, abs_of_nonneg (div_nonneg hcos_nn (by linarith))]
-      calc (1 - certA 0) * (Real.cos ((k : ℝ) * π / 12288 / 2) / (2 * Real.sin ((k : ℝ) * π / 12288 / 2)))
+      calc (1 - certA 0) * (Real.cos ((k : ℝ) * π / 24576 / 2) / (2 * Real.sin ((k : ℝ) * π / 24576 / 2)))
           ≤ 1 * 1 := mul_le_mul ha0.2 hdiv_le (div_nonneg hcos_nn (by linarith)) (by norm_num)
         _ = 1 := one_mul 1
     refine ⟨?_, hev.2.1, hev.1⟩
     unfold panelGD1; simp only [↓reduceIte]
-    have ha := abs_add_le ((1 - certA 0) * (Real.cos ((k : ℝ) * π / 12288 / 2) / (2 * Real.sin ((k : ℝ) * π / 12288 / 2))) +
-      p1CosD1 certA 4095 ((k : ℝ) * π / 12288)) (p2OutD1 certA 4095 ((k : ℝ) * π / 12288))
-    have hb := abs_add_le ((1 - certA 0) * (Real.cos ((k : ℝ) * π / 12288 / 2) / (2 * Real.sin ((k : ℝ) * π / 12288 / 2))))
-      (p1CosD1 certA 4095 ((k : ℝ) * π / 12288))
+    have ha := abs_add_le ((1 - certA 0) * (Real.cos ((k : ℝ) * π / 24576 / 2) / (2 * Real.sin ((k : ℝ) * π / 24576 / 2))) +
+      p1CosD1 certA 4095 ((k : ℝ) * π / 24576)) (p2OutD1 certA 4095 ((k : ℝ) * π / 24576))
+    have hb := abs_add_le ((1 - certA 0) * (Real.cos ((k : ℝ) * π / 24576 / 2) / (2 * Real.sin ((k : ℝ) * π / 24576 / 2))))
+      (p1CosD1 certA 4095 ((k : ℝ) * π / 24576))
     linarith
 
 theorem panel_hermite_round_bound {x0 x1 t u : ℝ} {n0 n1 : NodeVals}
-    (hdx : x1 - x0 = π / 12288)
-    (hu_eq : u = (t - (x0 + x1) / 2) / (π / 12288))
+    (hdx : x1 - x0 = π / 24576)
+    (hu_eq : u = (t - (x0 + x1) / 2) / (π / 24576))
     (hu1 : -(1 / 2 : ℝ) ≤ u) (hu2 : u ≤ 1 / 2)
-    (hh_lo : (hMid52 : ℝ) / S_REAL ≤ π / 12288)
-    (hh_err : π / 12288 - (hMid52 : ℝ) / S_REAL ≤ 1 / S_REAL)
+    (hh_lo : (hMid52 : ℝ) / S_REAL ≤ π / 24576)
+    (hh_err : π / 24576 - (hMid52 : ℝ) / S_REAL ≤ 1 / S_REAL)
     (hd0_abs : |(n0.gd : ℝ) / S_REAL| ≤ 4) (hd1_abs : |(n1.gd : ℝ) / S_REAL| ≤ 4) :
     ((intDivFloor (n0.gv + n1.gv) 2 + intDivFloor (fpMulLo hMid52 (n0.gd - n1.gd)) 8 : Int) : ℝ) / S_REAL +
     ((intDivFloor (3 * (n1.gv - n0.gv)) 2 - intDivFloor (fpMulLo hMid52 (n0.gd + n1.gd)) 4 : Int) : ℝ) / S_REAL * u +
@@ -167,7 +167,7 @@ theorem panel_hermite_round_bound {x0 x1 t u : ℝ} {n0 n1 : NodeVals}
     hermiteCubic x0 x1 ((n0.gv : ℝ) / S_REAL) ((n1.gv : ℝ) / S_REAL) ((n0.gd : ℝ) / S_REAL) ((n1.gd : ℝ) / S_REAL) t ≤
     20 / S_REAL := by
   have hS := S_REAL_pos
-  set h : ℝ := π / 12288
+  set h : ℝ := π / 24576
   have hu_abs : |u| ≤ 1 / 2 := abs_le.mpr ⟨hu1, hu2⟩
   have hu2_le : u ^ 2 ≤ 1 / 4 := by nlinarith [hu_abs, sq_abs u, abs_nonneg u]
   have hu3_abs : |u ^ 3| ≤ 1 / 8 := by rw [abs_pow]; nlinarith [hu_abs, sq_abs u, abs_nonneg u]
